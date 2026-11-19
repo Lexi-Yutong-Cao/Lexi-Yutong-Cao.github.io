@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEXI (Yutong) CAO — Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@500;700;800&family=Merriweather+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f9f9f5; --ink:#000; --grey:#51504c; --ghost:#dcdcd8;
+    --mint:#bfffdb; --rose:#816161; --aqua:#c8fff2; --stone:#b8b8b8;
+    --museo:'MuseoModerno', system-ui, sans-serif;
+    --merri:'Merriweather Sans', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--museo);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .view{display:none}
+  .view.active{display:block}
+
+  /* ---------- 1366 × 768 stage, scales with width (keeps Figma layout) ---------- */
+  .stage{position:relative;width:100%;max-width:1920px;margin:0 auto;aspect-ratio:1366/768;container-type:inline-size;overflow:hidden;background:var(--paper)}
+  .stage-in{position:absolute;inset:0;--u:calc(100cqw / 1366)}
+  .abs{position:absolute;white-space:nowrap;line-height:1.32}
+
+  /* ---------- HOME HERO (Desktop - 1) ---------- */
+  .h-name,.h-year{top:calc(21*var(--u));font-size:calc(40*var(--u));font-weight:500;letter-spacing:calc(-.8*var(--u))}
+  .h-name{left:calc(24*var(--u))}
+  .h-year{right:calc(31*var(--u))}
+  .h-title{left:0;top:calc(42.6*var(--u));font-size:calc(240*var(--u));font-weight:500;letter-spacing:calc(-4.8*var(--u));color:var(--grey)}
+  .tag-bar,.tag-txt{position:absolute;left:calc(var(--cx)*var(--u));top:calc(var(--cy)*var(--u));transform:translate(-50%,-50%) rotate(var(--r));}
+  .tag-bar{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));background:var(--c);transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+  .tag-txt{width:calc(595*var(--u));height:calc(var(--th)*var(--u));display:flex;align-items:center;font-size:calc(40*var(--u));font-weight:500;letter-spacing:calc(-.8*var(--u));line-height:1.32;pointer-events:none}
+  .tag-txt span{padding-bottom:calc(var(--pb,0)*var(--u))}
+  .tag:hover .tag-bar,.tag:focus-visible .tag-bar{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.06);filter:saturate(1.3) brightness(.97)}
+  .tag{cursor:pointer}
+  .h-mail,.h-links{top:calc(715.5*var(--u));font-size:calc(24*var(--u));font-weight:500;letter-spacing:calc(-.48*var(--u))}
+  .h-mail{left:calc(24*var(--u))}
+  .h-links{right:calc(31*var(--u));display:flex;gap:calc(36*var(--u))}
+  .h-links a{border-bottom:calc(2*var(--u)) solid transparent;transition:border-color .2s}
+  .h-links a:hover{border-color:currentColor}
+
+  /* ---------- WORK INDEX ---------- */
+  .work{max-width:1366px;margin:0 auto;padding:clamp(48px,7vw,110px) clamp(20px,2vw,29px) 40px}
+  .divider{position:relative;margin:0 0 clamp(24px,3vw,44px);padding-top:clamp(40px,8vw,120px)}
+  .divider .num{position:absolute;left:-.04em;bottom:-.18em;font-size:clamp(150px,30vw,420px);font-weight:500;line-height:1;color:var(--ghost);z-index:0;letter-spacing:-.04em;user-select:none}
+  .divider .sub{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:flex-end;font-size:clamp(14px,1.9vw,26px);font-weight:500}
+  .divider .sub span+span{border-left:1.5px solid #000;margin-left:.6em;padding-left:.6em}
+  .divider h2{position:relative;z-index:1;font-size:clamp(52px,13.5vw,186px);font-weight:500;color:var(--grey);letter-spacing:-.02em;line-height:1.1}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,32px);margin-bottom:clamp(60px,9vw,130px)}
+  .card{display:block;group:card}
+  .card .thumb{overflow:hidden;aspect-ratio:16/9;background:#e9e9e4}
+  .card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .card:hover img{transform:scale(1.035)}
+  .card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 2px 0;border-top:0}
+  .card h3{font-size:clamp(18px,1.8vw,26px);font-weight:700;letter-spacing:-.01em}
+  .card p{font-family:var(--merri);font-size:clamp(12px,1vw,14px);color:#555;text-align:right}
+  .foot{max-width:1366px;margin:0 auto;padding:28px clamp(20px,2vw,29px) 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:18px;font-weight:500;border-top:2px solid #000}
+
+  /* ---------- RESUME (Desktop - 2) ---------- */
+  .topbar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,2vw,29px);font-size:15px;font-weight:500;background:rgba(249,249,245,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform .3s}
+  .topbar.show{transform:none}
+  .topbar nav{display:flex;gap:22px}
+  .topbar a:hover{text-decoration:underline;text-underline-offset:4px}
+  .r-head{top:calc(36.1*var(--u));left:calc(29*var(--u));font-size:calc(40*var(--u));font-weight:800;letter-spacing:calc(-.8*var(--u))}
+  .r-name{top:calc(36.1*var(--u));left:calc(981*var(--u));font-size:calc(40*var(--u));font-weight:500;letter-spacing:calc(-.8*var(--u))}
+  .r-line{position:absolute;height:calc(3*var(--u));background:#000;width:calc(525*var(--u))}
+  .r-sec{position:absolute;left:calc(29*var(--u));width:calc(910*var(--u));font-size:calc(20*var(--u));letter-spacing:calc(-.4*var(--u));line-height:1.32;font-weight:500}
+  .r-sec h4,.r-sec .b{font-size:calc(24*var(--u));font-weight:700;line-height:1.32}
+  .r-sec strong{font-weight:700}
+  .r-sec .m{font-family:var(--merri);font-weight:400}
+  .r-sec .mb{font-family:var(--merri);font-weight:700}
+  .r-skills{display:grid;grid-template-columns:calc(209*var(--u)) auto;font-weight:700}
+  .r-photo{position:absolute;left:calc(1159*var(--u));top:calc(99*var(--u));width:calc(170*var(--u));height:calc(170*var(--u));object-fit:cover}
+  .r-info{position:absolute;right:calc(37*var(--u));text-align:right;line-height:1.32;font-weight:500}
+  .r-info.a{top:calc(295.8*var(--u));font-size:calc(32*var(--u));letter-spacing:calc(-.64*var(--u))}
+  .r-info.b{top:calc(410.1*var(--u));font-size:calc(24*var(--u));letter-spacing:calc(-.48*var(--u))}
+  .r-back{position:absolute;right:calc(37*var(--u));top:calc(715*var(--u));font-size:calc(22*var(--u));font-weight:500;border-bottom:calc(2*var(--u)) solid #000}
+
+  /* ---------- PROJECT DETAIL ---------- */
+  .proj{background:#fff;padding-top:52px}
+  .proj .pages{max-width:1366px;margin:0 auto;background:#fff}
+  .proj .pages img{width:100%;height:auto}
+  .links{max-width:1366px;margin:0 auto;padding:22px clamp(16px,2vw,29px);display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--merri);font-size:14px;background:var(--paper)}
+  .links a{text-decoration:underline;text-underline-offset:3px}
+  .pager{max-width:1366px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #000;background:var(--paper)}
+  .pager a{padding:clamp(22px,3vw,40px) clamp(16px,2vw,29px);display:block}
+  .pager a+a{text-align:right;border-left:2px solid #000}
+  .pager small{display:block;font-size:14px;color:#666;font-weight:500;margin-bottom:4px}
+  .pager b{font-size:clamp(20px,2.6vw,36px);font-weight:700;letter-spacing:-.01em}
+  .pager a:hover b{text-decoration:underline;text-underline-offset:6px}
+  .proj .topbar{transform:none}
+
+  /* ---------- small screens ---------- */
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .card p{display:none}
+    #resume .stage{aspect-ratio:auto;container-type:normal;overflow:visible}
+    #resume .stage-in{position:static;padding:72px 20px 40px;display:flex;flex-direction:column;gap:14px;--u:.62px}
+    #resume .abs,#resume .r-sec,#resume .r-info,#resume .r-photo,#resume .r-back{position:static;white-space:normal;width:auto}
+    #resume .r-line{position:static;width:100%;height:2px}
+    #resume .r-head{font-size:30px;order:-3}
+    #resume .r-name{font-size:22px;order:-2}
+    #resume .r-photo{width:120px;height:120px;order:-1}
+    #resume .r-info{text-align:left;font-size:16px!important}
+    #resume .r-sec{font-size:14px}
+    #resume .r-sec h4,#resume .r-sec .b{font-size:16px}
+    #resume .r-skills{grid-template-columns:150px auto}
+    #resume .r-back{font-size:16px;align-self:flex-start}
+    .topbar nav{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Fixed top bar (shows after hero on home; always on project + resume pages) -->
+<header class="topbar" id="topbar">
+  <a href="#home">LEXI (Yutong) CAO</a>
+  <nav><a href="#work">Work</a><a href="#resume">Resume</a></nav>
+</header>
+
+<!-- ================= HOME ================= -->
+<main id="home" class="view">
+  <section class="stage" aria-label="Portfolio cover">
+    <div class="stage-in">
+      <div class="abs h-name">LEXI (Yutong) CAO</div>
+      <div class="abs h-year">2026</div>
+      <h1 class="abs h-title">PORTFOLIO</h1>
+
+      <a class="tag" href="#graphic-design" aria-label="Graphic Design">
+        <span class="tag-bar" style="--cx:234.07;--cy:421.31;--w:425.457;--h:69.131;--r:-22.14deg;--c:var(--mint)"></span>
+      </a>
+      <a class="tag" href="#graphic-design" aria-label="Typography">
+        <span class="tag-bar" style="--cx:623.28;--cy:469.49;--w:428.75;--h:64.109;--r:4.69deg;--c:var(--rose)"></span>
+      </a>
+      <a class="tag" href="#graphic-design" aria-label="Branding">
+        <span class="tag-bar" style="--cx:1147.2;--cy:487.77;--w:425.457;--h:80.637;--r:19.12deg;--c:var(--aqua)"></span>
+      </a>
+      <a class="tag" href="#digital-media" aria-label="Digital Media">
+        <span class="tag-bar" style="--cx:889.09;--cy:652.37;--w:425.457;--h:69.841;--r:16.05deg;--c:var(--stone)"></span>
+      </a>
+      <div class="tag-txt" style="--cx:363.14;--cy:359.41;--th:56.514;--r:-23.47deg"><span>Graphic Design</span></div>
+      <div class="tag-txt" style="--cx:801.57;--cy:504.04;--th:123.469;--r:4.73deg;--pb:52.8"><span>Typography</span></div>
+      <div class="tag-txt" style="--cx:1335.1;--cy:548.18;--th:175.941;--r:18.13deg"><span>Branding</span></div>
+      <div class="tag-txt" style="--cx:1038.23;--cy:693.05;--th:175.941;--r:16.33deg"><span>Digital Media</span></div>
+
+      <div class="abs h-mail">lexi.yutong.cao@outlook.com</div>
+      <div class="abs h-links"><a href="#work">Work ↓</a><a href="#resume">Resume →</a></div>
+    </div>
+  </section>
+
+  <section class="work" id="work-anchor">
+    <div class="divider" id="gd-anchor">
+      <div class="num">01</div>
+      <div class="sub"><span>Branding</span><span>Identity</span><span>Editorial Design</span></div>
+      <h2>Graphic Design</h2>
+    </div>
+    <div class="grid" id="grid-gd"></div>
+
+    <div class="divider" id="dm-anchor">
+      <div class="num">02</div>
+      <div class="sub"><span>3D Modeling</span><span>Installation</span><span>Film Editing</span></div>
+      <h2>Digital Media</h2>
+    </div>
+    <div class="grid" id="grid-dm"></div>
+  </section>
+
+  <footer class="foot">
+    <span>LEXI (Yutong) CAO — Portfolio 2026</span>
+    <span>lexi.yutong.cao@outlook.com</span>
+  </footer>
+</main>
+
+<!-- ================= RESUME ================= -->
+<main id="resume" class="view">
+  <section class="stage" aria-label="Personal profile">
+    <div class="stage-in">
+      <h1 class="abs r-head">Personal Profile</h1>
+      <div class="abs r-name">LEXI (Yutong) CAO</div>
+
+      <div class="r-line" style="left:calc(29*var(--u));top:calc(91*var(--u))"></div>
+      <div class="r-sec" style="top:calc(102*var(--u))">
+        <h4>Education</h4>
+        <div class="b">2024.09-2028.06 Rhode Island School of Design BFA Graphic Design</div>
+        <p><strong>Coursework: </strong><span class="m">Design software, applied graphic design, typography, design history, liberal arts. Projects include websites, posters, books, magazines, packaging and type design.</span></p>
+        <p class="mb">GPA: 3.92/4.0</p>
+        <p class="m">Honor Student recognition for two consecutive academic years.</p>
+      </div>
+
+      <div class="r-line" style="left:calc(29*var(--u));top:calc(281*var(--u))"></div>
+      <div class="r-sec" style="top:calc(288*var(--u))">
+        <h4>Experience</h4>
+        <div class="b">Alibaba | AliExpress - AI Visual Design Intern 2026.07-2026.08</div>
+        <p><strong>Campaign Visual Design: </strong><span class="m">Supported overseas promotional placements, user persona analysis, visual exploration and key visual development. Created six campaign visual concepts across multiple styles and adapted assets for placement updates. Refined visuals to align with brand positioning and user needs, improving campaign page presentation, participation and platform unique visitors (UV).</span></p>
+        <p><strong>AIGC Exploration: </strong><span class="m">Used AI tools for ideation and visual iteration, improving exploration efficiency and refining multiple campaign style directions.</span></p>
+      </div>
+
+      <div class="r-line" style="left:calc(28*var(--u));top:calc(523*var(--u))"></div>
+      <div class="r-sec" style="top:calc(526*var(--u))">
+        <h4>Activities &amp; Honors</h4>
+        <p>MIT Media Lab &amp; Tongji University Digital Media Summer School <strong>2026.06-2026.08</strong></p>
+        <p>Hong Kong Visual Arts Award/ <strong>Gold 2026.11</strong></p>
+      </div>
+
+      <div class="r-line" style="left:calc(28*var(--u));top:calc(625*var(--u))"></div>
+      <div class="r-sec" style="top:calc(628*var(--u))">
+        <h4>Skills</h4>
+        <div class="r-skills">
+          <span>Adobe Softwares</span><span>Film Editing</span>
+          <span>Figma</span><span>Graphic Design</span>
+          <span>Blender</span><span>Digital Media Design</span>
+        </div>
+      </div>
+
+      <img class="r-photo" src="img/photo.jpg" alt="Portrait of Lexi Cao">
+      <div class="r-info a">2006.5<br>PVD, RI<br>Nanjing, China</div>
+      <div class="r-info b">Tel<br>(1)5168549004<br>Email<br>lexi.yutong.cao@outlook.com</div>
+      <a class="r-back" href="#work">← View work</a>
+    </div>
+  </section>
+</main>
+
+<!-- ================= PROJECT ================= -->
+<main id="project" class="view proj">
+  <div class="pages" id="proj-pages"></div>
+  <div class="links" id="proj-links" hidden></div>
+  <nav class="pager" id="proj-pager"></nav>
+</main>
+
+<script>
+const PROJECTS = [
+  { id:'krakk', group:'gd', title:'KRAKK', sub:'Tropical Flavor Beer · Package & Identity Design', pages:['krakk-1','krakk-2','krakk-3'] },
+  { id:'aurora', group:'gd', title:'Aurora Music Fest', sub:'Identity & Branding', pages:['aurora-1','aurora-2','aurora-3'] },
+  { id:'what-design-cant-do', group:'gd', title:'What Design Can’t Do?', sub:'Editorial Design', img:'wdcd', pages:['wdcd-1','wdcd-2'] },
+  { id:'oracle', group:'gd', title:'Oracle of Inner Voice', sub:'Cards Design', pages:['oracle-1','oracle-2','oracle-3'] },
+  { id:'thermal-stratigraphy', group:'dm', title:'Thermal Stratigraphy', sub:'Spatial Installation · Interactive · Film', img:'thermal', pages:['thermal-1','thermal-2','thermal-3'],
+    links:[['Moving image (YouTube)','https://www.youtube.com/watch?v=ItbU77S7-jU'],['Installation (YouTube)','https://youtu.be/QdhJlDRWigs']] },
+];
+
+// Build work grids
+for (const p of PROJECTS){
+  const key = p.img || p.id;
+  const a = document.createElement('a');
+  a.className = 'card'; a.href = '#' + p.id;
+  a.innerHTML = `<div class="thumb"><img loading="lazy" src="img/cover-${key}.jpg" alt="${p.title}"></div>
+    <div class="meta"><h3>${p.title}</h3><p>${p.sub}</p></div>`;
+  document.getElementById(p.group === 'gd' ? 'grid-gd' : 'grid-dm').appendChild(a);
+}
+
+const topbar = document.getElementById('topbar');
+const views = { home: document.getElementById('home'), resume: document.getElementById('resume'), project: document.getElementById('project') };
+let mode = 'home';
+
+function show(name){
+  for (const k in views) views[k].classList.toggle('active', k === name);
+  mode = name;
+  updateBar();
+}
+
+function renderProject(p){
+  const i = PROJECTS.indexOf(p);
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  document.getElementById('proj-pages').innerHTML =
+    p.pages.map((f, n) => `<img src="img/${f}.jpg" alt="${p.title} — page ${n + 1}" ${n ? 'loading="lazy"' : ''}>`).join('');
+  const links = document.getElementById('proj-links');
+  links.hidden = !p.links;
+  links.innerHTML = p.links ? '<b style="font-family:var(--museo)">Video</b>' + p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('') : '';
+  document.getElementById('proj-pager').innerHTML =
+    `<a href="#${prev.id}"><small>← Previous</small><b>${prev.title}</b></a><a href="#${next.id}"><small>Next →</small><b>${next.title}</b></a>`;
+  document.title = p.title + ' — LEXI (Yutong) CAO';
+}
+
+function route(){
+  const h = (location.hash || '#home').slice(1);
+  const p = PROJECTS.find(x => x.id === h);
+  if (p){ renderProject(p); show('project'); window.scrollTo(0, 0); return; }
+  document.title = 'LEXI (Yutong) CAO — Portfolio 2026';
+  if (h === 'resume'){ show('resume'); window.scrollTo(0, 0); return; }
+  show('home');
+  const target = { work:'work-anchor', 'graphic-design':'gd-anchor', 'digital-media':'dm-anchor' }[h];
+  if (target) requestAnimationFrame(() => document.getElementById(target).scrollIntoView({ behavior:'smooth' }));
+  else window.scrollTo(0, 0);
+}
+
+function updateBar(){
+  // On home the hero already carries the name; bar appears once you scroll past it.
+  const heroH = views.home.querySelector('.stage').offsetHeight;
+  topbar.classList.toggle('show', mode === 'project' || (mode === 'home' && scrollY > heroH * .8));
+}
+
+addEventListener('hashchange', route);
+addEventListener('scroll', updateBar, { passive:true });
+addEventListener('resize', updateBar);
+route();
+</script>
+</body>
+</html>
