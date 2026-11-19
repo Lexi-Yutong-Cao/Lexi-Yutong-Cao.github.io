@@ -83,11 +83,11 @@
 
   /* ---------- PROJECT DETAIL ---------- */
   .proj{background:#fff;padding-top:52px}
-  .proj .pages{max-width:1366px;margin:0 auto;background:#fff}
+  .proj .pages{max-width:1600px;margin:0 auto;background:#fff}
   .proj .pages img{width:100%;height:auto}
-  .links{max-width:1366px;margin:0 auto;padding:22px clamp(16px,2vw,29px);display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--merri);font-size:14px;background:var(--paper)}
+  .links{max-width:1600px;margin:0 auto;padding:22px clamp(16px,2vw,29px);display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--merri);font-size:14px;background:var(--paper)}
   .links a{text-decoration:underline;text-underline-offset:3px}
-  .pager{max-width:1366px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #000;background:var(--paper)}
+  .pager{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #000;background:var(--paper)}
   .pager a{padding:clamp(22px,3vw,40px) clamp(16px,2vw,29px);display:block}
   .pager a+a{text-align:right;border-left:2px solid #000}
   .pager small{display:block;font-size:14px;color:#666;font-weight:500;margin-bottom:4px}
@@ -266,7 +266,7 @@ function renderProject(p){
   const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(i + 1) % PROJECTS.length];
   document.getElementById('proj-pages').innerHTML =
-    p.pages.map((f, n) => `<img src="img/${f}.jpg" alt="${p.title} — page ${n + 1}" ${n ? 'loading="lazy"' : ''}>`).join('');
+    p.pages.map((f, n) => `<img src="img/${f}.jpg" alt="${p.title} — page ${n + 1}" decoding="async" ${n ? 'loading="lazy"' : ''}>`).join('');
   const links = document.getElementById('proj-links');
   links.hidden = !p.links;
   links.innerHTML = p.links ? '<b style="font-family:var(--museo)">Video</b>' + p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('') : '';
