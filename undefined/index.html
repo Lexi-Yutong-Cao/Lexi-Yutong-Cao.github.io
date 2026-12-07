@@ -27,8 +27,7 @@ button{font:inherit;cursor:pointer}
 
 <!-- ============ HERO / POSTER (under the tags) ============ -->
 <style>
-#hero{position:fixed;inset:0;overflow:hidden;background:url(a/noise.jpg) center/256px #ebe9e8;transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.3,1)}
-#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(70,62,66,.32) 100%)}
+#hero{position:fixed;inset:0;overflow:hidden;background:#fff;transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.3,1)}
 .stage{position:absolute;left:50%;top:50%;width:min(100vw,160vh);aspect-ratio:16/10;transform:translate(-50%,-50%);container-type:size}
 .stage>*{position:absolute}
 .art{filter:drop-shadow(.5cqw .8cqw .7cqw rgba(40,30,35,.32));user-select:none;-webkit-user-drag:none}
@@ -42,34 +41,17 @@ button{font:inherit;cursor:pointer}
 #hero.p2 #lockup{opacity:0;transform:translate(-50%,-50%) scale(.96)}
 #abt{opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 #hero.p3 #abt{opacity:1;transform:translate(-50%,-50%)}
-#abt.blink{animation:blink 1.25s steps(1,end) both}
-@keyframes blink{0%{opacity:1}14%{opacity:0}30%{opacity:1}52%{opacity:0}68%,100%{opacity:1}}
+#abt.blink{animation:blink 1.7s steps(1,end) both}
+@keyframes blink{0%{opacity:1}10%{opacity:0}22%{opacity:1}36%{opacity:0}48%{opacity:1}62%{opacity:0}74%,100%{opacity:1}}
 body.to-quiz #hero{opacity:0;transform:scale(1.06)}
 </style>
 <section id="hero" aria-label="UNDEFINED — Ask Beyond the Type campaign">
   <div class="stage">
-    <svg class="deco" viewBox="0 0 1600 1000" aria-hidden="true">
-      <polyline points="1010,330 1080,300 1110,380 1190,330 1215,420 1290,370 1320,470 1395,430 1420,520 1500,480 1530,580 1600,560" fill="none" stroke="#cfcdce" stroke-width="18" stroke-linejoin="miter"/>
-      <line x1="112" y1="-10" x2="160" y2="610" stroke="#fff6a3" stroke-width="13"/>
-      <line x1="140" y1="-10" x2="188" y2="640" stroke="#22a3dd" stroke-width="3"/>
-      <g transform="rotate(-38 1290 90)"><rect x="1230" y="80" width="150" height="16" fill="#9ed8f7" stroke="#2aa7e3" stroke-width="2"/></g>
-      <rect x="1468" y="300" width="18" height="190" fill="#bfe7fb" stroke="#2aa7e3" stroke-width="2" transform="rotate(-4 1477 395)"/>
-      <line x1="1440" y1="430" x2="1395" y2="640" stroke="#13a676" stroke-width="3"/>
-      <line x1="330" y1="790" x2="560" y2="900" stroke="#c0157a" stroke-width="9"/>
-      <line x1="338" y1="822" x2="568" y2="932" stroke="#13a676" stroke-width="3"/>
-    </svg>
-    <img class="art" src="a/sun.webp" alt="" style="left:82%;top:2%;width:15%">
-    <img class="art" src="a/dome.webp" alt="" style="left:88%;top:30%;width:10%">
-    <img class="art" src="a/heart1.webp" alt="" style="left:1%;top:52%;width:9%">
-    <img class="art" src="a/burst.webp" alt="" style="left:5%;top:77%;width:9.5%">
-    <img class="art" src="a/xemb.webp" alt="" style="left:88.5%;top:66%;width:10.5%">
-    <img class="art" src="a/sun_s1.webp" alt="" style="left:45%;top:84%;width:6%">
-    <img class="art" src="a/sun_s2.webp" alt="" style="left:95%;top:53%;width:4.5%">
-    <div class="lockup" id="lockup" role="img" aria-label="UNDEFINED" style="left:50%;top:50%;width:72%">
+    <div class="lockup" id="lockup" role="img" aria-label="UNDEFINED" style="left:50%;top:50%;width:63%">
       <svg viewBox="0 0 930 355" aria-hidden="true"><text x="465" y="352" text-anchor="middle" font-size="482" textLength="930" lengthAdjust="spacingAndGlyphs">UNDEFINED</text></svg>
       <img src="a/undefined_flat.webp" alt="">
     </div>
-    <img class="art" id="abt" src="a/abt.webp" alt="Ask Beyond the Type" style="left:50%;top:50%;width:46%">
+    <img class="art" id="abt" src="a/abt.webp" alt="Ask Beyond the Type" style="left:50%;top:50%;width:31%">
   </div>
 </section>
 
@@ -397,7 +379,8 @@ addEventListener('resize',()=>{W=innerWidth;H=innerHeight});
 
 $('#clear').addEventListener('click',()=>{
   for(const t of tags){if(t.gone)continue;if(reduce){kill(t);continue}
-    const dx=t.x-W/2,dy=t.y-H/2,d=Math.hypot(dx,dy)||1,s=rnd(38,58);t.vx=dx/d*s;t.vy=dy/d*s;t.vr=rnd(-6,6)}
+    const dx=t.x-W/2,dy=t.y-H/2,d=Math.hypot(dx,dy)||1,s=rnd(48,68);t.vx=dx/d*s;t.vy=dy/d*s;t.vr=rnd(-6,6)}
+  setTimeout(()=>{for(const t of tags)if(!t.gone)kill(t)},1400);
 });
 
 function finish(){
@@ -406,8 +389,8 @@ function finish(){
   const hero=$('#hero'),k=reduce?.4:1;
   setTimeout(()=>hero.classList.add('p2'),400*k);          // UNDEFINED logo fades out
   setTimeout(()=>hero.classList.add('p3'),1200*k);         // ASK BEYOND TYPE appears
-  setTimeout(()=>abt.classList.add('blink'),1850*k);       // blinks twice
-  setTimeout(()=>{document.body.classList.add('to-quiz');show('vIntro')},(1850+1350)*k);
+  setTimeout(()=>abt.classList.add('blink'),1850*k);       // blinks three times
+  setTimeout(()=>{document.body.classList.add('to-quiz');show('vIntro')},(1850+1800)*k);
 }
 
 /* ---------- quiz ---------- */
