@@ -31,12 +31,7 @@ button{font:inherit;cursor:pointer}
 .stage{position:absolute;left:50%;top:50%;width:min(100vw,160vh);aspect-ratio:16/10;transform:translate(-50%,-50%);container-type:size}
 .stage>*{position:absolute}
 .art{filter:drop-shadow(.5cqw .8cqw .7cqw rgba(40,30,35,.32));user-select:none;-webkit-user-drag:none}
-.lockup{aspect-ratio:930/355}
-.lockup svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lockup text{font-family:Anton,Impact,"Arial Narrow",sans-serif;fill:#efefef;stroke:#4d4d4d;stroke-width:2.2px}
-.lockup img{position:absolute;left:25.6%;top:-8.2%;width:47.3%;filter:drop-shadow(1cqw 1.3cqw .9cqw rgba(30,25,28,.38))}
-.camp{left:70%;top:47%;transform:rotate(8deg);font:100 6.2cqw/1 "Josefin Sans",sans-serif;color:transparent;-webkit-text-stroke:.09cqw #222;letter-spacing:.02em}
-.deco{inset:0;width:100%;height:100%;filter:drop-shadow(.3cqw .5cqw .5cqw rgba(0,0,0,.22))}
+.logo{left:50%;top:50%;height:auto;user-select:none;-webkit-user-drag:none}
 #lockup{transform:translate(-50%,-50%);transition:opacity .8s ease,transform .9s ease}
 #hero.p2 #lockup{opacity:0;transform:translate(-50%,-50%) scale(.96)}
 #abt{opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -47,11 +42,8 @@ body.to-quiz #hero{opacity:0;transform:scale(1.06)}
 </style>
 <section id="hero" aria-label="UNDEFINED — Ask Beyond the Type campaign">
   <div class="stage">
-    <div class="lockup" id="lockup" role="img" aria-label="UNDEFINED" style="left:50%;top:50%;width:63%">
-      <svg viewBox="0 0 930 355" aria-hidden="true"><text x="465" y="352" text-anchor="middle" font-size="482" textLength="930" lengthAdjust="spacingAndGlyphs">UNDEFINED</text></svg>
-      <img src="a/undefined_flat.webp" alt="">
-    </div>
-    <img class="art" id="abt" src="a/abt.webp" alt="Ask Beyond the Type" style="left:50%;top:50%;width:31%">
+    <img class="logo" id="lockup" src="a/logo_undefined.webp" alt="UNDEFINED — a campaign that challenges personality stereotypes." style="width:62%">
+    <img class="logo" id="abt" src="a/logo_abt.webp" alt="Ask Beyond the Type" style="width:31%">
   </div>
 </section>
 
