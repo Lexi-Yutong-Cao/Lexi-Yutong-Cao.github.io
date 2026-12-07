@@ -82,8 +82,9 @@ body.to-quiz #hero{opacity:0;transform:scale(1.06)}
 body.to-quiz #quiz{opacity:1;visibility:visible}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
 .top{display:flex;align-items:center;justify-content:space-between;height:84px}
+#quiz>.top{max-width:none;background:#fff;padding-left:max(calc((100vw - 1240px)/2 + max(4vw,20px)),max(4vw,20px));border-bottom:1px solid #d4d4d9}
 .logo-btn{border:0;background:none;padding:0;display:flex}
-.logo-btn img{height:56px;width:auto}
+.logo-btn img{height:60px;width:auto}
 .view{display:none}.view.on{display:block;animation:rise .6s cubic-bezier(.2,.7,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 h1,h2,h3{font-family:Archivo,sans-serif;margin:0;text-wrap:balance}
@@ -91,13 +92,13 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0;text-wrap:balance}
 </style>
 <section id="quiz" aria-label="The ridiculous quiz">
   <div class="wrap top">
-    <button class="logo-btn" id="replay" type="button" title="Replay the intro"><img src="a/abt.webp" alt="Ask Beyond the Type — replay intro"></button>
+    <button class="logo-btn" id="replay" type="button" title="Replay the intro"><img src="a/logo_undefined_mark.webp" alt="UNDEFINED — replay intro"></button>
   </div>
 
   <!-- intro -->
   <style>
   .intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:calc(100vh - 84px);padding-bottom:48px}
-  .intro h1{font-size:clamp(44px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.015em}
+  .intro h1{font-size:clamp(40px,4.4vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.015em}
   .meta{margin:20px 0 40px;font-size:17px}
   .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:40px}
   .tile{color:#fff;padding:20px 18px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
@@ -107,7 +108,7 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0;text-wrap:balance}
   .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;background:var(--indigo);color:#fff;font:700 18px Archivo,sans-serif;transition:background .2s,transform .2s}
   .cta:hover{background:#23267a}.cta:active{transform:translateY(1px)}
   .fan{position:relative;height:min(64vh,560px)}
-  .fan img{position:absolute;left:50%;top:50%;width:min(15vw,190px);transform-origin:50% 120%;filter:drop-shadow(6px 12px 14px rgba(20,20,60,.25));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .fan img{position:absolute;left:50%;top:50%;width:min(12.5vw,180px);transform-origin:50% 120%;filter:drop-shadow(6px 12px 14px rgba(20,20,60,.25));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .fan img.emb{width:min(18vw,230px);transform-origin:50% 50%}
   .fan:hover img:nth-child(1){transform:translate(-50%,-50%) translate(-150%,4%) rotate(-24deg)}
   .fan:hover img:nth-child(2){transform:translate(-50%,-50%) translate(-55%,-6%) rotate(-8deg)}
@@ -130,10 +131,10 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0;text-wrap:balance}
         <button class="cta" id="start" type="button">Start the quiz <span aria-hidden="true">→</span></button>
       </div>
       <div class="fan" aria-hidden="true">
-        <img src="a/tag00.webp" alt="" style="transform:translate(-50%,-50%) translate(-105%,6%) rotate(-16deg)">
-        <img src="a/tag03.webp" alt="" style="transform:translate(-50%,-50%) translate(-36%,-3%) rotate(-5deg)">
-        <img src="a/tag09.webp" alt="" style="transform:translate(-50%,-50%) translate(36%,-3%) rotate(5deg)">
-        <img src="a/tag11.webp" alt="" style="transform:translate(-50%,-50%) translate(105%,6%) rotate(16deg)">
+        <img src="a/tag00.webp" alt="" style="transform:translate(-50%,-50%) translate(-92%,6%) rotate(-16deg)">
+        <img src="a/tag03.webp" alt="" style="transform:translate(-50%,-50%) translate(-31%,-3%) rotate(-5deg)">
+        <img src="a/tag09.webp" alt="" style="transform:translate(-50%,-50%) translate(31%,-3%) rotate(5deg)">
+        <img src="a/tag11.webp" alt="" style="transform:translate(-50%,-50%) translate(92%,6%) rotate(16deg)">
       </div>
     </div>
   </div>
@@ -288,8 +289,8 @@ const LABELS=["TOO QUIET","TOO LOUD","TOO SOFT","COLD","CHILDISH","BOSSY","DRAMA
 const INKS=['#2e3192','#f5821f','#12a777','#6b3fa0'];
 const SCHEMES=[['#8ab8e8','#2e3192'],['#f5821f','#f6e23c'],['#12a777','#d9f1b4'],['#6b3fa0','#e2e2e4']];
 const FONTS=['"Darumadrop One"','"Sedgwick Ave Display"','"Permanent Marker"','Silkscreen','"Rubik Wet Paint"'];
-const PAL=[['#2c4bf0','#5fe0a0'],['#e8492a','#f07ef5'],['#1e7a36','#ffffff'],['#e33b4a','#111111'],['#f6e23c','#2c4bf0'],['#f07ef5','#1e7a36'],['#5fe0a0','#111111'],['#111111','#f6e23c'],['#2c4bf0','#ffffff']];
-const GRAD=[['#4aa3f0','#1e7a36','#ffffff'],['#f07ef5','#e8492a','#ffffff'],['#f6e23c','#5fe0a0','#1e7a36'],['#5fe0a0','#2c4bf0','#ffffff']];
+const PAL=[['#2e3192','#8ab8e8'],['#f5821f','#f6e23c'],['#12a777','#d9f1b4'],['#6b3fa0','#e2e2e4'],['#8ab8e8','#2e3192'],['#8c7766','#e2e2e4'],['#a3156b','#e2e2e4'],['#e2e2e4','#2e3192'],['#6b6fb5','#ffffff']];
+const GRAD=[['#8ab8e8','#2e3192','#2e3192'],['#f6e23c','#12a777','#2e3192'],['#e2e2e4','#6b6fb5','#2e3192'],['#f6e23c','#f5821f','#6b3fa0']];
 const SHAPES=['circle','tri','blob','ribbon','squish','blob','circle','ribbon'];
 let li=0,wi=0,si=0;
 const f1=n=>n.toFixed(1);
