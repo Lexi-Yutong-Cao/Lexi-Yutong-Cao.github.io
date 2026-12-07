@@ -6,7 +6,7 @@
 <title>UNDEFINED — Ask Beyond the Type</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Antonio:wght@100;200&family=Archivo:ital,wght@0,400;0,500;0,700;0,800;0,900;1,600&family=Poppins:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=Josefin+Sans:wght@100&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Darumadrop+One&family=Permanent+Marker&family=Rubik+Wet+Paint&family=Sedgwick+Ave+Display&family=Silkscreen:wght@700&family=Antonio:wght@100;200&family=Archivo:ital,wght@0,400;0,500;0,700;0,800;0,900;1,600&family=Poppins:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=Josefin+Sans:wght@100&display=swap" rel="stylesheet">
 <style>
 /* VOICE  loud, collaged, a little absurd — a campaign poster you can mess with
    IDEA   the poster is buried under personality labels; you clear the labels to see who's underneath
@@ -53,6 +53,12 @@ body.to-quiz #hero{opacity:0;transform:scale(1.06)}
 .tag{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;cursor:grab;user-select:none;-webkit-user-drag:none;
   filter:drop-shadow(3px 6px 7px rgba(30,20,30,.28))}
 .tag.held{cursor:grabbing;filter:drop-shadow(8px 16px 14px rgba(30,20,30,.35))}
+.shp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.shp .bx{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center}
+.shp .bx p{margin:0;max-width:92%;line-height:.95;overflow-wrap:normal;word-break:keep-all;hyphens:none;letter-spacing:.01em}
+#tags::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.22;mix-blend-mode:multiply;transition:opacity .4s;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#tags.clean::after{opacity:0}
 .tcard{background:#e2e2e4;padding:.8em .72em}
 .tcard p{margin:0;font:900 1em/1.13 Archivo,"Arial Black",sans-serif;letter-spacing:.005em;overflow-wrap:break-word;hyphens:manual}
 .wcard{display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden}
@@ -281,7 +287,39 @@ const LINES=["You’re so introverted. Maybe don’t go on stage.","You’re too
 const LABELS=["TOO QUIET","TOO LOUD","TOO SOFT","COLD","CHILDISH","BOSSY","DRAMATIC","ROBOT","SHY","OVERTHINKER"];
 const INKS=['#2e3192','#f5821f','#12a777','#6b3fa0'];
 const SCHEMES=[['#8ab8e8','#2e3192'],['#f5821f','#f6e23c'],['#12a777','#d9f1b4'],['#6b3fa0','#e2e2e4']];
-let li=0,wi=0;
+const FONTS=['"Darumadrop One"','"Sedgwick Ave Display"','"Permanent Marker"','Silkscreen','"Rubik Wet Paint"'];
+const PAL=[['#2c4bf0','#5fe0a0'],['#e8492a','#f07ef5'],['#1e7a36','#ffffff'],['#e33b4a','#111111'],['#f6e23c','#2c4bf0'],['#f07ef5','#1e7a36'],['#5fe0a0','#111111'],['#111111','#f6e23c'],['#2c4bf0','#ffffff']];
+const GRAD=[['#4aa3f0','#1e7a36','#ffffff'],['#f07ef5','#e8492a','#ffffff'],['#f6e23c','#5fe0a0','#1e7a36'],['#5fe0a0','#2c4bf0','#ffffff']];
+const SHAPES=['circle','tri','blob','ribbon','squish','blob','circle','ribbon'];
+let li=0,wi=0,si=0;
+const f1=n=>n.toFixed(1);
+function blobPath(w,h,n,j){
+  const p=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI+rnd(-.18,.18),r=rnd(1-j,1);p.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}
+  let d='';for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];if(!i)d+=`M${f1(b[0])},${f1(b[1])}`;
+    d+=`C${f1(b[0]+(c[0]-a[0])/6)},${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)},${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])},${f1(c[1])}`}
+  return d+'Z';
+}
+function shapeTag(){
+  const kind=SHAPES[si%SHAPES.length],idx=si++;let [bg,ink]=PAL[(idx*5)%PAL.length],w,h,svg,box,line=false;
+  if(kind==='circle'){w=h=rnd(195,260);const g=GRAD[idx%GRAD.length],id='g'+idx;ink=g[2];
+    svg=`<defs><radialGradient id="${id}"><stop offset=".15" stop-color="${g[0]}"/><stop offset=".62" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></radialGradient></defs><circle cx="${w/2}" cy="${h/2}" r="${w/2-1}" fill="url(#${id})"/>`;box=[.13,.22,.74,.56];}
+  else if(kind==='tri'){w=rnd(230,295);h=w*.95;const A=[w*.08,h*.08],B=[w*.94,h*.02],C=[w*.56,h*.8];
+    svg=`<path d="M${A}L${B}L${C}Z" fill="${bg}" stroke="${bg}" stroke-width="${w*.08}" stroke-linejoin="round"/><path d="M${w*.5},${h*.74} C${w*.5},${h*.9} ${w*.47},${h*.99} ${w*.55},${h*.99} C${w*.63},${h*.99} ${w*.61},${h*.88} ${w*.62},${h*.74}Z" fill="${bg}"/>`;box=[.2,.08,.6,.4];}
+  else if(kind==='ribbon'){w=rnd(250,330);h=rnd(58,74);svg=`<path d="M${h*.45},0 L${w},0 L${w-h*.45},${h} L0,${h}Z" fill="${bg}"/>`;box=[.1,.1,.8,.8];}
+  else if(kind==='squish'){w=rnd(210,270);h=w*rnd(.85,1.02);svg=`<path d="${blobPath(w,h,6,.12)}" fill="${bg}"/>`;box=[.15,.18,.7,.64];line=true;}
+  else {w=rnd(250,325);h=w*rnd(.62,.8);svg=`<path d="${blobPath(w,h,9,.2)}" fill="${bg}"/>`;box=[.13,.17,.74,.66];line=true;}
+  const txt=line?LINES[li++%LINES.length]:LABELS[wi++%LABELS.length];
+  const el=document.createElement('div');el.className='tag shp';
+  el.innerHTML=`<svg viewBox="0 0 ${f1(w)} ${f1(h)}" aria-hidden="true">${svg}</svg><div class="bx"><p></p></div>`;
+  const bx=el.lastChild,p=bx.firstChild;p.textContent=txt;
+  bx.style.cssText=`left:${box[0]*100}%;top:${box[1]*100}%;width:${box[2]*100}%;height:${box[3]*100}%`;
+  p.style.cssText=`color:${ink};font-family:${FONTS[idx%FONTS.length]},"Arial Black",sans-serif;font-weight:700;transform:rotate(${f1(rnd(-9,9))}deg) skewX(${f1(rnd(-8,8))}deg)`;
+  if(kind==='ribbon')p.style.whiteSpace='nowrap';
+  el._fitTxt={bw:box[2]*w,bh:box[3]*h,start:box[3]*h*(line?.34:(kind==='ribbon'?.8:.62))};
+  return {el,w,h};
+}
+function fitText(el){const f=el._fitTxt;if(!f)return;const p=el.querySelector('p');let s=f.start;p.style.fontSize=s+'px';
+  while((p.scrollWidth>p.clientWidth+1||p.offsetHeight>f.bh*.92)&&s>9){s*=.92;p.style.fontSize=s+'px'}}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let tags=[],z=1,W=innerWidth,H=innerHeight,alive=0,done=true,grab=null,gl=[],pm=null;
@@ -289,7 +327,9 @@ let tags=[],z=1,W=innerWidth,H=innerHeight,alive=0,done=true,grab=null,gl=[],pm=
 function place(t){t.el.style.transform=`translate3d(${t.x-t.w/2}px,${t.y-t.h/2}px,0) rotate(${t.r}deg)`}
 function make(def,x,y){
   let el,w,h,k;
-  if(def==='text'){
+  if(def==='shape'){
+    const r=shapeTag();el=r.el;w=r.w;h=r.h;k='shape';
+  }else if(def==='text'){
     k='card';w=rnd(150,186);h=w*1.5;el=document.createElement('div');el.className='tag tcard';
     const i=li++%LINES.length;el.innerHTML='<p></p>';el.firstChild.textContent=LINES[i];
     el.style.color=INKS[i%INKS.length];el.style.fontSize=(w*0.13)+'px';
@@ -304,21 +344,22 @@ function make(def,x,y){
   el.style.width=w+'px';el.style.height=h+'px';el.style.zIndex=++z;
   const t={el,x,y,w,h,k,r:rnd(-24,24),vx:0,vy:0,vr:0,gone:false,grab:false};
   el._t=t;place(t);layer.appendChild(el);tags.push(t);
+  if(el._fitTxt)fitText(el);
   if(el._fit){const sp=el.firstChild;let f=parseFloat(el.style.fontSize);while(sp.getBoundingClientRect&&sp.offsetHeight>el._fit&&f>12){f*=.92;el.style.fontSize=f+'px'}}
   return t;
 }
 function covered(px,py){
-  return tags.some(t=>{const a=-t.r*Math.PI/180,dx=px-t.x,dy=py-t.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a),f=t.k==='card'?.46:.28;return Math.abs(lx)<t.w*f&&Math.abs(ly)<t.h*f});
+  return tags.some(t=>{const a=-t.r*Math.PI/180,dx=px-t.x,dy=py-t.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a),f=t.k==='card'?.46:t.k==='shape'?.36:.28;return Math.abs(lx)<t.w*f&&Math.abs(ly)<t.h*f});
 }
 function build(){
   layer.innerHTML='';tags=[];W=innerWidth;H=innerHeight;
   const sx=Math.max(120,W/11),sy=Math.max(150,H/6),pts=[];
   for(let y=-20;y<H+50;y+=sy)for(let x=-20;x<W+50;x+=sx)pts.push([x+rnd(-30,30),y+rnd(-30,30)]);
   let bag=[];
-  shuffle(pts).forEach(([x,y])=>{if(!bag.length)bag=shuffle([...IMGS,'text','text','text','text','text','word','word','word','word']);make(bag.pop(),x,y)});
-  for(let py=8;py<H;py+=H/16)for(let px=8;px<W;px+=W/24)if(!covered(px,py))make(Math.random()<.55?'text':'word',px+rnd(-10,10),py+rnd(-10,10));
+  shuffle(pts).forEach(([x,y])=>{if(!bag.length)bag=shuffle([...IMGS,'shape','shape','shape','shape','shape','shape','shape','shape','shape','shape']);make(bag.pop(),x,y)});
+  for(let py=8;py<H;py+=H/12)for(let px=8;px<W;px+=W/18)if(!covered(px,py))make('shape',px+rnd(-10,10),py+rnd(-10,10));
   alive=tags.length;done=false;count();
-  hint.classList.remove('off');$('#abt').classList.remove('blink');$('#hero').classList.remove('p2','p3');
+  layer.classList.remove('clean');hint.classList.remove('off');$('#abt').classList.remove('blink');$('#hero').classList.remove('p2','p3');
 }
 function count(){countEl.textContent=alive}
 function kill(t){if(t.gone)return;t.gone=true;t.el.remove();alive--;count();if(alive===0)finish()}
@@ -376,7 +417,7 @@ $('#clear').addEventListener('click',()=>{
 });
 
 function finish(){
-  done=true;hint.classList.add('off');
+  done=true;hint.classList.add('off');layer.classList.add('clean');
   const abt=$('#abt');
   const hero=$('#hero'),k=reduce?.4:1;
   setTimeout(()=>hero.classList.add('p2'),400*k);          // UNDEFINED logo fades out
@@ -490,6 +531,7 @@ $('#again').addEventListener('click',()=>{for(const k in answers)delete answers[
 $('#replay').addEventListener('click',()=>{document.body.classList.remove('to-quiz');setTimeout(build,600)});
 
 build();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.querySelectorAll('.shp').forEach(fitText));
 }
 </script>
 </body>
