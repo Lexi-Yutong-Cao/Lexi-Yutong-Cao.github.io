@@ -209,11 +209,24 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0;text-wrap:balance}
   .full{position:fixed;inset:0;z-index:4;overflow-y:auto;color:var(--dc)}
   .res{background:var(--bg2);perspective:1600px}
   .res .wrap,.back .wrap{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;padding-top:48px;padding-bottom:40px}
-  .rtop{display:flex;justify-content:space-between;font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+  .res .wrap{display:block}
+  .rsub{font:700 15px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 0}
+  .rgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding:8px 0 40px}
+  .rgrid h4{font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px;padding-bottom:10px;border-bottom:1.5px solid currentColor}
+  .kw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .kw li{border:1.5px solid currentColor;padding:6px 12px;font:600 16px Archivo,sans-serif}
+  .eb{margin:0;padding-left:1.1em;font-size:17px;line-height:1.5}.eb li{margin-bottom:6px}
+  .mrow{display:grid;grid-template-columns:104px 1fr 48px;gap:10px;align-items:center;font:600 13px Archivo,sans-serif;letter-spacing:.03em;margin-bottom:8px}
+  .mrow i{height:10px;background:color-mix(in srgb,currentColor 22%,transparent)}.mrow b{display:block;height:100%;background:currentColor}
+  .mrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+  .mrow.win{font-weight:800}.mrow.win b{background:var(--wc)}
+  .mnote{font-size:13px;margin:10px 0 0;opacity:.8}
+  .stmt .qs{font:900 clamp(20px,2vw,28px)/1.25 Archivo,sans-serif;margin:0 0 14px}
+  .rtop{display:flex;justify-content:space-between;align-items:center;font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
   .rtop button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:44px;padding:0}
   .rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center;padding:24px 0}
   .word{font:900 120px/.95 Archivo,sans-serif;letter-spacing:-.02em;color:var(--wc);margin:0;white-space:nowrap}
-  .rdesc{font-size:clamp(20px,2vw,30px);line-height:1.3;max-width:520px;margin:28px 0 36px}
+  .rdesc{font-size:clamp(17px,1.4vw,21px);line-height:1.5;max-width:600px;margin:18px 0 8px}
   .stereo{position:relative;height:150px;max-width:520px}
   .stereo span{position:absolute;font:italic 600 22px Archivo,sans-serif;white-space:nowrap}
   .stereo span:nth-child(1){left:2%;top:0;transform:rotate(-6deg)}.stereo span:nth-child(2){left:52%;top:42px;transform:rotate(4deg)}.stereo span:nth-child(3){left:12%;top:96px;transform:rotate(-3deg)}
@@ -242,14 +255,19 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0;text-wrap:balance}
   .tline{font-size:20px;margin:0 0 24px}
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;font-size:15px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none}
   .toast.on{opacity:1}
-  @media (max-width:900px){.rbody,.bgrid,.tcards{grid-template-columns:1fr}.rart{width:260px}.stereo{height:130px}}
+  @media (max-width:900px){.rbody,.bgrid,.tcards,.rgrid{grid-template-columns:1fr}.rart{width:260px}.stereo{height:130px}}
   </style>
   <div class="view full res" id="vResult">
     <div class="wrap" id="resCard">
       <div class="rtop"><span>Quiz result</span><button id="share" type="button">Share</button></div>
       <div class="rbody">
-        <div><h2 class="word" id="rWord">GRAVITY</h2><p class="rdesc" id="rDesc"></p><div class="stereo" id="rStereo"></div></div>
+        <div><h2 class="word" id="rWord">GRAVITY</h2><p class="rsub" id="rSub"></p><p class="rdesc" id="rDesc"></p></div>
         <img class="rart" id="rArt" src="a/sun.webp" alt="">
+      </div>
+      <div class="rgrid">
+        <section><h4>Keywords</h4><ul class="kw" id="rKw"></ul></section>
+        <section><h4>Everyday behaviors</h4><ul class="eb" id="rEb"></ul></section>
+        <section><h4>Your answers</h4><div class="mix" id="rMix"></div><p class="mnote">Share of your 24 answers that fell into each type.</p></section>
       </div>
       <div class="rfoot"><span>ASK BEYOND THE TYPE</span><button class="lime" id="flip" type="button">Flip the card ↻</button></div>
     </div>
@@ -258,7 +276,7 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0;text-wrap:balance}
     <div class="wrap" id="backCard">
       <div class="rtop"><span>The other side</span><span id="bWord">GRAVITY</span></div>
       <div class="bgrid">
-        <div class="stmt"><small>The answer that decided it</small><p class="ev" id="bEv"></p><div id="bPunWrap"><small>Another way to read it</small><p class="pun" id="bPun"></p></div></div>
+        <div class="stmt"><small>The answer that decided it</small><p class="ev" id="bEv"></p><div id="bPunWrap"><small>Question the result</small><p class="qs" id="bQs"></p><p class="pun" id="bPun"></p></div></div>
         <div class="bbtns"><button class="lime" id="really" type="button">Wait… is this really me?</button><button class="outline" id="again" type="button">Take the quiz again</button></div>
       </div>
       <div></div>
@@ -428,41 +446,65 @@ function finish(){
 }
 
 /* ---------- quiz ---------- */
-// [question, [answer, word] x3]  — words and order from the scoring table
+// [question, [answer, type] x3] — copy and scoring from the quiz logic document (section 03)
 const Q=[
 ["Which way do you hang the toilet paper?",[["Over the top. That's how I've always done it.","GRAVITY"],["Underneath. If someone flips it, I'll flip it back.","FRICTION"],["I still remember an argument I had about this.","RESIDUE"]]],
-["The microwave has one second left. What do you do?",[["Open it before it can beep.","FRICTION"],["Remember the time the beep woke up my roommate.","RESIDUE"],["Go get a fork and forget what I was heating.","DRIFT"]]],
-["You wave at someone who wasn't waving at you. What happens next?",[["Think about it for the next six years.","RESIDUE"],["Keep walking and get distracted by something else.","DRIFT"],["Turn the wave into a stretch.","DEFLECTION"]]],
-["You said you'd leave at eight. It's now eight. What are you doing?",[["Still looking for my keys. Eight has become “around eight.”","DRIFT"],["Texting “Leaving now!” from the bathroom.","DEFLECTION"],["Running out the door in whatever I'm already wearing.","IMPULSE"]]],
-["Someone asks why you're wearing mismatched socks. What do you say?",[["“They're from different collections.”","DEFLECTION"],["I grab another sock and change it immediately.","IMPULSE"],["“I always put the left sock on first. The other one just has to show up.”","GRAVITY"]]],
-["There's one fry left on the plate. What happens to it?",[["I eat it while asking if anyone wants it.","IMPULSE"],["I leave it for the friend who always eats the last one.","GRAVITY"],["I cut it into pieces and call a group vote.","FRICTION"]]],
-["Someone's sitting in your usual seat. What do you do?",[["Sit as close to my usual spot as possible.","GRAVITY"],["Sit in the chair everyone treats as off-limits.","FRICTION"],["Think about how strange the room feels for the rest of class.","RESIDUE"]]],
-["How do you eat a Kit Kat?",[["Bite straight across the whole thing.","FRICTION"],["Remember the last time someone judged me for how I ate it.","RESIDUE"],["Put it down and rediscover it an hour later.","DRIFT"]]],
-["Someone replies to your message with just “Okay.” What do you do?",[["Reread the conversation later that night.","RESIDUE"],["Open another message and forget about the reply.","DRIFT"],["Send a picture of my lunch. New topic.","DEFLECTION"]]],
-["You spill coffee during a presentation. What's your first reaction?",[["Adjust my presentation around the spill.","DRIFT"],["Say, “It's part of the presentation.”","DEFLECTION"],["Grab the closest sheet of paper. That might be my work.","IMPULSE"]]],
-["Your roommate asks why there's a pile of clothes on your chair.",[["Tell them it's my latest installation.","DEFLECTION"],["Immediately throw everything into the laundry basket.","IMPULSE"],["Explain that this is where I've always put my clothes.","GRAVITY"]]],
-["Where do you squeeze the toothpaste tube?",[["Wherever my hand happens to be.","IMPULSE"],["From the bottom, every single time.","GRAVITY"],["From the middle, especially if someone tells me not to.","FRICTION"]]],
-["What do you name your final design file?",[["Use the same naming format I use for every project.","GRAVITY"],["Ignore the suggested naming system and invent my own.","FRICTION"],["Name it FINAL and remember the last time that turned out to be a lie.","RESIDUE"]]],
-["The printer has jammed again. What's your next move?",[["Try a different printing method, even if it goes against the instructions.","FRICTION"],["Remember every previous time this printer has betrayed me.","RESIDUE"],["Start working on something else while I wait.","DRIFT"]]],
-["You say “Happy birthday,” and they reply “You too.” Now what?",[["Remember it every time their birthday comes around.","RESIDUE"],["Continue chatting and forget it happened.","DRIFT"],["Immediately ask what kind of cake they're having.","DEFLECTION"]]],
-["You have three unfinished projects open on your computer. What happens next?",[["Start exploring a fourth idea.","DRIFT"],["Switch windows whenever someone asks about my progress.","DEFLECTION"],["Suddenly delete an entire layout and start over.","IMPULSE"]]],
-["Someone catches you talking to yourself. What do you do?",[["Say I was rehearsing for something.","DEFLECTION"],["Immediately start talking to them instead.","IMPULSE"],["Explain that talking to myself is part of my usual routine.","GRAVITY"]]],
-["There's a new drink on the café menu. What do you order?",[["Whatever catches my attention first.","IMPULSE"],["My usual. They already know my order.","GRAVITY"],["Something completely different from what everyone recommends.","FRICTION"]]],
-["Should all your clothes hang in the same direction?",[["Yes. That's how I've always arranged them.","GRAVITY"],["Someone just lined them up. I turn one around.","FRICTION"],["Yes. I still remember the last time someone criticized my messy closet.","RESIDUE"]]],
-["A sticker won't peel off in one piece. What do you do?",[["Ignore the instructions and invent my own way to remove it.","FRICTION"],["Remember the glue that the last sticker left behind.","RESIDUE"],["Get distracted halfway through and leave it there.","DRIFT"]]],
-["An embarrassing photo of you appears in the group chat. How do you react?",[["Think about the photo again before going to sleep.","RESIDUE"],["Get distracted by the next message.","DRIFT"],["Reply, “Great lighting, though.”","DEFLECTION"]]],
-["Your browser has too many tabs open. What do you do?",[["Open another tab and forget what I was originally researching.","DRIFT"],["Switch windows whenever someone mentions my tabs.","DEFLECTION"],["Close a bunch of tabs at once without looking.","IMPULSE"]]],
-["You accidentally enter the wrong classroom. What do you do?",[["Pretend I was looking for someone.","DEFLECTION"],["Immediately turn around and walk out.","IMPULSE"],["Return to a familiar classroom to figure out where to go.","GRAVITY"]]],
-["You receive a gift you weren't expecting. How do you open it?",[["Rip it open immediately.","IMPULSE"],["Follow the same gift-opening tradition I've always followed.","GRAVITY"],["Open it from the side marked “Do not open here.”","FRICTION"]]]];
-// result screens (copy + colours from the Figma result frames)
+["The microwave has one second left. What do you do?",[["Open it before it can beep.","FRICTION"],["Remember the time it woke up my roommate.","RESIDUE"],["Go get a fork and forget what I was heating.","DRIFT"]]],
+["You wave at someone who wasn't waving at you. Now what?",[["Think about it for the next six years.","RESIDUE"],["Keep walking and get distracted.","DRIFT"],["Turn the wave into a stretch.","DEFLECTION"]]],
+["You said you'd leave at eight. It's eight. What are you doing?",[["Still looking for my keys.","DRIFT"],["Texting \u201cLeaving now!\u201d from the bathroom.","DEFLECTION"],["Running out the door in whatever I'm wearing.","IMPULSE"]]],
+["Someone asks about your mismatched socks. What do you say?",[["\u201cThey're from different collections.\u201d","DEFLECTION"],["Immediately grab another sock.","IMPULSE"],["\u201cI always put my left sock on first.\u201d","GRAVITY"]]],
+["There's one fry left. What happens to it?",[["Eat it while asking if anyone wants it.","IMPULSE"],["Leave it for the friend who always takes the last one.","GRAVITY"],["Cut it into pieces and call a group vote.","FRICTION"]]],
+["Someone's sitting in your usual seat. What do you do?",[["Sit as close to it as possible.","GRAVITY"],["Sit in the chair everyone treats as off-limits.","FRICTION"],["Think about how strange the room feels.","RESIDUE"]]],
+["How do you eat a Kit Kat?",[["Bite straight across the whole thing.","FRICTION"],["Remember the last time someone judged me for it.","RESIDUE"],["Put it down and rediscover it an hour later.","DRIFT"]]],
+["Someone replies to your message with just \u201cOkay.\u201d",[["Reread the conversation later.","RESIDUE"],["Open another message and forget about it.","DRIFT"],["Send a picture of my lunch to change the subject.","DEFLECTION"]]],
+["You spill coffee during a presentation. What's your first reaction?",[["Adjust my presentation around the spill.","DRIFT"],["Say, \u201cIt's part of the presentation.\u201d","DEFLECTION"],["Grab the nearest sheet of paper.","IMPULSE"]]],
+["Your roommate asks about the pile of clothes on your chair.",[["Tell them it's my latest installation.","DEFLECTION"],["Throw everything into the laundry basket.","IMPULSE"],["Explain that this is where I've always put my clothes.","GRAVITY"]]],
+["Where do you squeeze the toothpaste tube?",[["Wherever my hand happens to be.","IMPULSE"],["From the bottom, every time.","GRAVITY"],["From the middle, especially if someone tells me not to.","FRICTION"]]],
+["What do you name your final design file?",[["Use my usual naming format.","GRAVITY"],["Ignore the suggested format and invent my own.","FRICTION"],["Name it FINAL and remember the last time that was a lie.","RESIDUE"]]],
+["The printer has jammed again. What do you do?",[["Try my own method despite the instructions.","FRICTION"],["Remember every previous printer failure.","RESIDUE"],["Start working on something else.","DRIFT"]]],
+["They say \u201cYou too\u201d after you wish them a happy birthday.",[["Remember it every year.","RESIDUE"],["Continue chatting and forget about it.","DRIFT"],["Ask what kind of cake they're having.","DEFLECTION"]]],
+["You have three unfinished projects. What's next?",[["Start exploring a fourth idea.","DRIFT"],["Switch windows when someone asks about my progress.","DEFLECTION"],["Suddenly delete a layout and start over.","IMPULSE"]]],
+["Someone catches you talking to yourself.",[["Say I was rehearsing.","DEFLECTION"],["Immediately start talking to them.","IMPULSE"],["Explain that it's part of my usual routine.","GRAVITY"]]],
+["There's a new drink on the menu. What do you order?",[["Whatever catches my attention first.","IMPULSE"],["My usual order.","GRAVITY"],["Something different from what everyone recommends.","FRICTION"]]],
+["Should all your clothes hang in the same direction?",[["Yes. I've always arranged them that way.","GRAVITY"],["Someone lined them up. I turn one around.","FRICTION"],["I remember the last time someone criticized my closet.","RESIDUE"]]],
+["A sticker won't peel off cleanly. What do you do?",[["Invent my own removal method.","FRICTION"],["Remember the glue the last sticker left behind.","RESIDUE"],["Get distracted halfway through and leave it there.","DRIFT"]]],
+["An embarrassing photo of you appears in the group chat.",[["Think about it before going to sleep.","RESIDUE"],["Get distracted by the next message.","DRIFT"],["Reply, \u201cGreat lighting, though.\u201d","DEFLECTION"]]],
+["Your browser has too many tabs open.",[["Open another tab and forget my original task.","DRIFT"],["Switch windows when someone mentions my tabs.","DEFLECTION"],["Close a bunch of tabs without looking.","IMPULSE"]]],
+["You accidentally enter the wrong classroom.",[["Pretend I was looking for someone.","DEFLECTION"],["Immediately turn around and walk out.","IMPULSE"],["Return to a classroom I know to figure out where to go.","GRAVITY"]]],
+["You receive an unexpected gift. How do you open it?",[["Rip it open immediately.","IMPULSE"],["Follow my usual gift-opening tradition.","GRAVITY"],["Open it from the side marked \u201cDo not open here.\u201d","FRICTION"]]]];
+const TYPES=['GRAVITY','FRICTION','RESIDUE','DRIFT','DEFLECTION','IMPULSE'];
+// result pages (copy from the document, section 01; colours and art from the Figma result frames)
 const WORDS={
-GRAVITY:{bg:'#6b6fb5',wc:'#2e3192',dc:'#e2e2e4',desc:'You find your way back to familiar things.',labels:['PREDICTABLE','BORING','STUBBORN'],art:'sun',pun:'Or maybe you just liked the view.'},
-FRICTION:{bg:'#8c7766',wc:'#5bc4f1',dc:'#e2e2e4',desc:'You like to push against the way things are usually done.',labels:['DIFFICULT','REBEL','ANNOYING'],art:'xemb'},
-RESIDUE:{bg:'#e2e2e4',wc:'#6b2d8b',dc:'#2e3192',desc:'Small moments tend to stay with you.',labels:['OVERTHINKER','CLINGY','STUCK'],art:'tag06'},
-DRIFT:{bg:'#2e3192',wc:'#5bc4f1',dc:'#e2e2e4',desc:'Your plans tend to wander.',labels:['FLAKY','LAZY','UNRELIABLE'],art:'bubble'},
-DEFLECTION:{bg:'#6b2d8b',wc:'#e2e2e4',dc:'#e2e2e4',desc:'You know how to send a moment in another direction.',labels:['AVOIDANT','FAKE','EVASIVE'],art:'burst'},
-IMPULSE:{bg:'#8c7766',wc:'#a3156b',dc:'#e2e2e4',desc:'Sometimes you act before you’ve finished deciding.',labels:['RECKLESS','CARELESS','HASTY'],art:'tag07'},
-AMBIGUITY:{bg:'#00a67e',wc:'#2e3192',dc:'#e2e2e4',desc:'You can see more than one way to read a situation.',labels:['INDECISIVE','VAGUE','CONFUSED'],art:'tag12'}};
+GRAVITY:{bg:'#6b6fb5',wc:'#2e3192',dc:'#e2e2e4',art:'sun',sub:'The Grounded Type',
+ intro:'You are drawn to familiarity and stability. You find comfort in routines, familiar environments, and predictable patterns. You often return to the people, places, and experiences that make you feel grounded. Even in a changing environment, familiar things can bring you a sense of security.',
+ kw:['Grounded','Consistent','Familiar','Steady','Reliable'],
+ eb:['You always sit in the same seat.','You order the same drink at your favorite caf\u00e9.','You follow the same routines every morning.','You always hang the toilet paper the same way.'],
+ qr:['You always sit in the same seat.','Maybe you just like the view.']},
+FRICTION:{bg:'#8c7766',wc:'#5bc4f1',dc:'#e2e2e4',art:'xemb',sub:'The Rebellious Type',
+ intro:'You have a tendency to question conventions and resist expectations. You value independence and enjoy exploring alternative ways of doing things. When everyone follows the same pattern, you may feel curious about what happens when you break it. You are comfortable making choices that challenge familiar rules.',
+ kw:['Rebellious','Independent','Unconventional','Assertive','Daring'],
+ eb:['You bite straight across a Kit Kat.','You hang your clothes in different directions.','You squeeze toothpaste from the middle.','You order something different from what everyone recommends.'],
+ qr:['You bite your Kit Kat from the wrong side.','But who decided which side was wrong?']},
+RESIDUE:{bg:'#e2e2e4',wc:'#6b2d8b',dc:'#2e3192',art:'tag06',sub:'The Reflective Type',
+ intro:'Small moments tend to stay with you long after they have passed. You are attentive to details, emotions, and memories, and you often revisit your experiences to understand them more deeply. The impressions left by people and situations can continue to shape the way you think, feel, and respond.',
+ kw:['Reflective','Sensitive','Observant','Nostalgic','Introspective'],
+ eb:['You remember an awkward conversation from years ago.','You reread old messages.','You remember small details that others have forgotten.','You replay embarrassing moments before falling asleep.'],
+ qr:['You still remember that awkward moment.','Maybe it was simply unforgettable.']},
+DRIFT:{bg:'#2e3192',wc:'#5bc4f1',dc:'#e2e2e4',art:'bubble',sub:'The Adaptable Type',
+ intro:'You are adaptable and open to unexpected possibilities. Your attention and interests often shift with your surroundings, allowing you to explore new directions as they appear. You enjoy having the freedom to adjust your plans and follow your curiosity. Sometimes, an unplanned detour becomes the most interesting part of your day.',
+ kw:['Adaptable','Flexible','Spontaneous','Explorative','Open-minded'],
+ eb:['You open another browser tab and forget your original task.','You start a new project before finishing the previous one.','You change your plans throughout the day.','You walk away from the microwave to do something else.'],
+ qr:['You forgot what was in the microwave.','You just went to get a fork.']},
+DEFLECTION:{bg:'#6b2d8b',wc:'#e2e2e4',dc:'#e2e2e4',art:'burst',sub:'The Evasive Type',
+ intro:'You are quick to find alternative ways through uncomfortable situations. When faced with awkwardness or tension, you may use humor, distraction, or a change of subject to redirect the moment. Your ability to shift perspectives allows you to navigate unexpected social situations in creative ways.',
+ kw:['Evasive','Quick-witted','Humorous','Diplomatic','Resourceful'],
+ eb:['You turn an accidental wave into a stretch.','You use humor to cover an embarrassing moment.','You suddenly change the subject during an awkward conversation.','You pretend you entered the wrong classroom on purpose.'],
+ qr:['You turned an accidental wave into a stretch.','What else were you supposed to do?']},
+IMPULSE:{bg:'#8c7766',wc:'#a3156b',dc:'#e2e2e4',art:'tag07',sub:'The Impulsive Type',
+ intro:'You are guided by immediate feelings, instincts, and curiosity. You often respond to a situation through action, discovering possibilities as you go. You enjoy unexpected experiences and the excitement of making spontaneous decisions. Sometimes, your actions arrive before your explanations do.',
+ kw:['Impulsive','Instinctive','Energetic','Adventurous','Decisive'],
+ eb:['You eat the last fry while asking if anyone wants it.','You open a gift immediately.','You order the first thing that catches your attention.','You press a button before checking what it does.'],
+ qr:['You ate the last fry without thinking.','Maybe you were just hungry.']}};
 const N=Q.length,PER=4,PAGES=N/PER,answers={};let page=1,result=null;
 const pad=n=>String(n).padStart(2,'0');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -491,11 +533,11 @@ $('#grid').addEventListener('click',e=>{
   $('#answered').textContent=`${nAns()} of ${N} answered`;
 });
 function score(){
-  const t={};let last={};
-  for(let q=1;q<=N;q++){if(answers[q]===undefined)continue;const w=Q[q-1][1][answers[q]][1];t[w]=(t[w]||0)+1;last[w]=q}
-  const max=Math.max(0,...Object.values(t)),top=Object.keys(t).filter(w=>t[w]===max);
-  const word=top.length===1?top[0]:'AMBIGUITY';
-  const evQ=Math.max(...top.map(w=>last[w]));
+  const t=Object.fromEntries(TYPES.map(w=>[w,0]));
+  for(let q=1;q<=N;q++){if(answers[q]===undefined)continue;t[Q[q-1][1][answers[q]][1]]++}
+  const max=Math.max(...Object.values(t)),top=TYPES.filter(w=>t[w]===max);
+  let word=top[0],evQ=0;
+  for(let q=N;q>=1;q--){if(answers[q]===undefined)continue;const w=Q[q-1][1][answers[q]][1];if(top.includes(w)){word=w;evQ=q;break}}
   return {word,tally:t,evQ};
 }
 function seeWord(){
@@ -506,17 +548,20 @@ function seeWord(){
 function showResult(){
   const d=WORDS[result.word],r=$('#vResult');
   r.style.setProperty('--bg2',d.bg);r.style.setProperty('--wc',d.wc);r.style.setProperty('--dc',d.dc);
-  const wEl=$('#rWord'),wide=innerWidth>900;wEl.textContent=result.word;wEl.style.fontSize=`min(200px,${((wide?52:88)/(result.word.length*0.74)).toFixed(2)}vw)`;$('#rDesc').textContent=d.desc;
-  $('#rStereo').innerHTML=d.labels.map(l=>`<span>“${l}”</span>`).join('');
+  const wEl=$('#rWord'),wide=innerWidth>900;wEl.textContent=result.word;wEl.style.fontSize=`min(200px,${((wide?52:88)/(result.word.length*0.74)).toFixed(2)}vw)`;
+  $('#rSub').textContent=d.sub;$('#rDesc').textContent=d.intro;
+  $('#rKw').innerHTML=d.kw.map(k=>`<li>${esc(k)}</li>`).join('');
+  $('#rEb').innerHTML=d.eb.map(k=>`<li>${esc(k)}</li>`).join('');
+  $('#rMix').innerHTML=TYPES.map(w=>{const sc=result.tally[w],pct=Math.round(sc/N*1000)/10;return `<div class="mrow${w===result.word?' win':''}"><span>${w}</span><i><b style="width:${(sc/12*100).toFixed(1)}%"></b></i><em>${pct}%</em></div>`}).join('');
   $('#rArt').src='a/'+d.art+'.webp';
   $('#resCard').classList.remove('flip-out');show('vResult');
 }
 function showBack(){
   const d=WORDS[result.word],[qt,opts]=Q[result.evQ-1];
   $('#bWord').textContent=result.word;
-  $('#bEv').textContent=`Q${pad(result.evQ)} · ${qt}\nYou said: “${opts[answers[result.evQ]][0].replace(/^“|”$/g,'')}”`;
+  $('#bEv').textContent=`Q${pad(result.evQ)} \u00b7 ${qt}\nYou said: \u201c${opts[answers[result.evQ]][0].replace(/^\u201c|\u201d$/g,'')}\u201d`;
   $('#bEv').style.whiteSpace='pre-line';
-  $('#bPunWrap').hidden=!d.pun;$('#bPun').textContent=d.pun||'';
+  $('#bQs').textContent=d.qr[0];$('#bPun').textContent=d.qr[1];
   show('vBack');$('#backCard').classList.add('flip-in');setTimeout(()=>$('#backCard').classList.remove('flip-in'),340);
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
