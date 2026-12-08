@@ -427,29 +427,30 @@ const TAGC=[['#2e3192','#ffffff'],['#6c48a8','#ffffff'],['#6b6fb5','#ffffff'],['
 function ltag(text,ci,cls=''){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='lt '+cls;d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML='<span class="t"></span>';d.firstChild.textContent=text;return d}
 
 /* ---------- intro ---------- */
-const STICK=[['tag13',220],['tag06',150],['tag12',140],['g_residue',150],['bolt_blue',140],['tag05',210]];
+const STICK=[['tag06',200],['tag07',210],['tag12',190],['tag15',200],['heart1',180],['dome',220],['g_residue',210],['g_impulse',230],['g_drift',250],['g_deflection',240],['g_friction',240],['burst',210]];
 const layer=$('#tags'),hint=$('#hint'),countEl=$('#count');
 let tags=[],z=1,W=innerWidth,H=innerHeight,alive=0,done=true,grab=null,gl=[],pm=null;
 function fitStage(){const s=Math.max(innerWidth/1512,innerHeight/982),st=$('#stage');st.style.width=1512*s+'px';st.style.height=982*s+'px'}
 function place(t){t.el.style.transform=`translate3d(${t.x-t.w/2}px,${t.y-t.h/2}px,0) rotate(${t.r}deg)`}
 function make(def,x,y){
   let el;const k=Math.min(1,Math.max(.62,W/1512));
-  if(def.s!=null){el=ltag(SENTENCES[def.s],def.c);el.style.setProperty('--fs',(rnd(25,31)*k).toFixed(1)+'px');el.style.setProperty('--mw',rnd(11,15).toFixed(1)+'em')}
-  else{el=document.createElement('div');el.className='lt st';const w=def[1]*k*rnd(.9,1.15);el.innerHTML=`<img src="a/${def[0]}.webp" alt="" draggable="false">`;el.style.width=w+'px';el.style.height=w+'px'}
+  if(def.s!=null){el=ltag(SENTENCES[def.s],def.c);el.style.setProperty('--fs',(rnd(23,28)*k).toFixed(1)+'px');el.style.setProperty('--mw',rnd(10,12.5).toFixed(1)+'em')}
+  else{el=document.createElement('div');el.className='lt st';const w=def[1]*k*rnd(1.15,1.4);el.innerHTML=`<img src="a/${def[0]}.webp" alt="" draggable="false">`;el.style.width=w+'px';el.style.height=w+'px'}
   el.style.zIndex=++z;layer.appendChild(el);
   const w=el.offsetWidth,h=el.offsetHeight;
   const t={el,x,y,w,h,r:rnd(-22,22),vx:0,vy:0,vr:0,gone:false,grab:false};
   el._t=t;place(t);tags.push(t);return t;
 }
 function covered(px,py){return tags.some(t=>{const a=-t.r*Math.PI/180,dx=px-t.x,dy=py-t.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);return Math.abs(lx)<t.w*.42&&Math.abs(ly)<t.h*.4})}
-function build(){
-  layer.innerHTML='';tags=[];W=innerWidth;H=innerHeight;
-  const defs=[];SENTENCES.forEach((s,i)=>defs.push({s:i,c:i}));SENTENCES.forEach((s,i)=>defs.push({s:i,c:i+5}));
-  const sx=Math.max(170,W/7),sy=Math.max(95,H/8),pts=[];
-  for(let y=10;y<H+40;y+=sy)for(let x=-10;x<W+60;x+=sx)pts.push([x+rnd(-40,40),y+rnd(-25,25)]);
-  shuffle(pts);let bag=[];
-  pts.forEach(([x,y],i)=>{if(!bag.length)bag=shuffle([...defs.slice(0),...STICK]);make(bag.pop(),x,y)});
-  for(let py=10;py<H;py+=H/16)for(let px=10;px<W;px+=W/22)if(!covered(px,py))make({s:(Math.random()*SENTENCES.length)|0,c:(Math.random()*11)|0},px,py);
+function build(){ // 15–20 stereotype tags mixed with the abstract geometric stickers from the .ai
+  layer.innerHTML='';tags=[];W=innerWidth;H=innerHeight;const small=W<700;
+  const nT=small?10:18,nS=small?6:12;
+  const tg=shuffle([...SENTENCES.keys()]).slice(0,nT).map((s,i)=>({s,c:i}));
+  const st=shuffle(STICK.slice()).slice(0,nS);
+  const items=[];let i=0,j=0;
+  while(i<tg.length||j<st.length){if(i<tg.length)items.push(tg[i++]);if(i<tg.length&&(j>=st.length||Math.random()<.5))items.push(tg[i++]);if(j<st.length)items.push(st[j++])}
+  const n=items.length,cols=Math.max(3,Math.round(Math.sqrt(n*W/H))),rows=Math.ceil(n/cols),cw=W/cols,ch=H/rows;
+  items.forEach((d,k)=>{const r=Math.floor(k/cols),c0=k%cols,c=r%2?cols-1-c0:c0;make(d,(c+.5)*cw+rnd(-.22,.22)*cw,(r+.5)*ch+rnd(-.2,.2)*ch)});
   alive=tags.length;done=false;countEl.textContent=alive;hint.classList.remove('off');
   $$('.word').forEach(w=>w.classList.remove('on'));
 }
