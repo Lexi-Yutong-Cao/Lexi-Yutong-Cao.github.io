@@ -2,582 +2,596 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UNDEFINED — Ask Beyond the Type</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Darumadrop+One&family=Permanent+Marker&family=Rubik+Wet+Paint&family=Sedgwick+Ave+Display&family=Silkscreen:wght@700&family=Antonio:wght@100;200&family=Archivo:ital,wght@0,400;0,500;0,700;0,800;0,900;1,600&family=Poppins:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=Josefin+Sans:wght@100&display=swap" rel="stylesheet">
+<meta name="description" content="UNDEFINED · Ask beyond the type. A campaign that challenges personality stereotypes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="a/intro_base.webp">
 <style>
-/* VOICE  loud, collaged, a little absurd — a campaign poster you can mess with
-   IDEA   the poster is buried under personality labels; you clear the labels to see who's underneath
-   PICTURE the UNDEFINED poster rebuilt from the .ai artwork, under a full-screen pile of draggable tags
-   COLOUR poster grain grey, campaign green/brown/purple; quiz in indigo #2E3192 on #E2E2E4 (from Figma)
-   TYPE   artwork lettering as images; Archivo + IBM Plex Sans for the quiz UI
-   LAYOUT fixed 16:10 poster stage centred in the viewport; quiz = two-column intro, 2×2 question grid */
-:root{color-scheme:light;--ink:#1a1a1a;--indigo:#2E3192;--indigo2:#6B6FB5;--indigo3:#6466AA;--brown:#8C7766;--grey:#E2E2E4;--card:#F4F4F5}
-*{box-sizing:border-box;min-width:0}
+/* UNDEFINED — Ask Beyond the Type
+   Visual language from the campaign .ai: light grain paper with a dark vignette, outlined condensed type,
+   luggage-tag labels, grainy stickers, and the cream / warm-grey result cards. */
+:root{--paper:#e9e9e9;--ink:#2b2b2b;--soft:#5d5d5d;--line:#6b6b6b;
+  --indigo:#2e3192;--purple:#6c48a8;--green:#00a870;--orange:#f5821f;--pink:#e6208e;--plum:#803090;--sky:#8ab8e8;--yellow:#f6e23c;--mid:#6b6fb5;--brown:#8c7766;--warm:#9c9894;--cream:#f4f0e8;
+  --hdr:96px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:#e9e7e7;overflow:hidden}
-button{font:inherit;cursor:pointer}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}
+body.app{overflow-y:auto}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* paper: grain + vignette, fixed behind everything */
+.paper{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--paper)}
+.paper::before{content:"";position:absolute;inset:0;background:url(a/grain.webp) 0 0/300px;mix-blend-mode:overlay;opacity:.9}
+.paper::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px 18px rgba(70,70,70,.55),inset 0 0 220px rgba(120,120,120,.35)}
+
+/* ---------- luggage tag ---------- */
+.lt{position:absolute;left:0;top:0;filter:drop-shadow(3px 7px 7px rgba(30,25,30,.28));touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.lt .t{display:block;background:var(--bg);color:var(--ink2,#fff);font:700 var(--fs,28px)/1.12 Inter,sans-serif;letter-spacing:-.005em;
+  padding:.72em 1.15em .8em 2.55em;max-width:var(--mw,15.5em);width:max-content;
+  clip-path:polygon(1.25em 0,100% 0,100% 100%,1.25em 100%,0 calc(100% - 1.02em),0 1.02em);
+  -webkit-mask:radial-gradient(circle at 1.02em 50%,transparent .46em,#000 calc(.46em + .5px));mask:radial-gradient(circle at 1.02em 50%,transparent .46em,#000 calc(.46em + .5px))}
+.lt.held{filter:drop-shadow(8px 16px 14px rgba(30,25,30,.32));cursor:grabbing}
+.lt.st{filter:drop-shadow(3px 7px 7px rgba(30,25,30,.25))}
+.lt.st img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:5;overflow:hidden;transition:opacity .9s ease,transform .9s ease}
+#intro.leave{opacity:0;transform:scale(1.04);pointer-events:none}
+.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.stage img{position:absolute;max-width:none}
+#base{inset:0;width:100%;height:100%}
+.word{opacity:0;filter:blur(10px);transform:translateY(10px);transition:opacity .7s ease,filter .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.word.on{opacity:1;filter:none;transform:none}
+#tags{position:absolute;inset:0;z-index:3;cursor:grab}
+#hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:16px;background:rgba(43,43,43,.86);color:#fff;padding:10px 12px 10px 22px;border-radius:999px;font:600 15px Inter,sans-serif;transition:opacity .4s;white-space:nowrap}
+#hint.off{opacity:0;pointer-events:none}
+#hint button{border:0;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font:700 14px Inter,sans-serif}
+#count{font-variant-numeric:tabular-nums}
+
+/* ---------- app shell ---------- */
+#app{position:relative;z-index:1;min-height:100%;opacity:0;visibility:hidden;transition:opacity .8s ease .1s}
+body.app #app{opacity:1;visibility:visible}
+header.top{position:sticky;top:0;z-index:20;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+header.top::before{content:"";position:absolute;inset:0;background:rgba(233,233,233,0);transition:background .3s;pointer-events:none}
+header.top.scrolled::before{background:rgba(233,233,233,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.home-link{position:relative;border:0;background:none;padding:0}
+.home-link img{height:62px;width:auto}
+nav{position:relative;display:flex;gap:6px}
+nav button{position:relative;isolation:isolate;border:0;background:none;padding:10px 16px 10px 30px;font:900 20px/1 Inter,sans-serif;letter-spacing:.04em;color:#fff;-webkit-text-stroke:1.3px #8f8f8f;paint-order:stroke fill;text-shadow:2px 3px 4px rgba(0,0,0,.18);transition:transform .2s}
+nav button::before{content:"";position:absolute;inset:0;background:var(--bg,transparent);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 calc(100% - 12px),0 12px);-webkit-mask:radial-gradient(circle at 11px 50%,transparent 5px,#000 5.5px);mask:radial-gradient(circle at 11px 50%,transparent 5px,#000 5.5px);z-index:-1;opacity:0;transition:opacity .2s}
+nav button:hover{transform:rotate(-3deg)}
+nav button[aria-current=page]{-webkit-text-stroke:0;text-shadow:none}
+nav button[aria-current=page]::before{opacity:1}
+.view{display:none;position:relative;min-height:calc(100vh - var(--hdr));padding:0 40px 60px}
+.view.on{display:block;animation:vin .5s ease}
+@keyframes vin{from{opacity:0;transform:translateY(12px)}}
+.wrap{max-width:1360px;margin:0 auto;position:relative}
+.outline{font-family:Anton,Impact,sans-serif;font-weight:400;color:#f2f2f1;-webkit-text-stroke:2px #666;paint-order:stroke fill;letter-spacing:.005em;line-height:.95;text-transform:uppercase;margin:0}
+.eyebrow{font:800 14px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+.deco{position:absolute;pointer-events:none;filter:drop-shadow(4px 8px 8px rgba(0,0,0,.22))}
+.swing{transform-origin:12% 50%;animation:swing 5s ease-in-out infinite}
+@keyframes swing{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+
+/* tag buttons */
+.tagbtn{position:relative;border:0;background:none;padding:0;text-align:left;filter:drop-shadow(4px 9px 9px rgba(30,25,30,.28));transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .25s}
+.tagbtn .t{display:block;background:var(--bg);color:var(--ink2,#fff);padding:.85em 1.3em .9em 3em;clip-path:polygon(1.4em 0,100% 0,100% 100%,1.4em 100%,0 calc(100% - 1.15em),0 1.15em);-webkit-mask:radial-gradient(circle at 1.15em 50%,transparent .5em,#000 calc(.5em + .5px));mask:radial-gradient(circle at 1.15em 50%,transparent .5em,#000 calc(.5em + .5px))}
+.tagbtn:hover{transform:translateY(-4px) rotate(-1.5deg);filter:drop-shadow(8px 16px 14px rgba(30,25,30,.3))}
+.tagbtn.cta .t{font:900 20px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- home ---------- */
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;min-height:calc(100vh - var(--hdr) - 150px)}
+.home h1{font-size:clamp(64px,8.2vw,132px)}
+.home .lede{font:600 20px/1.5 Inter,sans-serif;color:var(--soft);max-width:520px;margin:26px 0 0}
+.menu{display:grid;gap:26px;justify-items:start;padding:20px 0}
+.menu .tagbtn .t{font-size:18px;width:min(560px,100%);min-width:440px;padding-right:76px}
+.menu .tagbtn{width:fit-content}
+.menu b{display:block;font:400 46px/1 Anton,sans-serif;letter-spacing:.01em;text-transform:uppercase;margin-bottom:8px}
+.menu span{display:block;font:600 17px/1.4 Inter,sans-serif;opacity:.92}
+.menu .tagbtn:nth-child(1){margin-left:0;rotate:-2deg}.menu .tagbtn:nth-child(2){margin-left:60px;rotate:1.5deg}.menu .tagbtn:nth-child(3){margin-left:20px;rotate:-1deg}
+.menu .tagbtn i{position:absolute;right:26px;bottom:20px;font:900 28px Inter;font-style:normal}
+.ticker{position:relative;overflow:hidden;height:136px;margin:10px -40px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .row{display:flex;gap:26px;position:absolute;left:0;top:34px;width:max-content;animation:tick 80s linear infinite}
+.ticker:hover .row{animation-play-state:paused}
+.ticker .lt{position:relative;--fs:16px;--mw:22em}
+.ticker .lt .t{white-space:nowrap;max-width:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tlabel{position:absolute;left:40px;top:0;font:800 12px Inter;letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
+
+/* ---------- quiz ---------- */
+.qstart{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:calc(100vh - var(--hdr) - 60px)}
+.qstart h1{font-size:clamp(72px,9vw,150px)}
+.facts{display:flex;flex-wrap:wrap;gap:16px;margin:30px 0 36px}
+.facts .lt{position:relative;--fs:19px}
+.qstart .art{position:relative;height:560px}
+.qstart .art img{position:absolute}
+.qpage{max-width:1360px;margin:0 auto;padding-top:10px}
+.prog{display:flex;gap:6px;align-items:center;margin:0 0 30px}
+.prog i{flex:1;height:18px;max-width:46px;background:#d4d4d4;clip-path:polygon(6px 0,100% 0,100% 100%,6px 100%,0 calc(100% - 5px),0 5px);transition:background .3s,transform .3s}
+.prog i.done{background:var(--c)}
+.prog i.cur{transform:scaleY(1.45);background:var(--ink)}
+.prog span{margin-left:14px;font:800 15px Inter;letter-spacing:.08em;white-space:nowrap}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.qnum{font-size:clamp(120px,15vw,230px);line-height:.8;margin-bottom:22px}
+.qtext{font:900 clamp(30px,3.1vw,48px)/1.12 Inter,sans-serif;letter-spacing:-.015em;margin:0;max-width:640px}
+.qnav{display:flex;gap:18px;margin-top:40px}
+.qdeco{width:170px;margin-top:34px;filter:drop-shadow(4px 8px 8px rgba(0,0,0,.22));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.qnav button{border:0;background:none;font:800 15px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:10px 0}
+.qnav button:hover{color:var(--ink)}
+.answers{display:grid;gap:22px;padding-top:30px}
+.answers .tagbtn .t{font:700 23px/1.25 Inter,sans-serif;width:min(600px,100%);display:flex;gap:18px;align-items:baseline}
+.answers .tagbtn em{font:400 30px/1 Anton,sans-serif;font-style:normal;opacity:.75}
+.answers .tagbtn:nth-child(2){margin-left:34px}.answers .tagbtn:nth-child(3){margin-left:12px}
+.answers .tagbtn.pick{transform:translateX(16px) rotate(-2deg) scale(1.03)}
+.answers .tagbtn.pick .t::after{content:"✓";margin-left:auto;font:900 26px Inter}
+.answers.locked .tagbtn:not(.pick){opacity:.35}
+.analyzing{min-height:calc(100vh - var(--hdr) - 60px);display:grid;place-items:center;text-align:center}
+.analyzing img{width:220px;margin:0 auto 30px;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.analyzing h2{font-size:clamp(48px,6vw,88px)}
+
+/* ---------- result ---------- */
+.res{max-width:1360px;margin:0 auto}
+.rhero{display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,440px);gap:22px;align-items:stretch}
+.rcard{background:var(--card);color:var(--wc);position:relative;min-height:560px;box-shadow:4px 8px 16px rgba(0,0,0,.18)}
+.rcard.wordc{display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.rcard.wordc h2{font:400 var(--wfs,150px)/1 Anton,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 0 6px;letter-spacing:.005em;white-space:nowrap}
+.rcard.textc{padding:30px 34px}
+.rcard.textc .sub{font:400 40px/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 18px}
+.rcard.textc p{font:800 20px/1.42 Inter,sans-serif;margin:0}
+.rcard.textc small{display:block;font:800 13px Inter;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;opacity:.85}
+.rart{display:grid;place-items:center;position:relative}
+.rart img{width:100%;max-width:430px;filter:drop-shadow(8px 14px 14px rgba(0,0,0,.25))}
+.rgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1fr);gap:44px;margin:56px 0 0}
+.rgrid h3,.other h3{font:800 14px Inter;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line);color:var(--soft)}
+.kws{display:flex;flex-wrap:wrap;gap:12px}
+.kws .lt{position:relative;--fs:16px}
+.ebl{margin:0;padding:0;list-style:none;font:600 18px/1.45 Inter}
+.ebl li{position:relative;padding-left:30px;margin-bottom:12px}
+.ebl li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:10px;background:var(--acc);clip-path:polygon(4px 0,100% 0,100% 100%,4px 100%,0 calc(100% - 3px),0 3px)}
+.mrow{display:grid;grid-template-columns:110px 1fr 54px;gap:12px;align-items:center;font:700 13px Inter;letter-spacing:.05em;margin-bottom:10px}
+.mrow i{height:14px;background:rgba(0,0,0,.08)}.mrow b{display:block;height:100%;background:#9a9a9a}
+.mrow.win{font-weight:900}.mrow.win b{background:var(--acc)}
+.mrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.mnote{font-size:13px;color:var(--soft);margin:10px 0 0}
+.other{margin:64px 0 0}
+.obox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:#f7f7f6;box-shadow:4px 8px 16px rgba(0,0,0,.14)}
+.obox>div{padding:34px 40px}.obox>div+div{border-left:2px dashed #b9b9b9}
+.obox small{display:block;font:800 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:#7a7a7a;margin-bottom:14px}
+.obox .ev{font:900 24px/1.25 Inter;margin:0 0 12px}.obox .said{font:600 19px/1.4 Inter;color:var(--soft);margin:0}
+.obox .qs{font:900 24px/1.25 Inter;margin:0 0 14px}.obox .pun{font:400 64px/1 Anton,sans-serif;text-transform:uppercase;color:var(--acc2);margin:0}
+.rbtns{display:flex;flex-wrap:wrap;gap:22px;margin:44px 0 0;align-items:center}
+.flipbtn,.backbtn{display:none}
+/* mobile: the result stays a card that flips */
+@media (max-width:900px){
+  .rhero{grid-template-columns:1fr}.rcard{min-height:0}.rcard.wordc{min-height:150px;align-items:center}.rcard.wordc h2{writing-mode:horizontal-tb;transform:none;font-size:clamp(56px,17vw,96px)}
+  .rart img{max-width:260px}.rgrid{grid-template-columns:1fr;gap:30px;margin-top:34px}
+  .res .other,.res .rbtns.back{display:none}
+  .res.flipped .front{display:none}.res.flipped .other,.res.flipped .rbtns.back{display:flex}
+  .res.flipped .other{display:block;margin-top:10px}
+  .obox{grid-template-columns:1fr}.obox>div+div{border-left:0;border-top:2px dashed #b9b9b9}
+  .flipbtn{display:inline-block}.backbtn{display:inline-block}
+  .res .card-anim{animation:flip .55s ease}
+}
+@keyframes flip{0%{transform:rotateY(80deg);opacity:.2}100%{transform:none;opacity:1}}
+
+/* ---------- twist ---------- */
+.twist{max-width:1240px;margin:0 auto;padding-top:20px}
+.twist h1{font-size:clamp(54px,6.4vw,104px);margin:10px 0 40px}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.tcards .lt{position:relative;--fs:22px}
+.tcards .lt .t{width:100%;max-width:none;min-height:230px;padding-top:1em}
+.tcards b{display:block;font:400 34px/1 Anton;letter-spacing:.02em;margin-bottom:14px}
+.tline{font:700 22px/1.45 Inter;margin:36px 0 26px;max-width:760px}
+
+/* ---------- share ---------- */
+.share{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:56px;align-items:start}
+.share h1{font-size:clamp(56px,6vw,96px);margin-bottom:22px}
+.form{background:#f7f7f6;padding:28px 30px 30px;box-shadow:4px 8px 16px rgba(0,0,0,.14);position:relative}
+.form label{display:block;font:800 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.form textarea,.form input{width:100%;border:2px solid #cfcfcf;background:#fff;font:600 18px/1.4 Inter;padding:12px 14px;resize:none;margin-bottom:6px;color:var(--ink)}
+.form textarea:focus,.form input:focus{outline:none;border-color:var(--ink)}
+.form .cnt{display:block;text-align:right;font-size:12px;color:#8a8a8a;margin-bottom:16px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
+.sw button{width:34px;height:26px;border:0;background:var(--bg);clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 calc(100% - 7px),0 7px);outline-offset:2px}
+.sw button[aria-pressed=true]{outline:3px solid var(--ink)}
+.preview{margin:4px 0 24px;min-height:90px}
+.preview .lt{position:relative;--fs:20px}
+.note{font-size:13px;color:#7a7a7a;margin:14px 0 0}
+.wall{column-width:330px;column-gap:26px;padding-top:6px}
+.wall .item{break-inside:avoid;margin:0 0 26px;perspective:900px}
+.wall .flipper{position:relative;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wall .item:nth-child(3n+1) .flipper{rotate:-1.2deg}.wall .item:nth-child(3n+2) .flipper{rotate:.9deg}
+.wall .item:hover .flipper,.wall .item.open .flipper{transform:translateY(-3px) rotate(-1deg)}
+.wall .lt{position:relative;--fs:19px;--mw:100%}
+.wall .lt .t{width:100%}
+.wall .face{transition:opacity .3s}
+.wall .backf{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.wall .item:hover .flipper>.face,.wall .item.open .flipper>.face{opacity:0}.wall .item:hover .backf,.wall .item.open .backf{opacity:1}
+.wall .backf .lt,.wall .backf .t{height:100%}
+.wall .backf small{display:block;font:800 11px Inter;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.wall .mine::after{content:"YOURS";position:absolute;right:12px;top:-10px;background:var(--ink);color:#fff;font:800 10px Inter;letter-spacing:.12em;padding:3px 7px;z-index:2}
+.wallhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+
+/* ---------- about ---------- */
+.about{max-width:1300px;margin:0 auto}
+.ahero{position:relative;padding:10px 0 0}
+.ahero img.big{width:100%;max-width:1100px;margin:0 auto}
+.ahero p{font:700 24px Inter;text-align:center;margin:18px 0 0}
+.manifesto{font:900 clamp(30px,3.4vw,52px)/1.25 Inter,sans-serif;letter-spacing:-.015em;text-align:center;max-width:1100px;margin:90px auto 0}
+.manifesto img{display:inline-block;height:1.05em;vertical-align:-.18em;margin:0 .08em;filter:drop-shadow(2px 4px 4px rgba(0,0,0,.25))}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:90px 0 0}
+.why .lt{position:relative;--fs:18px}.why .lt .t{width:100%;max-width:none;min-height:210px}
+.why b{display:block;font:400 32px/1.05 Anton;letter-spacing:.01em;text-transform:uppercase;margin-bottom:12px}
+.why span{display:block;font:600 17px/1.45 Inter}
+.types{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:40px 0 0}
+.types .tc{background:var(--card);color:var(--wc);height:330px;position:relative;overflow:hidden;box-shadow:3px 6px 12px rgba(0,0,0,.16)}
+.types .tc h4{font:400 64px/1 Anton;writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;left:12px;bottom:12px;margin:0}
+.types .tc img{position:absolute;right:-24px;top:16px;width:150px;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.25))}
+.types .tc p{position:absolute;right:14px;bottom:14px;width:50%;font:800 13px/1.3 Inter;margin:0;text-align:right}
+.sec-h{font-size:clamp(46px,5vw,80px);margin:100px 0 0}
+.abtns{display:flex;flex-wrap:wrap;gap:24px;margin:60px 0 0}
+footer{position:relative;z-index:1;padding:20px 40px 30px;display:flex;justify-content:space-between;align-items:center;font:600 13px Inter;color:var(--soft)}
+footer button{border:0;background:none;font:800 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:6px 0}
+footer button:hover{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;font-size:15px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+
+@media (max-width:1100px){.home,.qstart,.share{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr;gap:24px}.types{grid-template-columns:repeat(3,1fr)}.menu .tagbtn .t{min-width:0}}
+@media (max-width:700px){:root{--hdr:76px}#hint{font-size:12px;white-space:normal;width:calc(100% - 24px);padding:8px 8px 8px 14px}.qdeco{display:none}header.top{padding:0 16px}.home-link img{height:44px}nav button{font-size:14px;padding:8px 8px 8px 20px}.view{padding:0 18px 40px}
+  .why,.tcards{grid-template-columns:1fr}.types{grid-template-columns:repeat(2,1fr)}.menu .tagbtn:nth-child(n){margin-left:0}.answers .tagbtn:nth-child(n){margin-left:0}.qstart .art{height:300px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="paper" aria-hidden="true"></div>
 
-<!-- ============ HERO / POSTER (under the tags) ============ -->
-<style>
-#hero{position:fixed;inset:0;overflow:hidden;background:#fff;transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.3,1)}
-.stage{position:absolute;left:50%;top:50%;width:min(100vw,160vh);aspect-ratio:16/10;transform:translate(-50%,-50%);container-type:size}
-.stage>*{position:absolute}
-.art{filter:drop-shadow(.5cqw .8cqw .7cqw rgba(40,30,35,.32));user-select:none;-webkit-user-drag:none}
-.logo{left:50%;top:50%;height:auto;user-select:none;-webkit-user-drag:none}
-#lockup{transform:translate(-50%,-50%);transition:opacity .8s ease,transform .9s ease}
-#hero.p2 #lockup{opacity:0;transform:translate(-50%,-50%) scale(.96)}
-#abt{opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-#hero.p3 #abt{opacity:1;transform:translate(-50%,-50%)}
-#abt.blink{animation:blink 1.7s steps(1,end) both}
-@keyframes blink{0%{opacity:1}10%{opacity:0}22%{opacity:1}36%{opacity:0}48%{opacity:1}62%{opacity:0}74%,100%{opacity:1}}
-body.to-quiz #hero{opacity:0;transform:scale(1.06)}
-</style>
-<section id="hero" aria-label="UNDEFINED — Ask Beyond the Type campaign">
-  <div class="stage">
-    <img class="logo" id="lockup" src="a/logo_undefined.webp" alt="UNDEFINED — a campaign that challenges personality stereotypes." style="width:62%">
-    <img class="logo" id="abt" src="a/logo_abt.webp" alt="Ask Beyond the Type" style="width:31%">
+<!-- 01 · INTRO: tags cover the MacBook Pro 14" - 1 screen; after clearing, ASK → BEYOND → TYPE appear -->
+<section id="intro" aria-label="Intro: sweep the stereotype labels away">
+  <div class="stage" id="stage">
+    <img id="base" src="a/intro_base.webp" alt="UNDEFINED">
+    <img class="word" id="wAsk" src="a/intro_ask.webp" alt="Ask" style="left:3.141%;top:5.143%;width:18.32%">
+    <img class="word" id="wBeyond" src="a/intro_beyond.webp" alt="beyond" style="left:27.216%;top:25.153%;width:19.907%">
+    <img class="word" id="wType" src="a/intro_type.webp" alt="type" style="left:74.140%;top:38.747%;width:19.180%">
   </div>
+  <div id="tags"></div>
+  <div id="hint"><span>Sweep the labels away with your mouse, or drag them off · <b id="count">0</b> left</span><button id="clear" type="button">Clear all</button></div>
 </section>
 
-<!-- ============ TAG PILE ============ -->
-<style>
-#tags{position:fixed;inset:0;z-index:5;touch-action:none;overflow:hidden}
-.tag{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;cursor:grab;user-select:none;-webkit-user-drag:none;
-  filter:drop-shadow(3px 6px 7px rgba(30,20,30,.28))}
-.tag.held{cursor:grabbing;filter:drop-shadow(8px 16px 14px rgba(30,20,30,.35))}
-.shp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.shp .bx{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center}
-.shp .bx p{margin:0;max-width:92%;line-height:.95;overflow-wrap:normal;word-break:keep-all;hyphens:none;letter-spacing:.01em}
-#tags::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.22;mix-blend-mode:multiply;transition:opacity .4s;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#tags.clean::after{opacity:0}
-.tcard{background:#e2e2e4;padding:.8em .72em}
-.tcard p{margin:0;font:900 1em/1.13 Archivo,"Arial Black",sans-serif;letter-spacing:.005em;overflow-wrap:break-word;hyphens:manual}
-.wcard{display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden}
-.wcard span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 1em/.92 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.01em;white-space:nowrap}
-#hint{position:fixed;z-index:9;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;
-  background:#1a1a1a;color:#fff;border-radius:999px;padding:8px 8px 8px 22px;font-size:15px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .4s,transform .4s}
-#hint b{font-weight:600;font-variant-numeric:tabular-nums}
-#hint button{border:0;border-radius:999px;background:#fff;color:#1a1a1a;padding:8px 16px;font-weight:600;min-height:36px}
-#hint.off{opacity:0;transform:translate(-50%,20px);pointer-events:none}
-@media (max-width:600px){#hint span.long{display:none}}
-</style>
-<div id="tags" aria-hidden="true"></div>
-<div id="hint" role="status">
-  <span><span class="long">Sweep the labels away with your mouse, or drag them off. </span><b id="count">0</b> left</span>
-  <button id="clear" type="button">Clear all</button>
-</div>
+<div id="app">
+  <header class="top">
+    <button class="home-link" type="button" data-go="home" aria-label="UNDEFINED · Ask beyond the type — home"><img src="a/lockup.webp" alt=""></button>
+    <nav aria-label="Main">
+      <button type="button" data-go="home" style="--bg:var(--indigo)">HOME</button>
+      <button type="button" data-go="quiz" style="--bg:var(--purple)">QUIZ</button>
+      <button type="button" data-go="share" style="--bg:var(--green)">SHARE</button>
+      <button type="button" data-go="about" style="--bg:var(--pink)">ABOUT</button>
+    </nav>
+  </header>
 
-<!-- ============ QUIZ ============ -->
-<style>
-#quiz{position:fixed;inset:0;z-index:20;background:var(--grey);color:var(--indigo);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .8s ease .2s,visibility 0s .2s}
-body.to-quiz #quiz{opacity:1;visibility:visible}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
-.top{display:flex;align-items:center;justify-content:space-between;height:84px}
-#quiz>.top{max-width:none;background:#fff;padding-left:max(calc((100vw - 1240px)/2 + max(4vw,20px)),max(4vw,20px));border-bottom:1px solid #d4d4d9}
-.logo-btn{border:0;background:none;padding:0;display:flex}
-.logo-btn img{height:60px;width:auto}
-.view{display:none}.view.on{display:block;animation:rise .6s cubic-bezier(.2,.7,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-h1,h2,h3{font-family:Archivo,sans-serif;margin:0;text-wrap:balance}
-.eyebrow{font:700 14px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px}
-</style>
-<section id="quiz" aria-label="The ridiculous quiz">
-  <div class="wrap top">
-    <button class="logo-btn" id="replay" type="button" title="Replay the intro"><img src="a/logo_undefined_mark.webp" alt="UNDEFINED — replay intro"></button>
-  </div>
+  <!-- HOME -->
+  <main>
+  <section class="view" id="v-home" aria-label="Home">
+    <div class="wrap home">
+      <div>
+        <p class="eyebrow">A campaign that challenges personality stereotypes</p>
+        <h1 class="outline">You are<br>more than<br>four letters.</h1>
+        <p class="lede">Every label on the first screen was something people actually hear. Pick a way in: play with the types, hang up a label of your own, or read why we started.</p>
+      </div>
+      <div class="menu">
+        <button class="tagbtn swing" type="button" data-go="quiz" style="--bg:var(--indigo)"><span class="t"><b>Take the quiz</b><span>24 small choices. One very big conclusion?</span></span><i aria-hidden="true">→</i></button>
+        <button class="tagbtn swing" type="button" data-go="share" style="--bg:var(--green);animation-delay:-1.6s"><span class="t"><b>Share your thoughts</b><span>Hang up a stereotype you’ve heard, and what’s actually true.</span></span><i aria-hidden="true">→</i></button>
+        <button class="tagbtn swing" type="button" data-go="about" style="--bg:var(--pink);animation-delay:-3.1s"><span class="t"><b>About the campaign</b><span>Why UNDEFINED exists, and what no quiz can tell you.</span></span><i aria-hidden="true">→</i></button>
+      </div>
+      <img class="deco" src="a/heart1.webp" alt="" style="width:118px;left:430px;top:330px;rotate:14deg">
+      <img class="deco" src="a/tag07.webp" alt="" style="width:130px;right:-10px;top:-30px">
+      <img class="deco" src="a/bolt_yellow.webp" alt="" style="width:104px;right:2%;bottom:-10px;rotate:18deg">
+    </div>
+    <div class="ticker" aria-label="Labels on the wall"><span class="tlabel">On the wall right now</span><div class="row" id="ticker"></div></div>
+  </section>
 
-  <!-- intro -->
-  <style>
-  .intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:calc(100vh - 84px);padding-bottom:48px}
-  .intro h1{font-size:clamp(40px,4.4vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.015em}
-  .meta{margin:20px 0 40px;font-size:17px}
-  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:40px}
-  .tile{color:#fff;padding:20px 18px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
-  .tile strong{font:800 44px/1 Archivo,sans-serif}
-  .tile span{font-size:16px;line-height:1.35}
-  .t1{background:var(--indigo)}.t2{background:var(--indigo2)}.t3{background:var(--brown)}
-  .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;background:var(--indigo);color:#fff;font:700 18px Archivo,sans-serif;transition:background .2s,transform .2s}
-  .cta:hover{background:#23267a}.cta:active{transform:translateY(1px)}
-  .fan{position:relative;height:min(64vh,560px)}
-  .fan img{position:absolute;left:50%;top:50%;width:min(12.5vw,180px);transform-origin:50% 120%;filter:drop-shadow(6px 12px 14px rgba(20,20,60,.25));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-  .fan img.emb{width:min(18vw,230px);transform-origin:50% 50%}
-  .fan:hover img:nth-child(1){transform:translate(-50%,-50%) translate(-150%,4%) rotate(-24deg)}
-  .fan:hover img:nth-child(2){transform:translate(-50%,-50%) translate(-55%,-6%) rotate(-8deg)}
-  .fan:hover img:nth-child(3){transform:translate(-50%,-50%) translate(45%,-6%) rotate(8deg)}
-  .fan:hover img:nth-child(4){transform:translate(-50%,-50%) translate(140%,4%) rotate(24deg)}
-  @media (max-width:900px){.intro{grid-template-columns:1fr;min-height:0;padding-top:12px}.fan{height:380px;order:-1}}
-  @media (max-width:600px){.tiles{grid-template-columns:1fr}.tile{min-height:0;flex-direction:row;align-items:center;gap:16px;justify-content:flex-start}}
-  </style>
-  <div class="view on" id="vIntro">
-    <div class="wrap intro">
+  <!-- QUIZ -->
+  <section class="view" id="v-quiz" aria-label="Quiz">
+    <div class="wrap qstart" id="qStart">
       <div>
         <p class="eyebrow">The ridiculous quiz</p>
-        <h1>Small Choices.<br>Big Conclusions.</h1>
-        <p class="meta">24 questions · 6 pages · 1 word about you</p>
-        <div class="tiles">
-          <div class="tile t1"><strong>24</strong><span>small<br>questions</span></div>
-          <div class="tile t2"><strong>1</strong><span>abstract word<br>at the end</span></div>
-          <div class="tile t3"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M33 12a15 15 0 1 0 4 10" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M27 11h7V4" fill="none" stroke="#fff" stroke-width="2.6"/></svg><span>flip the card<br>to see why</span></div>
+        <h1 class="outline">Small choices.<br>Big conclusions?</h1>
+        <div class="facts" id="facts"></div>
+        <button class="tagbtn cta" type="button" id="start" style="--bg:var(--indigo)"><span class="t">Start the quiz →</span></button>
+      </div>
+      <div class="art" aria-hidden="true">
+        <img src="a/tag13.webp" alt="" style="width:46%;left:2%;top:4%;rotate:-8deg">
+        <img src="a/sun.webp" alt="" style="width:40%;right:2%;top:0">
+        <img src="a/tag15.webp" alt="" style="width:34%;left:10%;bottom:4%;rotate:-6deg">
+        <img src="a/g_drift.webp" alt="" style="width:50%;right:0;bottom:8%;rotate:8deg">
+        <img src="a/bubble.webp" alt="" style="width:34%;left:36%;top:34%;rotate:-14deg">
+      </div>
+    </div>
+    <div class="qpage" id="qPage" hidden>
+      <div class="prog" id="prog" aria-hidden="true"></div>
+      <div class="qgrid">
+        <div>
+          <div class="outline qnum" id="qNum">01</div>
+          <h2 class="qtext" id="qText"></h2>
+          <div class="qnav"><button type="button" id="qBack">← Back</button><button type="button" id="qQuit">Quit</button></div>
+          <img class="qdeco" id="qDeco" src="a/tag07.webp" alt="">
         </div>
-        <button class="cta" id="start" type="button">Start the quiz <span aria-hidden="true">→</span></button>
-      </div>
-      <div class="fan" aria-hidden="true">
-        <img src="a/tag00.webp" alt="" style="transform:translate(-50%,-50%) translate(-92%,6%) rotate(-16deg)">
-        <img src="a/tag03.webp" alt="" style="transform:translate(-50%,-50%) translate(-31%,-3%) rotate(-5deg)">
-        <img src="a/tag09.webp" alt="" style="transform:translate(-50%,-50%) translate(31%,-3%) rotate(5deg)">
-        <img src="a/tag11.webp" alt="" style="transform:translate(-50%,-50%) translate(92%,6%) rotate(16deg)">
+        <div class="answers" id="answers"></div>
       </div>
     </div>
-  </div>
+    <div class="analyzing" id="qDone" hidden><div><img src="a/tag07.webp" alt=""><h2 class="outline">Counting your answers…</h2></div></div>
 
-  <!-- question page -->
-  <style>
-  .qhead{background:var(--indigo);color:#fff;position:sticky;top:0;z-index:2}
-  .qbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:64px}
-  .qbar button{border:0;background:none;color:#fff;min-height:44px;display:grid;place-items:center}
-  .qbar p{margin:0;text-align:center;font:700 14px Archivo,sans-serif;letter-spacing:.06em}
-  .prog{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:18px}
-  .prog i{height:6px;background:var(--indigo3);transition:background .4s}
-  .prog i.on{background:#fff}
-  .qhead h2{font-size:32px;line-height:1.05;font-weight:800;padding-bottom:22px}
-  .note{font-size:13px;color:#5a5c8f;margin:22px 0 0}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:16px 0 140px}
-  .q{background:var(--card);border-top:6px solid var(--indigo);padding:22px 22px 24px}
-  .q small{display:block;font:700 13px Archivo,sans-serif;margin-bottom:10px}
-  .q h3{font:600 22px/1.28 Poppins,Archivo,sans-serif;color:var(--ink);margin-bottom:18px}
-  .q{scroll-margin-top:200px;transition:border-color .2s}.q.flash{animation:flash 1.2s 2}
-  @keyframes flash{50%{border-top-color:#A3156B;box-shadow:0 0 0 3px #A3156B}}
-  .opt{display:flex;gap:16px;align-items:center;width:100%;text-align:left;border:0;background:var(--grey);color:var(--ink);line-height:1.35;padding:14px 16px;margin-top:8px;min-height:56px;transition:background .2s,color .2s}
-  .opt b{font:700 13px Archivo,sans-serif;color:var(--ink);width:14px;flex:none}
-  .opt:hover{background:#d6d6dc}
-  .opt[aria-pressed=true]{background:var(--indigo);color:#fff}.opt[aria-pressed=true] b{color:#fff}
-  .qfoot{position:fixed;left:0;right:0;bottom:0;background:var(--grey);border-top:1px solid #c9c9cf;z-index:3}
-  .qfoot .wrap{display:flex;justify-content:space-between;align-items:center;height:96px;gap:16px}
-  .qfoot p{margin:0;font-size:15px}
-  .next{border:0;background:var(--ink);color:#fff;font:700 17px Archivo,sans-serif;min-height:56px;padding:0 40px;min-width:280px}
-  .next:hover{background:#000}
-  @media (max-width:900px){.grid{grid-template-columns:1fr}}
-  @media (max-width:600px){.next{min-width:0;flex:1}.qfoot p{display:none}}
-  </style>
-  <div class="view" id="vPage">
-    <div class="qhead">
-      <div class="wrap">
-        <div class="qbar">
-          <button id="back" type="button" aria-label="Previous page"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M19 8H2M8 1L1 8l7 7" fill="none" stroke="#fff" stroke-width="1.8"/></svg></button>
-          <p id="pageLbl">PAGE 1 / 6</p>
-          <button id="quit2" type="button" aria-label="Quit the quiz"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#fff" stroke-width="1.6"/></svg></button>
+    <!-- RESULT: one page on desktop; a card that flips on mobile -->
+    <div class="res" id="qRes" hidden>
+      <div class="front card-anim">
+        <p class="eyebrow">Your quiz result</p>
+        <div class="rhero">
+          <div class="rcard wordc"><h2 id="rWord">GRAVITY</h2></div>
+          <div class="rcard textc"><small id="rTag">The grounded type</small><p class="sub" id="rSub"></p><p id="rIntro"></p></div>
+          <div class="rart"><img id="rArt" src="a/g_gravity.webp" alt=""></div>
         </div>
-        <div class="prog" id="prog"></div>
-        <h2 id="pageTitle">Questions 01–04</h2>
+        <div class="rgrid">
+          <section><h3>Keywords</h3><div class="kws" id="rKw"></div></section>
+          <section><h3>Everyday behaviors</h3><ul class="ebl" id="rEb"></ul></section>
+          <section><h3>Your answers</h3><div id="rMix"></div><p class="mnote">Share of your 24 answers that fell into each type.</p></section>
+        </div>
+        <div class="rbtns"><button class="tagbtn cta flipbtn" type="button" id="flip" style="--bg:var(--ink)"><span class="t">Flip the card ↻</span></button></div>
+      </div>
+      <section class="other card-anim" aria-label="The other side">
+        <h3>The other side</h3>
+        <div class="obox"><div><small>The answer that decided it</small><p class="ev" id="bEv"></p><p class="said" id="bSaid"></p></div><div><small>Question the result</small><p class="qs" id="bQs"></p><p class="pun" id="bPun"></p></div></div>
+      </section>
+      <div class="rbtns back">
+        <button class="tagbtn cta" type="button" id="really" style="--bg:var(--indigo)"><span class="t">Wait… is this really me?</span></button>
+        <button class="tagbtn cta" type="button" id="again" style="--bg:var(--warm);--ink2:#2b2b2b"><span class="t">Take the quiz again</span></button>
+        <button class="tagbtn cta" type="button" id="shareRes" style="--bg:var(--green)"><span class="t">Share my word</span></button>
+        <button class="tagbtn cta backbtn" type="button" id="unflip" style="--bg:var(--ink)"><span class="t">↺ Front</span></button>
       </div>
     </div>
-    <div class="wrap">
-      <div class="grid" id="grid"></div>
-    </div>
-    <div class="qfoot"><div class="wrap"><p id="answered">0 of 24 answered</p><button class="next" id="next" type="button">Next page →</button></div></div>
-  </div>
 
-  <!-- analyzing -->
-  <style>
-  .done{min-height:calc(100vh - 84px);display:grid;place-items:center;text-align:center;padding-bottom:60px}
-  .rings{position:relative;width:220px;height:220px;margin:0 auto 36px}
-  .rings i{position:absolute;inset:0;border-radius:50%;border:14px solid var(--indigo);animation:pulse 2.4s ease-in-out infinite}
-  .rings i:nth-child(2){inset:30px;border-color:var(--indigo2);animation-delay:.3s}
-  .rings i:nth-child(3){inset:60px;border-color:var(--brown);animation-delay:.6s}
-  @keyframes pulse{50%{transform:scale(.9)}}
-  .done h2{font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.05;margin-bottom:28px}
-  .ghost{border:2px solid var(--indigo);background:none;color:var(--indigo);font:700 16px Archivo,sans-serif;min-height:52px;padding:0 28px}
-  </style>
-  <div class="view" id="vDone">
-    <div class="wrap done"><div>
-      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <h2>Counting your answers…</h2>
-    </div></div>
-  </div>
-
-  <!-- result word / card back / twist -->
-  <style>
-  .full{position:fixed;inset:0;z-index:4;overflow-y:auto;color:var(--dc)}
-  .res{background:var(--bg2);perspective:1600px}
-  .res .wrap,.back .wrap{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;padding-top:48px;padding-bottom:40px}
-  .res .wrap{display:block}
-  .rsub{font:700 15px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 0}
-  .rgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding:8px 0 40px}
-  .rgrid h4{font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px;padding-bottom:10px;border-bottom:1.5px solid currentColor}
-  .kw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .kw li{border:1.5px solid currentColor;padding:6px 12px;font:600 16px Archivo,sans-serif}
-  .eb{margin:0;padding-left:1.1em;font-size:17px;line-height:1.5}.eb li{margin-bottom:6px}
-  .mrow{display:grid;grid-template-columns:104px 1fr 48px;gap:10px;align-items:center;font:600 13px Archivo,sans-serif;letter-spacing:.03em;margin-bottom:8px}
-  .mrow i{height:10px;background:color-mix(in srgb,currentColor 22%,transparent)}.mrow b{display:block;height:100%;background:currentColor}
-  .mrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-  .mrow.win{font-weight:800}.mrow.win b{background:var(--wc)}
-  .mnote{font-size:13px;margin:10px 0 0;opacity:.8}
-  .stmt .qs{font:900 clamp(20px,2vw,28px)/1.25 Archivo,sans-serif;margin:0 0 14px}
-  .rtop{display:flex;justify-content:space-between;align-items:center;font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-  .rtop button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:44px;padding:0}
-  .rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center;padding:24px 0}
-  .word{font:900 120px/.95 Archivo,sans-serif;letter-spacing:-.02em;color:var(--wc);margin:0;white-space:nowrap}
-  .rdesc{font-size:clamp(17px,1.4vw,21px);line-height:1.5;max-width:600px;margin:18px 0 8px}
-  .stereo{position:relative;height:150px;max-width:520px}
-  .stereo span{position:absolute;font:italic 600 22px Archivo,sans-serif;white-space:nowrap}
-  .stereo span:nth-child(1){left:2%;top:0;transform:rotate(-6deg)}.stereo span:nth-child(2){left:52%;top:42px;transform:rotate(4deg)}.stereo span:nth-child(3){left:12%;top:96px;transform:rotate(-3deg)}
-  .rart{width:min(100%,440px);justify-self:center;filter:drop-shadow(8px 12px 12px rgba(0,0,0,.25))}
-  .rfoot{border-top:1.5px solid currentColor;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;font:700 14px Archivo,sans-serif;letter-spacing:.06em}
-  .lime{border:0;background:var(--grey);color:var(--ink);font:800 16px Archivo,sans-serif;min-height:56px;min-width:min(420px,100%);padding:0 24px}
-  .outline{border:1.5px solid var(--grey);background:none;color:var(--grey);font:800 16px Archivo,sans-serif;min-height:56px;min-width:min(420px,100%);padding:0 24px}
-  .flip-out{animation:fo .32s ease-in forwards}.flip-in{animation:fi .32s ease-out}
-  @keyframes fo{to{transform:rotateY(90deg)}}@keyframes fi{from{transform:rotateY(-90deg)}to{transform:none}}
-  .back{background:var(--indigo2);color:var(--grey);perspective:1600px}
-  .back .wrap{grid-template-rows:auto 1fr}
-  .bgrid{display:grid;grid-template-columns:minmax(0,860px) minmax(0,420px);justify-content:space-between;gap:32px;padding:28px 0 0;align-items:end;align-content:start}
-  .stmt{background:var(--grey);color:var(--ink);border:1.5px solid var(--ink);padding:36px 40px;min-height:min(62vh,640px)}
-  .stmt small{display:block;font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6e6e76;margin-bottom:14px}
-  .stmt .ev{font:900 clamp(20px,2vw,28px)/1.25 Archivo,sans-serif;margin:0 0 22px;padding-bottom:22px;border-bottom:1.5px solid var(--ink)}
-  .stmt .pun{font:900 clamp(36px,4.4vw,64px)/1.05 Archivo,sans-serif;margin:0}
-  .bbtns{display:grid;gap:16px}
-  .twist{background:var(--grey);color:var(--indigo)}
-  .ttop{background:var(--indigo);color:#fff;padding:96px 0 56px}
-  .ttop p{font:700 14px Archivo,sans-serif;letter-spacing:.06em;margin:0 0 14px}
-  .ttop h2{font-size:clamp(40px,4.4vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
-  .tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:48px 0 28px}
-  .tcards div{padding:32px;min-height:240px}.tcards b{display:block;font:700 14px Archivo,sans-serif;letter-spacing:.06em;margin-bottom:16px}
-  .tcards p{margin:0;font:400 24px/1.45 Archivo,sans-serif}
-  .tc1{background:var(--card)}.tc2{background:#00a67e}
-  .tline{font-size:20px;margin:0 0 24px}
-  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;font-size:15px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none}
-  .toast.on{opacity:1}
-  @media (max-width:900px){.rbody,.bgrid,.tcards,.rgrid{grid-template-columns:1fr}.rart{width:260px}.stereo{height:130px}}
-  </style>
-  <div class="view full res" id="vResult">
-    <div class="wrap" id="resCard">
-      <div class="rtop"><span>Quiz result</span><button id="share" type="button">Share</button></div>
-      <div class="rbody">
-        <div><h2 class="word" id="rWord">GRAVITY</h2><p class="rsub" id="rSub"></p><p class="rdesc" id="rDesc"></p></div>
-        <img class="rart" id="rArt" src="a/sun.webp" alt="">
-      </div>
-      <div class="rgrid">
-        <section><h4>Keywords</h4><ul class="kw" id="rKw"></ul></section>
-        <section><h4>Everyday behaviors</h4><ul class="eb" id="rEb"></ul></section>
-        <section><h4>Your answers</h4><div class="mix" id="rMix"></div><p class="mnote">Share of your 24 answers that fell into each type.</p></section>
-      </div>
-      <div class="rfoot"><span>ASK BEYOND THE TYPE</span><button class="lime" id="flip" type="button">Flip the card ↻</button></div>
-    </div>
-  </div>
-  <div class="view full back" id="vBack">
-    <div class="wrap" id="backCard">
-      <div class="rtop"><span>The other side</span><span id="bWord">GRAVITY</span></div>
-      <div class="bgrid">
-        <div class="stmt"><small>The answer that decided it</small><p class="ev" id="bEv"></p><div id="bPunWrap"><small>Question the result</small><p class="qs" id="bQs"></p><p class="pun" id="bPun"></p></div></div>
-        <div class="bbtns"><button class="lime" id="really" type="button">Wait… is this really me?</button><button class="outline" id="again" type="button">Take the quiz again</button></div>
-      </div>
-      <div></div>
-    </div>
-  </div>
-  <div class="view full twist" id="vTwist">
-    <div class="ttop"><div class="wrap" style="display:block;min-height:0;padding-top:0;padding-bottom:0"><p>WAIT A SECOND</p><h2>Would you really let a toilet roll<br>decide who you are?</h2></div></div>
-    <div class="wrap" style="display:block;min-height:0;padding-top:0">
-      <div class="tcards"><div class="tc1"><b>ANY QUIZ CAN</b><p>Give you words to describe yourself<br>Start a fun conversation</p></div><div class="tc2"><b>NO QUIZ CAN</b><p>Predict what you’re good at<br>Decide what role you should take<br>Explain every single thing you do</p></div></div>
+    <div class="twist" id="qTwist" hidden>
+      <p class="eyebrow">Wait a second</p>
+      <h1 class="outline">Would you really let a toilet roll decide who you are?</h1>
+      <div class="tcards" id="tcards"></div>
       <p class="tline">Types can start a conversation. Understanding someone takes more questions.</p>
-      <button class="cta" id="explore" type="button" style="max-width:520px">Explore types the real way</button>
+      <div class="rbtns">
+        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--green)"><span class="t">Share what’s beyond your type →</span></button>
+        <button class="tagbtn cta" type="button" data-go="about" style="--bg:var(--pink)"><span class="t">About the campaign</span></button>
+      </div>
     </div>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-</section>
+  </section>
+
+  <!-- SHARE -->
+  <section class="view" id="v-share" aria-label="Share your thoughts">
+    <div class="share">
+      <div>
+        <p class="eyebrow">Share your thoughts</p>
+        <h1 class="outline">Hang up<br>a label.</h1>
+        <form class="form" id="form" autocomplete="off">
+          <label for="fSay">A stereotype I’ve heard</label>
+          <textarea id="fSay" rows="3" maxlength="90" placeholder="“You’re an introvert, so…”" required></textarea><span class="cnt" id="cSay">0 / 90</span>
+          <label for="fBeyond">Beyond that, I am…</label>
+          <input id="fBeyond" maxlength="70" placeholder="the one who plans every road trip"><span class="cnt" id="cBeyond">0 / 70</span>
+          <label>Tag colour</label>
+          <div class="sw" id="sw"></div>
+          <label>Preview</label>
+          <div class="preview" id="preview"></div>
+          <button class="tagbtn cta" type="submit" style="--bg:var(--ink)"><span class="t">Hang it on the wall</span></button>
+          <p class="note">Your tags are saved in this browser only. Hover a tag on the wall to see what’s beyond it.</p>
+        </form>
+      </div>
+      <div>
+        <div class="wallhead"><p class="eyebrow" style="margin:0">The wall</p><p class="eyebrow" style="margin:0" id="wallCount"></p></div>
+        <div class="wall" id="wall"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about" aria-label="About the campaign">
+    <div class="about">
+      <div class="ahero"><img class="big" src="a/logo_undefined_mark.webp" alt="UNDEFINED"><p>A campaign that challenges personality stereotypes.</p></div>
+      <p class="manifesto">I am made up of different experiences, <img src="a/bolt_yellow.webp" alt=""> emotions, thoughts, habits and contradictions. I change with time, with people, and with the situations I find myself in. <img src="a/tag06.webp" alt=""> There will always be more to discover about me than a personality <img src="a/heart1.webp" alt=""> test could ever reveal. Get to know me beyond my type.</p>
+      <h2 class="outline sec-h">Why undefined?</h2>
+      <div class="why" id="why"></div>
+      <h2 class="outline sec-h">Six ridiculous words</h2>
+      <div class="types" id="types"></div>
+      <div class="tcards" id="tcards2" style="margin-top:80px"></div>
+      <div class="abtns">
+        <button class="tagbtn cta" type="button" data-go="quiz" style="--bg:var(--indigo)"><span class="t">Take the quiz →</span></button>
+        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--green)"><span class="t">Hang up a label →</span></button>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer><span>UNDEFINED · Ask beyond the type</span><button type="button" id="replay">Replay intro ↺</button></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const $=s=>document.querySelector(s);
-const layer=$('#tags'),hint=$('#hint'),countEl=$('#count');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KINDS={vabt:[130,156],habt:[240,292],emb:[160,206]};
-// the shapes from the .ai artwork stay as images
-const IMGS=[['tag04',274,541,'vabt'],['tag05',529,262,'habt'],['tag06',366,366,'emb'],['tag07',360,359,'emb'],['tag12',310,396,'emb'],['tag13',541,276,'habt'],['tag14',545,276,'habt'],['tag15',387,343,'emb']];
-// stereotype lines on the grey text cards, and short labels on the coloured word cards
-const LINES=["You’re so introverted. Maybe don’t go on stage.","You’re too emotional to be a leader.","You’re an ENFP, so you’re bubbly and a bit childish.","Thinkers don’t really have feelings.","Quiet people never have anything to say.","You’re an extrovert. You can’t handle being alone.","INTJ? That explains why you’re so cold.","Feelers can’t take criticism.","You’re loud, so you can’t be deep.","An INFP? Too sensitive for real work.","ESTJs are just bossy.","Introverts don’t like people.","You cried at a movie? Such an F.","You’re a J. You probably schedule your naps.","ISFJs can’t say no.","You’re a P, so you’ll never finish anything."];
-const LABELS=["TOO QUIET","TOO LOUD","TOO SOFT","COLD","CHILDISH","BOSSY","DRAMATIC","ROBOT","SHY","OVERTHINKER"];
-const INKS=['#2e3192','#f5821f','#12a777','#6b3fa0'];
-const SCHEMES=[['#8ab8e8','#2e3192'],['#f5821f','#f6e23c'],['#12a777','#d9f1b4'],['#6b3fa0','#e2e2e4']];
-const FONTS=['"Darumadrop One"','"Sedgwick Ave Display"','"Permanent Marker"','Silkscreen','"Rubik Wet Paint"'];
-const PAL=[['#2e3192','#8ab8e8'],['#f5821f','#f6e23c'],['#12a777','#d9f1b4'],['#6b3fa0','#e2e2e4'],['#8ab8e8','#2e3192'],['#8c7766','#e2e2e4'],['#a3156b','#e2e2e4'],['#e2e2e4','#2e3192'],['#6b6fb5','#ffffff']];
-const GRAD=[['#8ab8e8','#2e3192','#2e3192'],['#f6e23c','#12a777','#2e3192'],['#e2e2e4','#6b6fb5','#2e3192'],['#f6e23c','#f5821f','#6b3fa0']];
-const SHAPES=['circle','tri','blob','ribbon','squish','blob','circle','ribbon'];
-let li=0,wi=0,si=0;
-const f1=n=>n.toFixed(1);
-function blobPath(w,h,n,j){
-  const p=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI+rnd(-.18,.18),r=rnd(1-j,1);p.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}
-  let d='';for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];if(!i)d+=`M${f1(b[0])},${f1(b[1])}`;
-    d+=`C${f1(b[0]+(c[0]-a[0])/6)},${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)},${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])},${f1(c[1])}`}
-  return d+'Z';
-}
-function shapeTag(){
-  const kind=SHAPES[si%SHAPES.length],idx=si++;let [bg,ink]=PAL[(idx*5)%PAL.length],w,h,svg,box,line=false;
-  if(kind==='circle'){w=h=rnd(195,260);const g=GRAD[idx%GRAD.length],id='g'+idx;ink=g[2];
-    svg=`<defs><radialGradient id="${id}"><stop offset=".15" stop-color="${g[0]}"/><stop offset=".62" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></radialGradient></defs><circle cx="${w/2}" cy="${h/2}" r="${w/2-1}" fill="url(#${id})"/>`;box=[.13,.22,.74,.56];}
-  else if(kind==='tri'){w=rnd(230,295);h=w*.95;const A=[w*.08,h*.08],B=[w*.94,h*.02],C=[w*.56,h*.8];
-    svg=`<path d="M${A}L${B}L${C}Z" fill="${bg}" stroke="${bg}" stroke-width="${w*.08}" stroke-linejoin="round"/><path d="M${w*.5},${h*.74} C${w*.5},${h*.9} ${w*.47},${h*.99} ${w*.55},${h*.99} C${w*.63},${h*.99} ${w*.61},${h*.88} ${w*.62},${h*.74}Z" fill="${bg}"/>`;box=[.2,.08,.6,.4];}
-  else if(kind==='ribbon'){w=rnd(250,330);h=rnd(58,74);svg=`<path d="M${h*.45},0 L${w},0 L${w-h*.45},${h} L0,${h}Z" fill="${bg}"/>`;box=[.1,.1,.8,.8];}
-  else if(kind==='squish'){w=rnd(210,270);h=w*rnd(.85,1.02);svg=`<path d="${blobPath(w,h,6,.12)}" fill="${bg}"/>`;box=[.15,.18,.7,.64];line=true;}
-  else {w=rnd(250,325);h=w*rnd(.62,.8);svg=`<path d="${blobPath(w,h,9,.2)}" fill="${bg}"/>`;box=[.13,.17,.74,.66];line=true;}
-  const txt=line?LINES[li++%LINES.length]:LABELS[wi++%LABELS.length];
-  const el=document.createElement('div');el.className='tag shp';
-  el.innerHTML=`<svg viewBox="0 0 ${f1(w)} ${f1(h)}" aria-hidden="true">${svg}</svg><div class="bx"><p></p></div>`;
-  const bx=el.lastChild,p=bx.firstChild;p.textContent=txt;
-  bx.style.cssText=`left:${box[0]*100}%;top:${box[1]*100}%;width:${box[2]*100}%;height:${box[3]*100}%`;
-  p.style.cssText=`color:${ink};font-family:${FONTS[idx%FONTS.length]},"Arial Black",sans-serif;font-weight:700;transform:rotate(${f1(rnd(-9,9))}deg) skewX(${f1(rnd(-8,8))}deg)`;
-  if(kind==='ribbon')p.style.whiteSpace='nowrap';
-  el._fitTxt={bw:box[2]*w,bh:box[3]*h,start:box[3]*h*(line?.34:(kind==='ribbon'?.8:.62))};
-  return {el,w,h};
-}
-function fitText(el){const f=el._fitTxt;if(!f)return;const p=el.querySelector('p');let s=f.start;p.style.fontSize=s+'px';
-  while((p.scrollWidth>p.clientWidth+1||p.offsetHeight>f.bh*.92)&&s>9){s*=.92;p.style.fontSize=s+'px'}}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let tags=[],z=1,W=innerWidth,H=innerHeight,alive=0,done=true,grab=null,gl=[],pm=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+/* ---------- stereotype tags (sentences from the Figma page) ---------- */
+const SENTENCES=["“You’re an introvert. I doubt you’d enjoy leading a team.”", "“Of course you missed the deadline. You’re a P.”", "“How can you make a rational decision when you’re a Feeling type?”", "“Aren’t extroverts supposed to love parties?”", "“You’re a Thinking type. Empathy probably isn’t your strong suit.”", "“Typical J. Everything has to go according to your plan.”", "“You’re an S? I thought you’d be more creative.”", "“N types always have their heads in the clouds.”", "“Why are you so quiet? Is it because you’re an introvert?”", "“I wouldn’t ask an F type for objective advice.”", "“Let’s leave the planning to someone who’s a J.”", "“An extrovert asking for alone time? That’s unexpected.”", "“Don’t expect emotional support from a Thinking type.”", "“You must hate surprises if you’re a J.”", "“Stop overthinking. You’re such an N.”", "“Creative thinking probably comes harder to S types.”", "“Maybe someone more extroverted should give the presentation.”", "“I wouldn’t put a P type in charge of an important project.”", "“You’re an F. You’re taking things too personally again.”", "“Making friends should be easy for someone like you.”"];
+// tag colours from the campaign .ai; text is white or dark grey so every tag stays readable
+const TAGC=[['#2e3192','#ffffff'],['#6c48a8','#ffffff'],['#00a870','#ffffff'],['#f5821f','#2b2b2b'],['#e6208e','#ffffff'],['#803090','#ffffff'],['#8ab8e8','#2b2b2b'],['#f6e23c','#2b2b2b'],['#6b6fb5','#ffffff'],['#8c7766','#ffffff'],['#9c9894','#2b2b2b']];
+function ltag(text,ci,cls=''){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='lt '+cls;d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML='<span class="t"></span>';d.firstChild.textContent=text;return d}
+
+/* ---------- intro ---------- */
+const STICK=[['abt',230],['tag13',220],['tag14',220],['tag05',220],['tag06',150],['tag07',150],['tag12',140],['tag15',150],['heart1',130],['dome',170],['g_residue',150],['g_impulse',160],['bolt_blue',140],['bolt_yellow',140]];
+const layer=$('#tags'),hint=$('#hint'),countEl=$('#count');
+let tags=[],z=1,W=innerWidth,H=innerHeight,alive=0,done=true,grab=null,gl=[],pm=null;
+function fitStage(){const s=Math.max(innerWidth/1512,innerHeight/982),st=$('#stage');st.style.width=1512*s+'px';st.style.height=982*s+'px'}
 function place(t){t.el.style.transform=`translate3d(${t.x-t.w/2}px,${t.y-t.h/2}px,0) rotate(${t.r}deg)`}
 function make(def,x,y){
-  let el,w,h,k;
-  if(def==='shape'){
-    const r=shapeTag();el=r.el;w=r.w;h=r.h;k='shape';
-  }else if(def==='text'){
-    k='card';w=rnd(150,186);h=w*1.5;el=document.createElement('div');el.className='tag tcard';
-    const i=li++%LINES.length;el.innerHTML='<p></p>';el.firstChild.textContent=LINES[i];
-    el.style.color=INKS[i%INKS.length];el.style.fontSize=(w*0.13)+'px';
-  }else if(def==='word'){
-    k='card';w=rnd(140,176);h=w*1.95;el=document.createElement('div');el.className='tag wcard';
-    const i=wi++%LABELS.length,txt=LABELS[i],[bg,ink]=SCHEMES[i%SCHEMES.length];el.innerHTML='<span></span>';el.firstChild.textContent=txt;
-    el.style.background=bg;el.style.color=ink;el.style.padding=`0 0 ${h*.07}px ${w*.03}px`;el.style.fontSize=Math.min(w*0.62,h*0.86/(txt.length*0.46))+'px';el._fit=h*0.88;
-  }else{
-    const [s,iw,ih]=def;k=def[3];w=rnd(...KINDS[k]);h=w*ih/iw;el=new Image();
-    el.src='a/'+s+'.webp';el.className='tag';el.alt='';el.draggable=false;
-  }
-  el.style.width=w+'px';el.style.height=h+'px';el.style.zIndex=++z;
-  const t={el,x,y,w,h,k,r:rnd(-24,24),vx:0,vy:0,vr:0,gone:false,grab:false};
-  el._t=t;place(t);layer.appendChild(el);tags.push(t);
-  if(el._fitTxt)fitText(el);
-  if(el._fit){const sp=el.firstChild;let f=parseFloat(el.style.fontSize);while(sp.getBoundingClientRect&&sp.offsetHeight>el._fit&&f>12){f*=.92;el.style.fontSize=f+'px'}}
-  return t;
+  let el;const k=Math.min(1,Math.max(.62,W/1512));
+  if(def.s!=null){el=ltag(SENTENCES[def.s],def.c);el.style.setProperty('--fs',(rnd(25,31)*k).toFixed(1)+'px');el.style.setProperty('--mw',rnd(11,15).toFixed(1)+'em')}
+  else{el=document.createElement('div');el.className='lt st';const w=def[1]*k*rnd(.9,1.15);el.innerHTML=`<img src="a/${def[0]}.webp" alt="" draggable="false">`;el.style.width=w+'px';el.style.height=w+'px'}
+  el.style.zIndex=++z;layer.appendChild(el);
+  const w=el.offsetWidth,h=el.offsetHeight;
+  const t={el,x,y,w,h,r:rnd(-22,22),vx:0,vy:0,vr:0,gone:false,grab:false};
+  el._t=t;place(t);tags.push(t);return t;
 }
-function covered(px,py){
-  return tags.some(t=>{const a=-t.r*Math.PI/180,dx=px-t.x,dy=py-t.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a),f=t.k==='card'?.46:t.k==='shape'?.36:.28;return Math.abs(lx)<t.w*f&&Math.abs(ly)<t.h*f});
-}
+function covered(px,py){return tags.some(t=>{const a=-t.r*Math.PI/180,dx=px-t.x,dy=py-t.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);return Math.abs(lx)<t.w*.42&&Math.abs(ly)<t.h*.4})}
 function build(){
   layer.innerHTML='';tags=[];W=innerWidth;H=innerHeight;
-  const sx=Math.max(120,W/11),sy=Math.max(150,H/6),pts=[];
-  for(let y=-20;y<H+50;y+=sy)for(let x=-20;x<W+50;x+=sx)pts.push([x+rnd(-30,30),y+rnd(-30,30)]);
-  let bag=[];
-  shuffle(pts).forEach(([x,y])=>{if(!bag.length)bag=shuffle([...IMGS,'shape','shape','shape','shape','shape','shape','shape','shape','shape','shape']);make(bag.pop(),x,y)});
-  for(let py=8;py<H;py+=H/12)for(let px=8;px<W;px+=W/18)if(!covered(px,py))make('shape',px+rnd(-10,10),py+rnd(-10,10));
-  alive=tags.length;done=false;count();
-  layer.classList.remove('clean');hint.classList.remove('off');$('#abt').classList.remove('blink');$('#hero').classList.remove('p2','p3');
+  const defs=[];SENTENCES.forEach((s,i)=>defs.push({s:i,c:i}));SENTENCES.forEach((s,i)=>defs.push({s:i,c:i+5}));
+  const sx=Math.max(170,W/7),sy=Math.max(95,H/8),pts=[];
+  for(let y=10;y<H+40;y+=sy)for(let x=-10;x<W+60;x+=sx)pts.push([x+rnd(-40,40),y+rnd(-25,25)]);
+  shuffle(pts);let bag=[];
+  pts.forEach(([x,y],i)=>{if(!bag.length)bag=shuffle([...defs.slice(0),...STICK]);make(bag.pop(),x,y)});
+  for(let py=10;py<H;py+=H/16)for(let px=10;px<W;px+=W/22)if(!covered(px,py))make({s:(Math.random()*SENTENCES.length)|0,c:(Math.random()*11)|0},px,py);
+  alive=tags.length;done=false;countEl.textContent=alive;hint.classList.remove('off');
+  $$('.word').forEach(w=>w.classList.remove('on'));
 }
-function count(){countEl.textContent=alive}
-function kill(t){if(t.gone)return;t.gone=true;t.el.remove();alive--;count();if(alive===0)finish()}
+function kill(t){if(t.gone)return;t.gone=true;t.el.remove();alive--;countEl.textContent=alive;if(alive===0)finish()}
 function out(t){const m=Math.max(t.w,t.h)*.55;return t.x<-m||t.x>W+m||t.y<-m||t.y>H+m}
-
 let last=performance.now();
-function tick(now){
-  const dt=Math.min(2.5,(now-last)/16.67);last=now;
-  for(const t of tags){
-    if(t.gone||t.grab||Math.abs(t.vx)+Math.abs(t.vy)+Math.abs(t.vr)<.04)continue;
-    t.x+=t.vx*dt;t.y+=t.vy*dt;t.r+=t.vr*dt;
-    const f=Math.pow(.955,dt);t.vx*=f;t.vy*=f;t.vr*=Math.pow(.93,dt);
-    place(t);if(out(t))kill(t);
-  }
-  requestAnimationFrame(tick);
-}
+function tick(now){const dt=Math.min(2.5,(now-last)/16.67);last=now;
+  for(const t of tags){if(t.gone||t.grab||Math.abs(t.vx)+Math.abs(t.vy)+Math.abs(t.vr)<.04)continue;
+    t.x+=t.vx*dt;t.y+=t.vy*dt;t.r+=t.vr*dt;const f=Math.pow(.955,dt);t.vx*=f;t.vy*=f;t.vr*=Math.pow(.93,dt);place(t);if(out(t))kill(t)}
+  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
-
-function sweep(x,y,mvx,mvy,sp){
-  const s=Math.min(sp,60);
-  for(const t of tags){
-    if(t.gone||t.grab)continue;
-    const dx=t.x-x,dy=t.y-y,d=Math.hypot(dx,dy),R=Math.max(t.w,t.h)*.5+46;
-    if(d>R)continue;
-    const fall=1-d/R,nx=dx/(d||1),ny=dy/(d||1);
-    t.vx+=(mvx*.5+nx*s*.45)*fall;t.vy+=(mvy*.5+ny*s*.45)*fall;t.vr+=(nx*mvy-ny*mvx)*.015*fall;
-    const v=Math.hypot(t.vx,t.vy);if(v>70){t.vx*=70/v;t.vy*=70/v}
-  }
-}
-layer.addEventListener('pointerdown',e=>{
-  const el=e.target.closest('.tag');if(!el||done)return;
-  const t=el._t;grab=t;t.grab=true;t.vx=t.vy=t.vr=0;t.ox=e.clientX-t.x;t.oy=e.clientY-t.y;
-  el.style.zIndex=++z;el.classList.add('held');layer.setPointerCapture(e.pointerId);
-  gl=[[e.clientX,e.clientY,e.timeStamp]];e.preventDefault();
-});
-addEventListener('pointermove',e=>{
-  if(done)return;const now=e.timeStamp;
+function sweep(x,y,mvx,mvy,sp){const s=Math.min(sp,60);
+  for(const t of tags){if(t.gone||t.grab)continue;const dx=t.x-x,dy=t.y-y,d=Math.hypot(dx,dy),R=Math.max(t.w,t.h)*.5+46;if(d>R)continue;
+    const fall=1-d/R,nx=dx/(d||1),ny=dy/(d||1);t.vx+=(mvx*.5+nx*s*.45)*fall;t.vy+=(mvy*.5+ny*s*.45)*fall;t.vr+=(nx*mvy-ny*mvx)*.015*fall;
+    const v=Math.hypot(t.vx,t.vy);if(v>70){t.vx*=70/v;t.vy*=70/v}}}
+layer.addEventListener('pointerdown',e=>{const el=e.target.closest('.lt');if(!el||done)return;const t=el._t;grab=t;t.grab=true;t.vx=t.vy=t.vr=0;t.ox=e.clientX-t.x;t.oy=e.clientY-t.y;
+  el.style.zIndex=++z;el.classList.add('held');layer.setPointerCapture(e.pointerId);gl=[[e.clientX,e.clientY,e.timeStamp]];e.preventDefault()});
+addEventListener('pointermove',e=>{if(done)return;const now=e.timeStamp;
   if(grab){grab.x=e.clientX-grab.ox;grab.y=e.clientY-grab.oy;place(grab);gl.push([e.clientX,e.clientY,now]);if(gl.length>6)gl.shift()}
   if(pm){const dt=Math.max(8,now-pm.t),mvx=(e.clientX-pm.x)/dt*16.67,mvy=(e.clientY-pm.y)/dt*16.67,sp=Math.hypot(mvx,mvy);if(sp>1.5)sweep(e.clientX,e.clientY,mvx,mvy,sp)}
-  pm={x:e.clientX,y:e.clientY,t:now};
-});
-function release(){
-  if(!grab)return;const t=grab,a=gl[0],b=gl[gl.length-1],dt=Math.max(16,b[2]-a[2]);
-  t.vx=(b[0]-a[0])/dt*16.67*1.15;t.vy=(b[1]-a[1])/dt*16.67*1.15;t.vr=t.vx*.08;
-  t.grab=false;t.el.classList.remove('held');grab=null;if(out(t))kill(t);
+  pm={x:e.clientX,y:e.clientY,t:now}});
+function release(){if(!grab)return;const t=grab,a=gl[0],b=gl[gl.length-1],dt=Math.max(16,b[2]-a[2]);
+  t.vx=(b[0]-a[0])/dt*16.67*1.15;t.vy=(b[1]-a[1])/dt*16.67*1.15;t.vr=t.vx*.08;t.grab=false;t.el.classList.remove('held');grab=null;if(out(t))kill(t)}
+addEventListener('pointerup',release);addEventListener('pointercancel',release);addEventListener('pointerleave',()=>{pm=null});
+addEventListener('resize',()=>{W=innerWidth;H=innerHeight;fitStage()});
+addEventListener('scroll',()=>$('header.top').classList.toggle('scrolled',scrollY>10),{passive:true});
+$('#clear').addEventListener('click',()=>{for(const t of tags){if(t.gone)continue;if(reduce){kill(t);continue}
+  const dx=t.x-W/2,dy=t.y-H/2,d=Math.hypot(dx,dy)||1,s=rnd(48,68);t.vx=dx/d*s;t.vy=dy/d*s;t.vr=rnd(-6,6)}
+  setTimeout(()=>{for(const t of tags)if(!t.gone)kill(t)},1400)});
+let timers=[];
+function finish(){ // clean MacBook Pro 14" - 1 screen, then ASK / BEYOND / TYPE one by one, then the home page
+  done=true;hint.classList.add('off');const k=reduce?.3:1;
+  timers=[setTimeout(()=>$('#wAsk').classList.add('on'),900*k),setTimeout(()=>$('#wBeyond').classList.add('on'),1700*k),
+    setTimeout(()=>$('#wType').classList.add('on'),2500*k),setTimeout(()=>enterApp('home'),4300*k)];
 }
-addEventListener('pointerup',release);addEventListener('pointercancel',release);
-addEventListener('pointerleave',()=>{pm=null});
-addEventListener('resize',()=>{W=innerWidth;H=innerHeight});
+function enterApp(view){$('#intro').classList.add('leave');document.body.classList.add('app');go(view||'home',true);setTimeout(()=>{$('#intro').style.display='none'},950)}
+function startIntro(){timers.forEach(clearTimeout);const i=$('#intro');i.style.display='';i.classList.remove('leave');document.body.classList.remove('app');scrollTo(0,0);fitStage();build()}
+$('#replay').addEventListener('click',startIntro);
 
-$('#clear').addEventListener('click',()=>{
-  for(const t of tags){if(t.gone)continue;if(reduce){kill(t);continue}
-    const dx=t.x-W/2,dy=t.y-H/2,d=Math.hypot(dx,dy)||1,s=rnd(48,68);t.vx=dx/d*s;t.vy=dy/d*s;t.vr=rnd(-6,6)}
-  setTimeout(()=>{for(const t of tags)if(!t.gone)kill(t)},1400);
-});
-
-function finish(){
-  done=true;hint.classList.add('off');layer.classList.add('clean');
-  const abt=$('#abt');
-  const hero=$('#hero'),k=reduce?.4:1;
-  setTimeout(()=>hero.classList.add('p2'),400*k);          // UNDEFINED logo fades out
-  setTimeout(()=>hero.classList.add('p3'),1200*k);         // ASK BEYOND TYPE appears
-  setTimeout(()=>abt.classList.add('blink'),1850*k);       // blinks three times
-  setTimeout(()=>{document.body.classList.add('to-quiz');show('vIntro')},(1850+1800)*k);
-}
+/* ---------- routing ---------- */
+const VIEWS=['home','quiz','share','about'];
+function go(v,noPush){if(!VIEWS.includes(v))v='home';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  $$('nav button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(v==='quiz'&&!quizBusy())showQ('start');
+  if(!noPush)history.replaceState(null,'','#'+v);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 
 /* ---------- quiz ---------- */
-// [question, [answer, type] x3] — copy and scoring from the quiz logic document (section 03)
-const Q=[
-["Which way do you hang the toilet paper?",[["Over the top. That's how I've always done it.","GRAVITY"],["Underneath. If someone flips it, I'll flip it back.","FRICTION"],["I still remember an argument I had about this.","RESIDUE"]]],
-["The microwave has one second left. What do you do?",[["Open it before it can beep.","FRICTION"],["Remember the time it woke up my roommate.","RESIDUE"],["Go get a fork and forget what I was heating.","DRIFT"]]],
-["You wave at someone who wasn't waving at you. Now what?",[["Think about it for the next six years.","RESIDUE"],["Keep walking and get distracted.","DRIFT"],["Turn the wave into a stretch.","DEFLECTION"]]],
-["You said you'd leave at eight. It's eight. What are you doing?",[["Still looking for my keys.","DRIFT"],["Texting \u201cLeaving now!\u201d from the bathroom.","DEFLECTION"],["Running out the door in whatever I'm wearing.","IMPULSE"]]],
-["Someone asks about your mismatched socks. What do you say?",[["\u201cThey're from different collections.\u201d","DEFLECTION"],["Immediately grab another sock.","IMPULSE"],["\u201cI always put my left sock on first.\u201d","GRAVITY"]]],
-["There's one fry left. What happens to it?",[["Eat it while asking if anyone wants it.","IMPULSE"],["Leave it for the friend who always takes the last one.","GRAVITY"],["Cut it into pieces and call a group vote.","FRICTION"]]],
-["Someone's sitting in your usual seat. What do you do?",[["Sit as close to it as possible.","GRAVITY"],["Sit in the chair everyone treats as off-limits.","FRICTION"],["Think about how strange the room feels.","RESIDUE"]]],
-["How do you eat a Kit Kat?",[["Bite straight across the whole thing.","FRICTION"],["Remember the last time someone judged me for it.","RESIDUE"],["Put it down and rediscover it an hour later.","DRIFT"]]],
-["Someone replies to your message with just \u201cOkay.\u201d",[["Reread the conversation later.","RESIDUE"],["Open another message and forget about it.","DRIFT"],["Send a picture of my lunch to change the subject.","DEFLECTION"]]],
-["You spill coffee during a presentation. What's your first reaction?",[["Adjust my presentation around the spill.","DRIFT"],["Say, \u201cIt's part of the presentation.\u201d","DEFLECTION"],["Grab the nearest sheet of paper.","IMPULSE"]]],
-["Your roommate asks about the pile of clothes on your chair.",[["Tell them it's my latest installation.","DEFLECTION"],["Throw everything into the laundry basket.","IMPULSE"],["Explain that this is where I've always put my clothes.","GRAVITY"]]],
-["Where do you squeeze the toothpaste tube?",[["Wherever my hand happens to be.","IMPULSE"],["From the bottom, every time.","GRAVITY"],["From the middle, especially if someone tells me not to.","FRICTION"]]],
-["What do you name your final design file?",[["Use my usual naming format.","GRAVITY"],["Ignore the suggested format and invent my own.","FRICTION"],["Name it FINAL and remember the last time that was a lie.","RESIDUE"]]],
-["The printer has jammed again. What do you do?",[["Try my own method despite the instructions.","FRICTION"],["Remember every previous printer failure.","RESIDUE"],["Start working on something else.","DRIFT"]]],
-["They say \u201cYou too\u201d after you wish them a happy birthday.",[["Remember it every year.","RESIDUE"],["Continue chatting and forget about it.","DRIFT"],["Ask what kind of cake they're having.","DEFLECTION"]]],
-["You have three unfinished projects. What's next?",[["Start exploring a fourth idea.","DRIFT"],["Switch windows when someone asks about my progress.","DEFLECTION"],["Suddenly delete a layout and start over.","IMPULSE"]]],
-["Someone catches you talking to yourself.",[["Say I was rehearsing.","DEFLECTION"],["Immediately start talking to them.","IMPULSE"],["Explain that it's part of my usual routine.","GRAVITY"]]],
-["There's a new drink on the menu. What do you order?",[["Whatever catches my attention first.","IMPULSE"],["My usual order.","GRAVITY"],["Something different from what everyone recommends.","FRICTION"]]],
-["Should all your clothes hang in the same direction?",[["Yes. I've always arranged them that way.","GRAVITY"],["Someone lined them up. I turn one around.","FRICTION"],["I remember the last time someone criticized my closet.","RESIDUE"]]],
-["A sticker won't peel off cleanly. What do you do?",[["Invent my own removal method.","FRICTION"],["Remember the glue the last sticker left behind.","RESIDUE"],["Get distracted halfway through and leave it there.","DRIFT"]]],
-["An embarrassing photo of you appears in the group chat.",[["Think about it before going to sleep.","RESIDUE"],["Get distracted by the next message.","DRIFT"],["Reply, \u201cGreat lighting, though.\u201d","DEFLECTION"]]],
-["Your browser has too many tabs open.",[["Open another tab and forget my original task.","DRIFT"],["Switch windows when someone mentions my tabs.","DEFLECTION"],["Close a bunch of tabs without looking.","IMPULSE"]]],
-["You accidentally enter the wrong classroom.",[["Pretend I was looking for someone.","DEFLECTION"],["Immediately turn around and walk out.","IMPULSE"],["Return to a classroom I know to figure out where to go.","GRAVITY"]]],
-["You receive an unexpected gift. How do you open it?",[["Rip it open immediately.","IMPULSE"],["Follow my usual gift-opening tradition.","GRAVITY"],["Open it from the side marked \u201cDo not open here.\u201d","FRICTION"]]]];
+const Q=[["Which way do you hang the toilet paper?", [["Over the top. That's how I've always done it.", "GRAVITY"], ["Underneath. If someone flips it, I'll flip it back.", "FRICTION"], ["I still remember an argument I had about this.", "RESIDUE"]]], ["The microwave has one second left. What do you do?", [["Open it before it can beep.", "FRICTION"], ["Remember the time it woke up my roommate.", "RESIDUE"], ["Go get a fork and forget what I was heating.", "DRIFT"]]], ["You wave at someone who wasn't waving at you. Now what?", [["Think about it for the next six years.", "RESIDUE"], ["Keep walking and get distracted.", "DRIFT"], ["Turn the wave into a stretch.", "DEFLECTION"]]], ["You said you'd leave at eight. It's eight. What are you doing?", [["Still looking for my keys.", "DRIFT"], ["Texting “Leaving now!” from the bathroom.", "DEFLECTION"], ["Running out the door in whatever I'm wearing.", "IMPULSE"]]], ["Someone asks about your mismatched socks. What do you say?", [["“They're from different collections.”", "DEFLECTION"], ["Immediately grab another sock.", "IMPULSE"], ["“I always put my left sock on first.”", "GRAVITY"]]], ["There's one fry left. What happens to it?", [["Eat it while asking if anyone wants it.", "IMPULSE"], ["Leave it for the friend who always takes the last one.", "GRAVITY"], ["Cut it into pieces and call a group vote.", "FRICTION"]]], ["Someone's sitting in your usual seat. What do you do?", [["Sit as close to it as possible.", "GRAVITY"], ["Sit in the chair everyone treats as off-limits.", "FRICTION"], ["Think about how strange the room feels.", "RESIDUE"]]], ["How do you eat a Kit Kat?", [["Bite straight across the whole thing.", "FRICTION"], ["Remember the last time someone judged me for it.", "RESIDUE"], ["Put it down and rediscover it an hour later.", "DRIFT"]]], ["Someone replies to your message with just “Okay.”", [["Reread the conversation later.", "RESIDUE"], ["Open another message and forget about it.", "DRIFT"], ["Send a picture of my lunch to change the subject.", "DEFLECTION"]]], ["You spill coffee during a presentation. What's your first reaction?", [["Adjust my presentation around the spill.", "DRIFT"], ["Say, “It's part of the presentation.”", "DEFLECTION"], ["Grab the nearest sheet of paper.", "IMPULSE"]]], ["Your roommate asks about the pile of clothes on your chair.", [["Tell them it's my latest installation.", "DEFLECTION"], ["Throw everything into the laundry basket.", "IMPULSE"], ["Explain that this is where I've always put my clothes.", "GRAVITY"]]], ["Where do you squeeze the toothpaste tube?", [["Wherever my hand happens to be.", "IMPULSE"], ["From the bottom, every time.", "GRAVITY"], ["From the middle, especially if someone tells me not to.", "FRICTION"]]], ["What do you name your final design file?", [["Use my usual naming format.", "GRAVITY"], ["Ignore the suggested format and invent my own.", "FRICTION"], ["Name it FINAL and remember the last time that was a lie.", "RESIDUE"]]], ["The printer has jammed again. What do you do?", [["Try my own method despite the instructions.", "FRICTION"], ["Remember every previous printer failure.", "RESIDUE"], ["Start working on something else.", "DRIFT"]]], ["They say “You too” after you wish them a happy birthday.", [["Remember it every year.", "RESIDUE"], ["Continue chatting and forget about it.", "DRIFT"], ["Ask what kind of cake they're having.", "DEFLECTION"]]], ["You have three unfinished projects. What's next?", [["Start exploring a fourth idea.", "DRIFT"], ["Switch windows when someone asks about my progress.", "DEFLECTION"], ["Suddenly delete a layout and start over.", "IMPULSE"]]], ["Someone catches you talking to yourself.", [["Say I was rehearsing.", "DEFLECTION"], ["Immediately start talking to them.", "IMPULSE"], ["Explain that it's part of my usual routine.", "GRAVITY"]]], ["There's a new drink on the menu. What do you order?", [["Whatever catches my attention first.", "IMPULSE"], ["My usual order.", "GRAVITY"], ["Something different from what everyone recommends.", "FRICTION"]]], ["Should all your clothes hang in the same direction?", [["Yes. I've always arranged them that way.", "GRAVITY"], ["Someone lined them up. I turn one around.", "FRICTION"], ["I remember the last time someone criticized my closet.", "RESIDUE"]]], ["A sticker won't peel off cleanly. What do you do?", [["Invent my own removal method.", "FRICTION"], ["Remember the glue the last sticker left behind.", "RESIDUE"], ["Get distracted halfway through and leave it there.", "DRIFT"]]], ["An embarrassing photo of you appears in the group chat.", [["Think about it before going to sleep.", "RESIDUE"], ["Get distracted by the next message.", "DRIFT"], ["Reply, “Great lighting, though.”", "DEFLECTION"]]], ["Your browser has too many tabs open.", [["Open another tab and forget my original task.", "DRIFT"], ["Switch windows when someone mentions my tabs.", "DEFLECTION"], ["Close a bunch of tabs without looking.", "IMPULSE"]]], ["You accidentally enter the wrong classroom.", [["Pretend I was looking for someone.", "DEFLECTION"], ["Immediately turn around and walk out.", "IMPULSE"], ["Return to a classroom I know to figure out where to go.", "GRAVITY"]]], ["You receive an unexpected gift. How do you open it?", [["Rip it open immediately.", "IMPULSE"], ["Follow my usual gift-opening tradition.", "GRAVITY"], ["Open it from the side marked “Do not open here.”", "FRICTION"]]]];
 const TYPES=['GRAVITY','FRICTION','RESIDUE','DRIFT','DEFLECTION','IMPULSE'];
-// result pages (copy from the document, section 01; colours and art from the Figma result frames)
-const WORDS={
-GRAVITY:{bg:'#6b6fb5',wc:'#2e3192',dc:'#e2e2e4',art:'sun',sub:'The Grounded Type',
- intro:'You are drawn to familiarity and stability. You find comfort in routines, familiar environments, and predictable patterns. You often return to the people, places, and experiences that make you feel grounded. Even in a changing environment, familiar things can bring you a sense of security.',
- kw:['Grounded','Consistent','Familiar','Steady','Reliable'],
- eb:['You always sit in the same seat.','You order the same drink at your favorite caf\u00e9.','You follow the same routines every morning.','You always hang the toilet paper the same way.'],
- qr:['You always sit in the same seat.','Maybe you just like the view.']},
-FRICTION:{bg:'#8c7766',wc:'#5bc4f1',dc:'#e2e2e4',art:'xemb',sub:'The Rebellious Type',
- intro:'You have a tendency to question conventions and resist expectations. You value independence and enjoy exploring alternative ways of doing things. When everyone follows the same pattern, you may feel curious about what happens when you break it. You are comfortable making choices that challenge familiar rules.',
- kw:['Rebellious','Independent','Unconventional','Assertive','Daring'],
- eb:['You bite straight across a Kit Kat.','You hang your clothes in different directions.','You squeeze toothpaste from the middle.','You order something different from what everyone recommends.'],
- qr:['You bite your Kit Kat from the wrong side.','But who decided which side was wrong?']},
-RESIDUE:{bg:'#e2e2e4',wc:'#6b2d8b',dc:'#2e3192',art:'tag06',sub:'The Reflective Type',
- intro:'Small moments tend to stay with you long after they have passed. You are attentive to details, emotions, and memories, and you often revisit your experiences to understand them more deeply. The impressions left by people and situations can continue to shape the way you think, feel, and respond.',
- kw:['Reflective','Sensitive','Observant','Nostalgic','Introspective'],
- eb:['You remember an awkward conversation from years ago.','You reread old messages.','You remember small details that others have forgotten.','You replay embarrassing moments before falling asleep.'],
- qr:['You still remember that awkward moment.','Maybe it was simply unforgettable.']},
-DRIFT:{bg:'#2e3192',wc:'#5bc4f1',dc:'#e2e2e4',art:'bubble',sub:'The Adaptable Type',
- intro:'You are adaptable and open to unexpected possibilities. Your attention and interests often shift with your surroundings, allowing you to explore new directions as they appear. You enjoy having the freedom to adjust your plans and follow your curiosity. Sometimes, an unplanned detour becomes the most interesting part of your day.',
- kw:['Adaptable','Flexible','Spontaneous','Explorative','Open-minded'],
- eb:['You open another browser tab and forget your original task.','You start a new project before finishing the previous one.','You change your plans throughout the day.','You walk away from the microwave to do something else.'],
- qr:['You forgot what was in the microwave.','You just went to get a fork.']},
-DEFLECTION:{bg:'#6b2d8b',wc:'#e2e2e4',dc:'#e2e2e4',art:'burst',sub:'The Evasive Type',
- intro:'You are quick to find alternative ways through uncomfortable situations. When faced with awkwardness or tension, you may use humor, distraction, or a change of subject to redirect the moment. Your ability to shift perspectives allows you to navigate unexpected social situations in creative ways.',
- kw:['Evasive','Quick-witted','Humorous','Diplomatic','Resourceful'],
- eb:['You turn an accidental wave into a stretch.','You use humor to cover an embarrassing moment.','You suddenly change the subject during an awkward conversation.','You pretend you entered the wrong classroom on purpose.'],
- qr:['You turned an accidental wave into a stretch.','What else were you supposed to do?']},
-IMPULSE:{bg:'#8c7766',wc:'#a3156b',dc:'#e2e2e4',art:'tag07',sub:'The Impulsive Type',
- intro:'You are guided by immediate feelings, instincts, and curiosity. You often respond to a situation through action, discovering possibilities as you go. You enjoy unexpected experiences and the excitement of making spontaneous decisions. Sometimes, your actions arrive before your explanations do.',
- kw:['Impulsive','Instinctive','Energetic','Adventurous','Decisive'],
- eb:['You eat the last fry while asking if anyone wants it.','You open a gift immediately.','You order the first thing that catches your attention.','You press a button before checking what it does.'],
- qr:['You ate the last fry without thinking.','Maybe you were just hungry.']}};
-const N=Q.length,PER=4,PAGES=N/PER,answers={};let page=1,result=null;
+const WORDS={"GRAVITY": {"sub": "The Grounded Type", "intro": "You are drawn to familiarity and stability. You find comfort in routines, familiar environments, and predictable patterns. You often return to the people, places, and experiences that make you feel grounded. Even in a changing environment, familiar things can bring you a sense of security.", "kw": ["Grounded", "Consistent", "Familiar", "Steady", "Reliable"], "eb": ["You always sit in the same seat.", "You order the same drink at your favorite café.", "You follow the same routines every morning.", "You always hang the toilet paper the same way."], "qr": ["You always sit in the same seat.", "Maybe you just like the view."]}, "FRICTION": {"sub": "The Rebellious Type", "intro": "You have a tendency to question conventions and resist expectations. You value independence and enjoy exploring alternative ways of doing things. When everyone follows the same pattern, you may feel curious about what happens when you break it. You are comfortable making choices that challenge familiar rules.", "kw": ["Rebellious", "Independent", "Unconventional", "Assertive", "Daring"], "eb": ["You bite straight across a Kit Kat.", "You hang your clothes in different directions.", "You squeeze toothpaste from the middle.", "You order something different from what everyone recommends."], "qr": ["You bite your Kit Kat from the wrong side.", "But who decided which side was wrong?"]}, "RESIDUE": {"sub": "The Reflective Type", "intro": "Small moments tend to stay with you long after they have passed. You are attentive to details, emotions, and memories, and you often revisit your experiences to understand them more deeply. The impressions left by people and situations can continue to shape the way you think, feel, and respond.", "kw": ["Reflective", "Sensitive", "Observant", "Nostalgic", "Introspective"], "eb": ["You remember an awkward conversation from years ago.", "You reread old messages.", "You remember small details that others have forgotten.", "You replay embarrassing moments before falling asleep."], "qr": ["You still remember that awkward moment.", "Maybe it was simply unforgettable."]}, "DRIFT": {"sub": "The Adaptable Type", "intro": "You are adaptable and open to unexpected possibilities. Your attention and interests often shift with your surroundings, allowing you to explore new directions as they appear. You enjoy having the freedom to adjust your plans and follow your curiosity. Sometimes, an unplanned detour becomes the most interesting part of your day.", "kw": ["Adaptable", "Flexible", "Spontaneous", "Explorative", "Open-minded"], "eb": ["You open another browser tab and forget your original task.", "You start a new project before finishing the previous one.", "You change your plans throughout the day.", "You walk away from the microwave to do something else."], "qr": ["You forgot what was in the microwave.", "You just went to get a fork."]}, "DEFLECTION": {"sub": "The Evasive Type", "intro": "You are quick to find alternative ways through uncomfortable situations. When faced with awkwardness or tension, you may use humor, distraction, or a change of subject to redirect the moment. Your ability to shift perspectives allows you to navigate unexpected social situations in creative ways.", "kw": ["Evasive", "Quick-witted", "Humorous", "Diplomatic", "Resourceful"], "eb": ["You turn an accidental wave into a stretch.", "You use humor to cover an embarrassing moment.", "You suddenly change the subject during an awkward conversation.", "You pretend you entered the wrong classroom on purpose."], "qr": ["You turned an accidental wave into a stretch.", "What else were you supposed to do?"]}, "IMPULSE": {"sub": "The Impulsive Type", "intro": "You are guided by immediate feelings, instincts, and curiosity. You often respond to a situation through action, discovering possibilities as you go. You enjoy unexpected experiences and the excitement of making spontaneous decisions. Sometimes, your actions arrive before your explanations do.", "kw": ["Impulsive", "Instinctive", "Energetic", "Adventurous", "Decisive"], "eb": ["You eat the last fry while asking if anyone wants it.", "You open a gift immediately.", "You order the first thing that catches your attention.", "You press a button before checking what it does."], "qr": ["You ate the last fry without thinking.", "Maybe you were just hungry."]}};
+// result-card colours from the .ai cards: card colour, word colour, accent
+const LOOK={GRAVITY:['#9c9894','#e8dca4','#b9a24a','g_gravity'],FRICTION:['#9c9894','#eef1fa','#8c7766','g_friction'],RESIDUE:['#f4f0e8','#2c3494','#2c3494','g_residue'],
+  DRIFT:['#9c9894','#6c48a8','#6c48a8','g_drift'],DEFLECTION:['#f4f0e8','#00a870','#00a870','g_deflection'],IMPULSE:['#f4f0e8','#f4701c','#e2601a','g_impulse']};
+const N=Q.length;let answers={},cur=1,result=null,mode='start';
 const pad=n=>String(n).padStart(2,'0');
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('#quiz').scrollTop=0;document.querySelectorAll('.full').forEach(v=>v.scrollTop=0)}
-const nAns=()=>Object.keys(answers).length;
-function renderPage(){
-  const a=(page-1)*PER+1,b=page*PER;
-  $('#pageLbl').textContent=`PAGE ${page} / ${PAGES}`;
-  $('#pageTitle').textContent=`Questions ${pad(a)}–${pad(b)}`;
-  $('#prog').innerHTML=Array.from({length:PAGES},(_,i)=>`<i class="${i<page?'on':''}"></i>`).join('');
-  let h='';
-  for(let q=a;q<=b;q++){
-    const [text,opts]=Q[q-1];
-    h+=`<article class="q" id="q${q}"><small>Q${pad(q)} / ${N}</small><h3>${esc(text)}</h3>`+
-      opts.map(([o],i)=>`<button class="opt" type="button" data-q="${q}" data-i="${i}" aria-pressed="${answers[q]===i}"><b>${'ABC'[i]}</b>${esc(o)}</button>`).join('')+`</article>`;
-  }
-  $('#grid').innerHTML=h;
-  $('#next').textContent=page<PAGES?'Next page →':'See my word →';
-  $('#answered').textContent=`${nAns()} of ${N} answered`;
-  show('vPage');
+function quizBusy(){return mode==='q'||mode==='res'||mode==='twist'}
+function showQ(m){mode=m;$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!=='q';$('#qDone').hidden=m!=='done';$('#qRes').hidden=m!=='res';$('#qTwist').hidden=m!=='twist'}
+$('#facts').append(ltag('24 small questions',0),ltag('1 word at the end',4),ltag('0 science',7));
+$('#start').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q')});
+function renderQ(){
+  const [qt,opts]=Q[cur-1];$('#qNum').textContent=pad(cur);$('#qText').textContent=qt;
+  $('#prog').innerHTML=Q.map((_,i)=>`<i class="${answers[i+1]!==undefined?'done':''} ${i+1===cur?'cur':''}" style="--c:${TAGC[(i*3)%TAGC.length][0]}"></i>`).join('')+`<span>${pad(cur)} / ${N}</span>`;
+  const box=$('#answers');box.className='answers';box.innerHTML='';
+  opts.forEach(([a],i)=>{const [bg,ink]=TAGC[(cur*3+i*4)%TAGC.length];const b=document.createElement('button');b.type='button';b.className='tagbtn'+(answers[cur]===i?' pick':'');
+    b.style.setProperty('--bg',bg);b.style.setProperty('--ink2',ink);b.innerHTML=`<span class="t"><em>${'ABC'[i]}</em><span></span></span>`;b.querySelector('.t span').textContent=a;
+    b.addEventListener('click',()=>pick(i));box.appendChild(b)});
+  $('#qBack').style.visibility=cur>1?'visible':'hidden';
+  const dc=STICK[(cur*5)%STICK.length];$('#qDeco').src='a/'+dc[0]+'.webp';$('#qDeco').style.transform=`rotate(${((cur*37)%30)-15}deg)`;
 }
-$('#grid').addEventListener('click',e=>{
-  const o=e.target.closest('.opt');if(!o)return;const q=+o.dataset.q,i=+o.dataset.i;answers[q]=i;
-  o.parentElement.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===o));
-  o.parentElement.classList.remove('flash');
-  $('#answered').textContent=`${nAns()} of ${N} answered`;
-});
-function score(){
-  const t=Object.fromEntries(TYPES.map(w=>[w,0]));
-  for(let q=1;q<=N;q++){if(answers[q]===undefined)continue;t[Q[q-1][1][answers[q]][1]]++}
-  const max=Math.max(...Object.values(t)),top=TYPES.filter(w=>t[w]===max);
-  let word=top[0],evQ=0;
+let lock=false;
+function pick(i){if(lock)return;lock=true;answers[cur]=i;const bs=$$('#answers .tagbtn');bs.forEach((b,j)=>b.classList.toggle('pick',j===i));$('#answers').classList.add('locked');
+  setTimeout(()=>{lock=false;if(cur<N){cur++;renderQ()}else finishQuiz()},reduce?120:520)}
+addEventListener('keydown',e=>{if(mode!=='q'||!$('#v-quiz').classList.contains('on'))return;const k='123abc'.indexOf(e.key.toLowerCase());if(k>=0)pick(k%3)});
+$('#qBack').addEventListener('click',()=>{if(cur>1){cur--;renderQ()}});
+$('#qQuit').addEventListener('click',()=>showQ('start'));
+function score(){const t=Object.fromEntries(TYPES.map(w=>[w,0]));for(let q=1;q<=N;q++){if(answers[q]===undefined)continue;t[Q[q-1][1][answers[q]][1]]++}
+  const max=Math.max(...Object.values(t)),top=TYPES.filter(w=>t[w]===max);let word=top[0],evQ=0;
   for(let q=N;q>=1;q--){if(answers[q]===undefined)continue;const w=Q[q-1][1][answers[q]][1];if(top.includes(w)){word=w;evQ=q;break}}
-  return {word,tally:t,evQ};
-}
-function seeWord(){
-  const blank=[];for(let q=1;q<=N;q++)if(answers[q]===undefined)blank.push(q);
-  if(blank.length){const q=blank[0];page=Math.ceil(q/PER);renderPage();const el=$('#q'+q);requestAnimationFrame(()=>{el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});el.classList.add('flash')});toast(`${blank.length} question${blank.length>1?'s':''} still blank`);return}
-  result=score();show('vDone');setTimeout(showResult,reduce?300:1600);
-}
+  return {word,tally:t,evQ}}
+function finishQuiz(){result=score();showQ('done');setTimeout(showResult,reduce?200:1700)}
 function showResult(){
-  const d=WORDS[result.word],r=$('#vResult');
-  r.style.setProperty('--bg2',d.bg);r.style.setProperty('--wc',d.wc);r.style.setProperty('--dc',d.dc);
-  const wEl=$('#rWord'),wide=innerWidth>900;wEl.textContent=result.word;wEl.style.fontSize=`min(200px,${((wide?52:88)/(result.word.length*0.74)).toFixed(2)}vw)`;
-  $('#rSub').textContent=d.sub;$('#rDesc').textContent=d.intro;
-  $('#rKw').innerHTML=d.kw.map(k=>`<li>${esc(k)}</li>`).join('');
-  $('#rEb').innerHTML=d.eb.map(k=>`<li>${esc(k)}</li>`).join('');
-  $('#rMix').innerHTML=TYPES.map(w=>{const sc=result.tally[w],pct=Math.round(sc/N*1000)/10;return `<div class="mrow${w===result.word?' win':''}"><span>${w}</span><i><b style="width:${(sc/12*100).toFixed(1)}%"></b></i><em>${pct}%</em></div>`}).join('');
-  $('#rArt').src='a/'+d.art+'.webp';
-  $('#resCard').classList.remove('flip-out');show('vResult');
-}
-function showBack(){
-  const d=WORDS[result.word],[qt,opts]=Q[result.evQ-1];
-  $('#bWord').textContent=result.word;
-  $('#bEv').textContent=`Q${pad(result.evQ)} \u00b7 ${qt}\nYou said: \u201c${opts[answers[result.evQ]][0].replace(/^\u201c|\u201d$/g,'')}\u201d`;
-  $('#bEv').style.whiteSpace='pre-line';
+  const w=result.word,d=WORDS[w],[card,wc,acc,art]=LOOK[w],r=$('#qRes');
+  r.style.setProperty('--card',card);r.style.setProperty('--wc',wc);r.style.setProperty('--acc',acc);r.style.setProperty('--acc2',card==='#9c9894'?'#5f5b56':acc);
+  $('#rWord').textContent=w;$('#rWord').style.setProperty('--wfs',Math.min(150,560/(w.length*.47))+'px');
+  $('#rTag').textContent='You got';$('#rSub').textContent=d.sub;$('#rIntro').textContent=d.intro;$('#rArt').src='a/'+art+'.webp';
+  $('#rKw').innerHTML='';d.kw.forEach((k,i)=>$('#rKw').appendChild(ltag(k,[0,2,4,1,8][i])));
+  $('#rEb').innerHTML=d.eb.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#rMix').innerHTML=TYPES.map(t=>{const sc=result.tally[t],pct=Math.round(sc/N*1000)/10;return `<div class="mrow${t===w?' win':''}"><span>${t}</span><i><b style="width:${(sc/12*100).toFixed(1)}%"></b></i><em>${pct}%</em></div>`}).join('');
+  const [qt,opts]=Q[result.evQ-1];$('#bEv').textContent=`Q${pad(result.evQ)} · ${qt}`;$('#bSaid').textContent=`You said: “${opts[answers[result.evQ]][0].replace(/^“|”$/g,'')}”`;
   $('#bQs').textContent=d.qr[0];$('#bPun').textContent=d.qr[1];
-  show('vBack');$('#backCard').classList.add('flip-in');setTimeout(()=>$('#backCard').classList.remove('flip-in'),340);
-}
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-$('#flip').addEventListener('click',()=>{if(reduce){showBack();return}$('#resCard').classList.add('flip-out');setTimeout(showBack,320)});
-$('#share').addEventListener('click',async()=>{const m=`I got ${result.word} on the Ridiculous Quiz. Ask beyond the type.`;try{await navigator.clipboard.writeText(m);toast('Copied: '+m)}catch(e){toast(m)}});
-$('#really').addEventListener('click',()=>show('vTwist'));
-$('#explore').addEventListener('click',()=>toast('Explore types is the next section to design.'));
-$('#start').addEventListener('click',()=>{page=1;renderPage()});
-$('#next').addEventListener('click',()=>{if(page<PAGES){page++;renderPage()}else seeWord()});
-$('#back').addEventListener('click',()=>{if(page>1){page--;renderPage()}else show('vIntro')});
-$('#quit2').addEventListener('click',()=>show('vIntro'));
-$('#again').addEventListener('click',()=>{for(const k in answers)delete answers[k];result=null;show('vIntro')});
-$('#replay').addEventListener('click',()=>{document.body.classList.remove('to-quiz');setTimeout(build,600)});
+  r.classList.remove('flipped');showQ('res');scrollTo(0,0)}
+function anim(){$$('#qRes .card-anim').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''})}
+$('#flip').addEventListener('click',()=>{$('#qRes').classList.add('flipped');anim();scrollTo(0,0)});
+$('#unflip').addEventListener('click',()=>{$('#qRes').classList.remove('flipped');anim();scrollTo(0,0)});
+$('#really').addEventListener('click',()=>{showQ('twist');scrollTo(0,0)});
+$('#again').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q');scrollTo(0,0)});
+$('#shareRes').addEventListener('click',async()=>{const m=`I got ${result.word} on the UNDEFINED quiz. But I’m more than one word. Ask beyond the type: ${location.origin}${location.pathname}`;
+  try{await navigator.clipboard.writeText(m);toast('Copied to clipboard')}catch(e){toast(m)}});
+const CAN=[['Any quiz can','Give you words to describe yourself.\nStart a fun conversation.',2],['No quiz can','Predict what you’re good at.\nDecide what role you should take.\nExplain every single thing you do.',0]];
+function canCards(box){CAN.forEach(([h,t,c])=>{const el=ltag('',c);el.firstChild.innerHTML=`<b>${h}</b>${esc(t).replace(/\n/g,'<br>')}`;box.appendChild(el)})}
+canCards($('#tcards'));canCards($('#tcards2'));
 
-build();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.querySelectorAll('.shp').forEach(fitText));
+/* ---------- share wall ---------- */
+const KEY='undefined-wall-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+let colour=0;
+$('#sw').innerHTML=TAGC.map((c,i)=>`<button type="button" aria-label="Colour ${i+1}" aria-pressed="${i===0}" style="--bg:${c[0]}"></button>`).join('');
+$$('#sw button').forEach((b,i)=>b.addEventListener('click',()=>{colour=i;$$('#sw button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));preview()}));
+function preview(){const s=$('#fSay').value.trim()||'“You’re an introvert, so…”';$('#preview').innerHTML='';$('#preview').appendChild(ltag(s,colour));
+  $('#cSay').textContent=$('#fSay').value.length+' / 90';$('#cBeyond').textContent=$('#fBeyond').value.length+' / 70'}
+['input','change'].forEach(ev=>{$('#fSay').addEventListener(ev,preview);$('#fBeyond').addEventListener(ev,preview)});preview();
+function item(s,b,c,mine){const it=document.createElement('div');it.className='item'+(mine?' mine':'');it.tabIndex=0;
+  const f=document.createElement('div');f.className='flipper';const front=ltag(s,c,'face');const back=ltag('',c,'face');
+  back.firstChild.innerHTML=`<small>Beyond that</small>`;back.firstChild.append(b||'Ask me what’s beyond it.');const bw=document.createElement('div');bw.className='backf';bw.appendChild(back);
+  f.append(front,bw);it.appendChild(f);it.addEventListener('click',()=>it.classList.toggle('open'));it.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();it.classList.toggle('open')}});return it}
+function renderWall(){const mine=load(),wall=$('#wall');wall.innerHTML='';
+  mine.slice().reverse().forEach(m=>wall.appendChild(item(m.s,m.b,m.c,true)));
+  SENTENCES.forEach((s,i)=>wall.appendChild(item(s,'',i*7)));
+  $('#wallCount').textContent=(mine.length+SENTENCES.length)+' labels';
+  const row=$('#ticker');row.innerHTML='';const list=[...mine.map(m=>[m.s,m.c]),...SENTENCES.map((s,i)=>[s,i])];
+  for(let k=0;k<2;k++)list.forEach(([s,c])=>{const t=ltag(s,c);t.style.rotate=(rnd(-3,3)).toFixed(1)+'deg';row.appendChild(t)})}
+$('#form').addEventListener('submit',e=>{e.preventDefault();let s=$('#fSay').value.trim();if(!s){$('#fSay').focus();return}
+  if(!/^[“"]/.test(s))s='“'+s;if(!/[”"]$/.test(s))s+='”';
+  const a=load();a.push({s,b:$('#fBeyond').value.trim(),c:colour,t:Date.now()});save(a);$('#fSay').value='';$('#fBeyond').value='';preview();renderWall();toast('Your label is on the wall')});
+renderWall();
+
+/* ---------- about ---------- */
+const WHY=[['Labels travel fast','A four-letter type is easy to repeat, and easy to turn into a rule about what someone can or can’t do.',0],
+  ['Types can start a conversation','They’re fun. They give us words. The trouble starts when the conversation ends there.',2],
+  ['People are undefined','We change with time, with people and with places. There is always more to ask.',4]];
+WHY.forEach(([h,t,c])=>{const el=ltag('',c);el.firstChild.innerHTML=`<b>${h}</b><span>${esc(t)}</span>`;$('#why').appendChild(el)});
+TYPES.forEach(w=>{const [card,wc,,art]=LOOK[w];const d=document.createElement('div');d.className='tc';d.style.setProperty('--card',card);d.style.setProperty('--wc',wc);
+  d.innerHTML=`<h4>${w}</h4><img src="a/${art}.webp" alt=""><p>${esc(WORDS[w].sub)}</p>`;$('#types').appendChild(d)});
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+
+/* ---------- start ---------- */
+const h=location.hash.slice(1);
+if(VIEWS.includes(h)&&sessionStorage.getItem('undefined-seen')){$('#intro').style.display='none';document.body.classList.add('app');go(h,true)}
+else{fitStage();build()}
+try{sessionStorage.setItem('undefined-seen','1')}catch(e){}
 }
 </script>
 </body>
