@@ -286,7 +286,7 @@ footer button:hover{color:var(--ink)}
         <button class="tagbtn swing" type="button" data-go="share" style="--bg:var(--tmint);--ink2:#2b2b2b;animation-delay:-1.6s"><span class="t"><b>Share your thoughts</b><span>Hang up a stereotype you’ve heard, and what’s actually true.</span></span><i aria-hidden="true">→</i></button>
         <button class="tagbtn swing" type="button" data-go="about" style="--bg:var(--tpink);animation-delay:-3.1s"><span class="t"><b>About the campaign</b><span>Why UNDEFINED exists, and what no quiz can tell you.</span></span><i aria-hidden="true">→</i></button>
       </div>
-      <img class="deco" src="a/heart1.webp" alt="" style="width:118px;left:430px;top:330px;rotate:14deg">
+      <img class="deco" src="a/tag15.webp" alt="" style="width:118px;left:430px;top:330px;rotate:14deg">
       <img class="deco" src="a/tag07.webp" alt="" style="width:130px;right:-10px;top:-30px">
       <img class="deco" src="a/bolt_blue.webp" alt="" style="width:104px;right:2%;bottom:-10px;rotate:18deg">
     </div>
@@ -394,7 +394,7 @@ footer button:hover{color:var(--ink)}
   <section class="view" id="v-about" aria-label="About the campaign">
     <div class="about">
       <div class="ahero"><img class="big" src="a/logo_undefined_mark.webp" alt="UNDEFINED"><p>A campaign that challenges personality stereotypes.</p></div>
-      <p class="manifesto">I am made up of different experiences, <img src="a/bolt_yellow.webp" alt=""> emotions, thoughts, habits and contradictions. I change with time, with people, and with the situations I find myself in. <img src="a/tag06.webp" alt=""> There will always be more to discover about me than a personality <img src="a/heart1.webp" alt=""> test could ever reveal. Get to know me beyond my type.</p>
+      <p class="manifesto">I am made up of different experiences, <img src="a/bolt_yellow.webp" alt=""> emotions, thoughts, habits and contradictions. I change with time, with people, and with the situations I find myself in. <img src="a/tag06.webp" alt=""> There will always be more to discover about me than a personality <img src="a/tag15.webp" alt=""> test could ever reveal. Get to know me beyond my type.</p>
       <h2 class="outline sec-h">Why undefined?</h2>
       <div class="why" id="why"></div>
       <h2 class="outline sec-h">Six ridiculous words</h2>
@@ -427,7 +427,7 @@ const TAGC=[['#8ab6e0','#2b2b2b'],['#dc5798','#ffffff'],['#96caa8','#2b2b2b'],['
 function ltag(text,ci,cls=''){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='lt '+cls;d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML='<span class="t"></span>';d.firstChild.textContent=text;return d}
 
 /* ---------- intro ---------- */
-const STICK=[['tag06',200],['tag07',210],['tag12',190],['tag15',200],['heart1',180],['dome',220],['g_residue',210],['g_impulse',230],['g_drift',250],['g_deflection',240],['g_friction',240],['burst',210]];
+const STICK=[['tag06',200],['tag07',210],['tag12',190],['tag15',200],['bolt_blue',190],['dome',220],['g_residue',210],['g_impulse',230],['g_drift',250],['g_deflection',240],['g_friction',240],['burst',210]];
 const layer=$('#tags'),hint=$('#hint'),countEl=$('#count');
 let tags=[],z=1,W=innerWidth,H=innerHeight,alive=0,done=true,grab=null,gl=[],pm=null;
 function fitStage(){const s=Math.max(innerWidth/1512,innerHeight/982),st=$('#stage');st.style.width=1512*s+'px';st.style.height=982*s+'px'}
