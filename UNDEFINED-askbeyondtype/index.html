@@ -267,8 +267,8 @@ footer button:hover{color:var(--ink)}
     <nav aria-label="Main">
       <button type="button" data-go="home" style="--bg:var(--indigo)">HOME</button>
       <button type="button" data-go="quiz" style="--bg:var(--purple)">QUIZ</button>
-      <button type="button" data-go="share" style="--bg:var(--green)">SHARE</button>
-      <button type="button" data-go="about" style="--bg:var(--pink)">ABOUT</button>
+      <button type="button" data-go="share" style="--bg:var(--mid)">SHARE</button>
+      <button type="button" data-go="about" style="--bg:var(--indigo)">ABOUT</button>
     </nav>
   </header>
 
@@ -283,12 +283,12 @@ footer button:hover{color:var(--ink)}
       </div>
       <div class="menu">
         <button class="tagbtn swing" type="button" data-go="quiz" style="--bg:var(--indigo)"><span class="t"><b>Take the quiz</b><span>24 small choices. One very big conclusion?</span></span><i aria-hidden="true">→</i></button>
-        <button class="tagbtn swing" type="button" data-go="share" style="--bg:var(--green);animation-delay:-1.6s"><span class="t"><b>Share your thoughts</b><span>Hang up a stereotype you’ve heard, and what’s actually true.</span></span><i aria-hidden="true">→</i></button>
-        <button class="tagbtn swing" type="button" data-go="about" style="--bg:var(--pink);animation-delay:-3.1s"><span class="t"><b>About the campaign</b><span>Why UNDEFINED exists, and what no quiz can tell you.</span></span><i aria-hidden="true">→</i></button>
+        <button class="tagbtn swing" type="button" data-go="share" style="--bg:var(--mid);animation-delay:-1.6s"><span class="t"><b>Share your thoughts</b><span>Hang up a stereotype you’ve heard, and what’s actually true.</span></span><i aria-hidden="true">→</i></button>
+        <button class="tagbtn swing" type="button" data-go="about" style="--bg:var(--purple);animation-delay:-3.1s"><span class="t"><b>About the campaign</b><span>Why UNDEFINED exists, and what no quiz can tell you.</span></span><i aria-hidden="true">→</i></button>
       </div>
       <img class="deco" src="a/heart1.webp" alt="" style="width:118px;left:430px;top:330px;rotate:14deg">
       <img class="deco" src="a/tag07.webp" alt="" style="width:130px;right:-10px;top:-30px">
-      <img class="deco" src="a/bolt_yellow.webp" alt="" style="width:104px;right:2%;bottom:-10px;rotate:18deg">
+      <img class="deco" src="a/bolt_blue.webp" alt="" style="width:104px;right:2%;bottom:-10px;rotate:18deg">
     </div>
     <div class="ticker" aria-label="Labels on the wall"><span class="tlabel">On the wall right now</span><div class="row" id="ticker"></div></div>
   </section>
@@ -346,8 +346,8 @@ footer button:hover{color:var(--ink)}
       </section>
       <div class="rbtns back">
         <button class="tagbtn cta" type="button" id="really" style="--bg:var(--indigo)"><span class="t">Wait… is this really me?</span></button>
-        <button class="tagbtn cta" type="button" id="again" style="--bg:var(--warm);--ink2:#2b2b2b"><span class="t">Take the quiz again</span></button>
-        <button class="tagbtn cta" type="button" id="shareRes" style="--bg:var(--green)"><span class="t">Share my word</span></button>
+        <button class="tagbtn cta" type="button" id="again" style="--bg:var(--sky);--ink2:#2b2b2b"><span class="t">Take the quiz again</span></button>
+        <button class="tagbtn cta" type="button" id="shareRes" style="--bg:var(--mid)"><span class="t">Share my word</span></button>
         <button class="tagbtn cta backbtn" type="button" id="unflip" style="--bg:var(--ink)"><span class="t">↺ Front</span></button>
       </div>
     </div>
@@ -358,8 +358,8 @@ footer button:hover{color:var(--ink)}
       <div class="tcards" id="tcards"></div>
       <p class="tline">Types can start a conversation. Understanding someone takes more questions.</p>
       <div class="rbtns">
-        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--green)"><span class="t">Share what’s beyond your type →</span></button>
-        <button class="tagbtn cta" type="button" data-go="about" style="--bg:var(--pink)"><span class="t">About the campaign</span></button>
+        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--mid)"><span class="t">Share what’s beyond your type →</span></button>
+        <button class="tagbtn cta" type="button" data-go="about" style="--bg:var(--purple)"><span class="t">About the campaign</span></button>
       </div>
     </div>
   </section>
@@ -402,7 +402,7 @@ footer button:hover{color:var(--ink)}
       <div class="tcards" id="tcards2" style="margin-top:80px"></div>
       <div class="abtns">
         <button class="tagbtn cta" type="button" data-go="quiz" style="--bg:var(--indigo)"><span class="t">Take the quiz →</span></button>
-        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--green)"><span class="t">Hang up a label →</span></button>
+        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--purple)"><span class="t">Hang up a label →</span></button>
       </div>
     </div>
   </section>
@@ -422,11 +422,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* ---------- stereotype tags (sentences from the Figma page) ---------- */
 const SENTENCES=["“You’re an introvert. I doubt you’d enjoy leading a team.”", "“Of course you missed the deadline. You’re a P.”", "“How can you make a rational decision when you’re a Feeling type?”", "“Aren’t extroverts supposed to love parties?”", "“You’re a Thinking type. Empathy probably isn’t your strong suit.”", "“Typical J. Everything has to go according to your plan.”", "“You’re an S? I thought you’d be more creative.”", "“N types always have their heads in the clouds.”", "“Why are you so quiet? Is it because you’re an introvert?”", "“I wouldn’t ask an F type for objective advice.”", "“Let’s leave the planning to someone who’s a J.”", "“An extrovert asking for alone time? That’s unexpected.”", "“Don’t expect emotional support from a Thinking type.”", "“You must hate surprises if you’re a J.”", "“Stop overthinking. You’re such an N.”", "“Creative thinking probably comes harder to S types.”", "“Maybe someone more extroverted should give the presentation.”", "“I wouldn’t put a P type in charge of an important project.”", "“You’re an F. You’re taking things too personally again.”", "“Making friends should be easy for someone like you.”"];
 // tag colours from the campaign .ai; text is white or dark grey so every tag stays readable
-const TAGC=[['#2e3192','#ffffff'],['#6c48a8','#ffffff'],['#00a870','#ffffff'],['#f5821f','#2b2b2b'],['#e6208e','#ffffff'],['#803090','#ffffff'],['#8ab8e8','#2b2b2b'],['#f6e23c','#2b2b2b'],['#6b6fb5','#ffffff'],['#8c7766','#ffffff'],['#9c9894','#2b2b2b']];
+// a calm, limited tag palette from the .ai: indigo, purple, mid blue, light blue (white text on the dark three, dark grey on light blue)
+const TAGC=[['#2e3192','#ffffff'],['#6c48a8','#ffffff'],['#6b6fb5','#ffffff'],['#8ab8e8','#2b2b2b']];
 function ltag(text,ci,cls=''){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='lt '+cls;d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML='<span class="t"></span>';d.firstChild.textContent=text;return d}
 
 /* ---------- intro ---------- */
-const STICK=[['abt',230],['tag13',220],['tag14',220],['tag05',220],['tag06',150],['tag07',150],['tag12',140],['tag15',150],['heart1',130],['dome',170],['g_residue',150],['g_impulse',160],['bolt_blue',140],['bolt_yellow',140]];
+const STICK=[['tag13',220],['tag06',150],['tag12',140],['g_residue',150],['bolt_blue',140],['tag05',210]];
 const layer=$('#tags'),hint=$('#hint'),countEl=$('#count');
 let tags=[],z=1,W=innerWidth,H=innerHeight,alive=0,done=true,grab=null,gl=[],pm=null;
 function fitStage(){const s=Math.max(innerWidth/1512,innerHeight/982),st=$('#stage');st.style.width=1512*s+'px';st.style.height=982*s+'px'}
@@ -507,13 +508,13 @@ const N=Q.length;let answers={},cur=1,result=null,mode='start';
 const pad=n=>String(n).padStart(2,'0');
 function quizBusy(){return mode==='q'||mode==='res'||mode==='twist'}
 function showQ(m){mode=m;$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!=='q';$('#qDone').hidden=m!=='done';$('#qRes').hidden=m!=='res';$('#qTwist').hidden=m!=='twist'}
-$('#facts').append(ltag('24 small questions',0),ltag('1 word at the end',4),ltag('0 science',7));
+$('#facts').append(ltag('24 small questions',0),ltag('1 word at the end',1),ltag('0 science',3));
 $('#start').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q')});
 function renderQ(){
   const [qt,opts]=Q[cur-1];$('#qNum').textContent=pad(cur);$('#qText').textContent=qt;
   $('#prog').innerHTML=Q.map((_,i)=>`<i class="${answers[i+1]!==undefined?'done':''} ${i+1===cur?'cur':''}" style="--c:${TAGC[(i*3)%TAGC.length][0]}"></i>`).join('')+`<span>${pad(cur)} / ${N}</span>`;
   const box=$('#answers');box.className='answers';box.innerHTML='';
-  opts.forEach(([a],i)=>{const [bg,ink]=TAGC[(cur*3+i*4)%TAGC.length];const b=document.createElement('button');b.type='button';b.className='tagbtn'+(answers[cur]===i?' pick':'');
+  opts.forEach(([a],i)=>{const [bg,ink]=TAGC[(cur+i)%TAGC.length];const b=document.createElement('button');b.type='button';b.className='tagbtn'+(answers[cur]===i?' pick':'');
     b.style.setProperty('--bg',bg);b.style.setProperty('--ink2',ink);b.innerHTML=`<span class="t"><em>${'ABC'[i]}</em><span></span></span>`;b.querySelector('.t span').textContent=a;
     b.addEventListener('click',()=>pick(i));box.appendChild(b)});
   $('#qBack').style.visibility=cur>1?'visible':'hidden';
@@ -535,7 +536,7 @@ function showResult(){
   r.style.setProperty('--card',card);r.style.setProperty('--wc',wc);r.style.setProperty('--acc',acc);r.style.setProperty('--acc2',card==='#9c9894'?'#5f5b56':acc);
   $('#rWord').textContent=w;$('#rWord').style.setProperty('--wfs',Math.min(150,560/(w.length*.47))+'px');
   $('#rTag').textContent='You got';$('#rSub').textContent=d.sub;$('#rIntro').textContent=d.intro;$('#rArt').src='a/'+art+'.webp';
-  $('#rKw').innerHTML='';d.kw.forEach((k,i)=>$('#rKw').appendChild(ltag(k,[0,2,4,1,8][i])));
+  $('#rKw').innerHTML='';d.kw.forEach((k,i)=>$('#rKw').appendChild(ltag(k,[0,1,2,3,0][i])));
   $('#rEb').innerHTML=d.eb.map(x=>`<li>${esc(x)}</li>`).join('');
   $('#rMix').innerHTML=TYPES.map(t=>{const sc=result.tally[t],pct=Math.round(sc/N*1000)/10;return `<div class="mrow${t===w?' win':''}"><span>${t}</span><i><b style="width:${(sc/12*100).toFixed(1)}%"></b></i><em>${pct}%</em></div>`}).join('');
   const [qt,opts]=Q[result.evQ-1];$('#bEv').textContent=`Q${pad(result.evQ)} · ${qt}`;$('#bSaid').textContent=`You said: “${opts[answers[result.evQ]][0].replace(/^“|”$/g,'')}”`;
@@ -580,7 +581,7 @@ renderWall();
 /* ---------- about ---------- */
 const WHY=[['Labels travel fast','A four-letter type is easy to repeat, and easy to turn into a rule about what someone can or can’t do.',0],
   ['Types can start a conversation','They’re fun. They give us words. The trouble starts when the conversation ends there.',2],
-  ['People are undefined','We change with time, with people and with places. There is always more to ask.',4]];
+  ['People are undefined','We change with time, with people and with places. There is always more to ask.',1]];
 WHY.forEach(([h,t,c])=>{const el=ltag('',c);el.firstChild.innerHTML=`<b>${h}</b><span>${esc(t)}</span>`;$('#why').appendChild(el)});
 TYPES.forEach(w=>{const [card,wc,,art]=LOOK[w];const d=document.createElement('div');d.className='tc';d.style.setProperty('--card',card);d.style.setProperty('--wc',wc);
   d.innerHTML=`<h4>${w}</h4><img src="a/${art}.webp" alt=""><p>${esc(WORDS[w].sub)}</p>`;$('#types').appendChild(d)});
