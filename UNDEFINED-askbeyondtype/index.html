@@ -14,7 +14,7 @@
    luggage-tag labels, grainy stickers, and the cream / warm-grey result cards. */
 :root{--paper:#e9e9e9;--ink:#2b2b2b;--soft:#5d5d5d;--line:#6b6b6b;
   --indigo:#2e3192;--purple:#6c48a8;--green:#00a870;--orange:#f5821f;--pink:#e6208e;--plum:#803090;--sky:#8ab8e8;--yellow:#f6e23c;--mid:#6b6fb5;--brown:#8c7766;--warm:#9c9894;--cream:#f4f0e8;
-  --hdr:96px}
+  --hdr:96px;--tblue:#8ab6e0;--tbrown:#897866;--tmint:#96caa8;--tlav:#b9abd0;--tpink:#dc5798;--tyellow:#fff7a0}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
@@ -64,7 +64,7 @@ nav{position:relative;display:flex;gap:6px}
 nav button{position:relative;isolation:isolate;border:0;background:none;padding:10px 16px 10px 30px;font:900 20px/1 Inter,sans-serif;letter-spacing:.04em;color:#fff;-webkit-text-stroke:1.3px #8f8f8f;paint-order:stroke fill;text-shadow:2px 3px 4px rgba(0,0,0,.18);transition:transform .2s}
 nav button::before{content:"";position:absolute;inset:0;background:var(--bg,transparent);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 calc(100% - 12px),0 12px);-webkit-mask:radial-gradient(circle at 11px 50%,transparent 5px,#000 5.5px);mask:radial-gradient(circle at 11px 50%,transparent 5px,#000 5.5px);z-index:-1;opacity:0;transition:opacity .2s}
 nav button:hover{transform:rotate(-3deg)}
-nav button[aria-current=page]{-webkit-text-stroke:0;text-shadow:none}
+nav button[aria-current=page]{-webkit-text-stroke:0;text-shadow:none;color:var(--ink2,#fff)}
 nav button[aria-current=page]::before{opacity:1}
 .view{display:none;position:relative;min-height:calc(100vh - var(--hdr));padding:0 40px 60px}
 .view.on{display:block;animation:vin .5s ease}
@@ -265,10 +265,10 @@ footer button:hover{color:var(--ink)}
   <header class="top">
     <button class="home-link" type="button" data-go="home" aria-label="UNDEFINED · Ask beyond the type — home"><img src="a/lockup.webp" alt=""></button>
     <nav aria-label="Main">
-      <button type="button" data-go="home" style="--bg:var(--indigo)">HOME</button>
-      <button type="button" data-go="quiz" style="--bg:var(--purple)">QUIZ</button>
-      <button type="button" data-go="share" style="--bg:var(--mid)">SHARE</button>
-      <button type="button" data-go="about" style="--bg:var(--indigo)">ABOUT</button>
+      <button type="button" data-go="home" style="--bg:var(--tblue);--ink2:#2b2b2b">HOME</button>
+      <button type="button" data-go="quiz" style="--bg:var(--tlav);--ink2:#2b2b2b">QUIZ</button>
+      <button type="button" data-go="share" style="--bg:var(--tmint);--ink2:#2b2b2b">SHARE</button>
+      <button type="button" data-go="about" style="--bg:var(--tpink)">ABOUT</button>
     </nav>
   </header>
 
@@ -282,9 +282,9 @@ footer button:hover{color:var(--ink)}
         <p class="lede">Every label on the first screen was something people actually hear. Pick a way in: play with the types, hang up a label of your own, or read why we started.</p>
       </div>
       <div class="menu">
-        <button class="tagbtn swing" type="button" data-go="quiz" style="--bg:var(--indigo)"><span class="t"><b>Take the quiz</b><span>24 small choices. One very big conclusion?</span></span><i aria-hidden="true">→</i></button>
-        <button class="tagbtn swing" type="button" data-go="share" style="--bg:var(--mid);animation-delay:-1.6s"><span class="t"><b>Share your thoughts</b><span>Hang up a stereotype you’ve heard, and what’s actually true.</span></span><i aria-hidden="true">→</i></button>
-        <button class="tagbtn swing" type="button" data-go="about" style="--bg:var(--purple);animation-delay:-3.1s"><span class="t"><b>About the campaign</b><span>Why UNDEFINED exists, and what no quiz can tell you.</span></span><i aria-hidden="true">→</i></button>
+        <button class="tagbtn swing" type="button" data-go="quiz" style="--bg:var(--tblue);--ink2:#2b2b2b"><span class="t"><b>Take the quiz</b><span>24 small choices. One very big conclusion?</span></span><i aria-hidden="true">→</i></button>
+        <button class="tagbtn swing" type="button" data-go="share" style="--bg:var(--tmint);--ink2:#2b2b2b;animation-delay:-1.6s"><span class="t"><b>Share your thoughts</b><span>Hang up a stereotype you’ve heard, and what’s actually true.</span></span><i aria-hidden="true">→</i></button>
+        <button class="tagbtn swing" type="button" data-go="about" style="--bg:var(--tpink);animation-delay:-3.1s"><span class="t"><b>About the campaign</b><span>Why UNDEFINED exists, and what no quiz can tell you.</span></span><i aria-hidden="true">→</i></button>
       </div>
       <img class="deco" src="a/heart1.webp" alt="" style="width:118px;left:430px;top:330px;rotate:14deg">
       <img class="deco" src="a/tag07.webp" alt="" style="width:130px;right:-10px;top:-30px">
@@ -300,7 +300,7 @@ footer button:hover{color:var(--ink)}
         <p class="eyebrow">The ridiculous quiz</p>
         <h1 class="outline">Small choices.<br>Big conclusions?</h1>
         <div class="facts" id="facts"></div>
-        <button class="tagbtn cta" type="button" id="start" style="--bg:var(--indigo)"><span class="t">Start the quiz →</span></button>
+        <button class="tagbtn cta" type="button" id="start" style="--bg:var(--tbrown)"><span class="t">Start the quiz →</span></button>
       </div>
       <div class="art" aria-hidden="true">
         <img src="a/tag13.webp" alt="" style="width:46%;left:2%;top:4%;rotate:-8deg">
@@ -338,17 +338,17 @@ footer button:hover{color:var(--ink)}
           <section><h3>Everyday behaviors</h3><ul class="ebl" id="rEb"></ul></section>
           <section><h3>Your answers</h3><div id="rMix"></div><p class="mnote">Share of your 24 answers that fell into each type.</p></section>
         </div>
-        <div class="rbtns"><button class="tagbtn cta flipbtn" type="button" id="flip" style="--bg:var(--ink)"><span class="t">Flip the card ↻</span></button></div>
+        <div class="rbtns"><button class="tagbtn cta flipbtn" type="button" id="flip" style="--bg:var(--tbrown)"><span class="t">Flip the card ↻</span></button></div>
       </div>
       <section class="other card-anim" aria-label="The other side">
         <h3>The other side</h3>
         <div class="obox"><div><small>The answer that decided it</small><p class="ev" id="bEv"></p><p class="said" id="bSaid"></p></div><div><small>Question the result</small><p class="qs" id="bQs"></p><p class="pun" id="bPun"></p></div></div>
       </section>
       <div class="rbtns back">
-        <button class="tagbtn cta" type="button" id="really" style="--bg:var(--indigo)"><span class="t">Wait… is this really me?</span></button>
-        <button class="tagbtn cta" type="button" id="again" style="--bg:var(--sky);--ink2:#2b2b2b"><span class="t">Take the quiz again</span></button>
-        <button class="tagbtn cta" type="button" id="shareRes" style="--bg:var(--mid)"><span class="t">Share my word</span></button>
-        <button class="tagbtn cta backbtn" type="button" id="unflip" style="--bg:var(--ink)"><span class="t">↺ Front</span></button>
+        <button class="tagbtn cta" type="button" id="really" style="--bg:var(--tpink)"><span class="t">Wait… is this really me?</span></button>
+        <button class="tagbtn cta" type="button" id="again" style="--bg:var(--tyellow);--ink2:#2b2b2b"><span class="t">Take the quiz again</span></button>
+        <button class="tagbtn cta" type="button" id="shareRes" style="--bg:var(--tmint);--ink2:#2b2b2b"><span class="t">Share my word</span></button>
+        <button class="tagbtn cta backbtn" type="button" id="unflip" style="--bg:var(--tbrown)"><span class="t">↺ Front</span></button>
       </div>
     </div>
 
@@ -358,8 +358,8 @@ footer button:hover{color:var(--ink)}
       <div class="tcards" id="tcards"></div>
       <p class="tline">Types can start a conversation. Understanding someone takes more questions.</p>
       <div class="rbtns">
-        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--mid)"><span class="t">Share what’s beyond your type →</span></button>
-        <button class="tagbtn cta" type="button" data-go="about" style="--bg:var(--purple)"><span class="t">About the campaign</span></button>
+        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--tmint);--ink2:#2b2b2b"><span class="t">Share what’s beyond your type →</span></button>
+        <button class="tagbtn cta" type="button" data-go="about" style="--bg:var(--tpink)"><span class="t">About the campaign</span></button>
       </div>
     </div>
   </section>
@@ -379,7 +379,7 @@ footer button:hover{color:var(--ink)}
           <div class="sw" id="sw"></div>
           <label>Preview</label>
           <div class="preview" id="preview"></div>
-          <button class="tagbtn cta" type="submit" style="--bg:var(--ink)"><span class="t">Hang it on the wall</span></button>
+          <button class="tagbtn cta" type="submit" style="--bg:var(--tbrown)"><span class="t">Hang it on the wall</span></button>
           <p class="note">Your tags are saved in this browser only. Hover a tag on the wall to see what’s beyond it.</p>
         </form>
       </div>
@@ -401,8 +401,8 @@ footer button:hover{color:var(--ink)}
       <div class="types" id="types"></div>
       <div class="tcards" id="tcards2" style="margin-top:80px"></div>
       <div class="abtns">
-        <button class="tagbtn cta" type="button" data-go="quiz" style="--bg:var(--indigo)"><span class="t">Take the quiz →</span></button>
-        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--purple)"><span class="t">Hang up a label →</span></button>
+        <button class="tagbtn cta" type="button" data-go="quiz" style="--bg:var(--tblue);--ink2:#2b2b2b"><span class="t">Take the quiz →</span></button>
+        <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--tmint);--ink2:#2b2b2b"><span class="t">Hang up a label →</span></button>
       </div>
     </div>
   </section>
@@ -422,8 +422,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* ---------- stereotype tags (sentences from the Figma page) ---------- */
 const SENTENCES=["“You’re an introvert. I doubt you’d enjoy leading a team.”", "“Of course you missed the deadline. You’re a P.”", "“How can you make a rational decision when you’re a Feeling type?”", "“Aren’t extroverts supposed to love parties?”", "“You’re a Thinking type. Empathy probably isn’t your strong suit.”", "“Typical J. Everything has to go according to your plan.”", "“You’re an S? I thought you’d be more creative.”", "“N types always have their heads in the clouds.”", "“Why are you so quiet? Is it because you’re an introvert?”", "“I wouldn’t ask an F type for objective advice.”", "“Let’s leave the planning to someone who’s a J.”", "“An extrovert asking for alone time? That’s unexpected.”", "“Don’t expect emotional support from a Thinking type.”", "“You must hate surprises if you’re a J.”", "“Stop overthinking. You’re such an N.”", "“Creative thinking probably comes harder to S types.”", "“Maybe someone more extroverted should give the presentation.”", "“I wouldn’t put a P type in charge of an important project.”", "“You’re an F. You’re taking things too personally again.”", "“Making friends should be easy for someone like you.”"];
 // tag colours from the campaign .ai; text is white or dark grey so every tag stays readable
-// a calm, limited tag palette from the .ai: indigo, purple, mid blue, light blue (white text on the dark three, dark grey on light blue)
-const TAGC=[['#2e3192','#ffffff'],['#6c48a8','#ffffff'],['#6b6fb5','#ffffff'],['#8ab8e8','#2b2b2b']];
+// tag palette chosen by Lexi; dark grey text on the light colours, white on pink and brown
+const TAGC=[['#8ab6e0','#2b2b2b'],['#dc5798','#ffffff'],['#96caa8','#2b2b2b'],['#b9abd0','#2b2b2b'],['#897866','#ffffff'],['#fff7a0','#2b2b2b']];
 function ltag(text,ci,cls=''){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='lt '+cls;d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML='<span class="t"></span>';d.firstChild.textContent=text;return d}
 
 /* ---------- intro ---------- */
@@ -455,7 +455,8 @@ function build(){ // 15–20 stereotype tags mixed with the abstract geometric s
   $$('.word').forEach(w=>w.classList.remove('on'));
 }
 function kill(t){if(t.gone)return;t.gone=true;t.el.remove();alive--;countEl.textContent=alive;if(alive===0)finish()}
-function out(t){const m=Math.max(t.w,t.h)*.55;return t.x<-m||t.x>W+m||t.y<-m||t.y>H+m}
+function out(t){const r=t.el.getBoundingClientRect();return r.right<2||r.left>W-2||r.bottom<2||r.top>H-2}
+setInterval(()=>{if(done)return;for(const t of tags)if(!t.gone&&!t.grab&&out(t))kill(t)},500);
 let last=performance.now();
 function tick(now){const dt=Math.min(2.5,(now-last)/16.67);last=now;
   for(const t of tags){if(t.gone||t.grab||Math.abs(t.vx)+Math.abs(t.vy)+Math.abs(t.vr)<.04)continue;
@@ -509,7 +510,7 @@ const N=Q.length;let answers={},cur=1,result=null,mode='start';
 const pad=n=>String(n).padStart(2,'0');
 function quizBusy(){return mode==='q'||mode==='res'||mode==='twist'}
 function showQ(m){mode=m;$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!=='q';$('#qDone').hidden=m!=='done';$('#qRes').hidden=m!=='res';$('#qTwist').hidden=m!=='twist'}
-$('#facts').append(ltag('24 small questions',0),ltag('1 word at the end',1),ltag('0 science',3));
+$('#facts').append(ltag('24 small questions',0),ltag('1 word at the end',1),ltag('0 science',5));
 $('#start').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q')});
 function renderQ(){
   const [qt,opts]=Q[cur-1];$('#qNum').textContent=pad(cur);$('#qText').textContent=qt;
@@ -537,7 +538,7 @@ function showResult(){
   r.style.setProperty('--card',card);r.style.setProperty('--wc',wc);r.style.setProperty('--acc',acc);r.style.setProperty('--acc2',card==='#9c9894'?'#5f5b56':acc);
   $('#rWord').textContent=w;$('#rWord').style.setProperty('--wfs',Math.min(150,560/(w.length*.47))+'px');
   $('#rTag').textContent='You got';$('#rSub').textContent=d.sub;$('#rIntro').textContent=d.intro;$('#rArt').src='a/'+art+'.webp';
-  $('#rKw').innerHTML='';d.kw.forEach((k,i)=>$('#rKw').appendChild(ltag(k,[0,1,2,3,0][i])));
+  $('#rKw').innerHTML='';d.kw.forEach((k,i)=>$('#rKw').appendChild(ltag(k,[0,1,2,3,4][i])));
   $('#rEb').innerHTML=d.eb.map(x=>`<li>${esc(x)}</li>`).join('');
   $('#rMix').innerHTML=TYPES.map(t=>{const sc=result.tally[t],pct=Math.round(sc/N*1000)/10;return `<div class="mrow${t===w?' win':''}"><span>${t}</span><i><b style="width:${(sc/12*100).toFixed(1)}%"></b></i><em>${pct}%</em></div>`}).join('');
   const [qt,opts]=Q[result.evQ-1];$('#bEv').textContent=`Q${pad(result.evQ)} · ${qt}`;$('#bSaid').textContent=`You said: “${opts[answers[result.evQ]][0].replace(/^“|”$/g,'')}”`;
