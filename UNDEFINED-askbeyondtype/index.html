@@ -219,9 +219,38 @@ body.lockscroll{overflow:hidden}body.lockscroll footer{display:none}
 
 /* ---------- about ---------- */
 .about{max-width:1300px;margin:0 auto}
-.ahero{position:relative;padding:10px 0 0}
-.ahero img.big{width:100%;max-width:1100px;margin:0 auto}
-.ahero p{font:700 24px Inter;text-align:center;margin:18px 0 0}
+/* about opens like the intro: the UNDEFINED mark sits at the bottom of the first screen, the rest is below */
+.ahero{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(100vh - var(--hdr));height:calc(100svh - var(--hdr))}
+.ahero img.big{position:absolute;left:50%;bottom:clamp(14px,3vh,34px);translate:-50% 0;width:min(90vw,calc((100vh - var(--hdr) - 70px)*2.41));max-width:none;margin:0}
+.atag{font:700 24px Inter;text-align:center;margin:40px 0 0}
+/* type pop-up */
+.types .tc{cursor:pointer;border:0;padding:0;text-align:left;display:block;width:100%;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.types .tc:hover,.types .tc:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:6px 14px 22px rgba(0,0,0,.22);outline:none}
+.tmodal{position:fixed;inset:0;z-index:80;background:rgba(40,38,40,.45);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .25s}
+.tmodal.on{opacity:1}.tmodal[hidden]{display:none}
+.tm-box{position:relative;background:var(--card);color:var(--wc);width:min(1080px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:150px minmax(0,1fr) 300px;box-shadow:8px 18px 40px rgba(0,0,0,.3);transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tmodal.on .tm-box{transform:none}
+.tm-word{position:relative;min-height:520px;border-right:2px solid rgba(0,0,0,.08)}
+.tm-word h3{font:400 var(--tw,120px)/1 Anton,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;left:14px;bottom:14px;margin:0;white-space:nowrap}
+.tm-body{padding:36px 34px 34px}
+.tm-body small{display:block;font:800 13px Inter;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
+.tm-sub{font:400 42px/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 16px}
+.tm-intro{font:800 18px/1.45 Inter;margin:0 0 22px}
+.tm-body h5{font:800 12.5px Inter;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;opacity:.8}
+.tm-body .kws{margin-bottom:22px}.tm-body .kws .chip{--fs:14px}
+.tm-body .ebl{font:700 16px/1.4 Inter;margin-bottom:6px}.tm-body .ebl li{margin-bottom:8px}
+.tm-art{display:grid;place-items:center;padding:24px}
+.tm-art img{width:100%;filter:drop-shadow(6px 12px 12px rgba(0,0,0,.25))}
+.tm-x{position:absolute;right:14px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:#2b2b2b;color:#fff;font:700 22px/38px Inter;padding:0;cursor:pointer;z-index:2}
+.tm-x:hover{background:#000}
+body.mopen{overflow:hidden}
+@media (max-width:900px){
+  .tmodal{padding:0;place-items:end center}
+  .tm-box{grid-template-columns:1fr;max-height:92vh;max-height:92svh;width:100%}
+  .tm-word{min-height:0;border-right:0;padding:22px 20px 0}.tm-word h3{position:static;writing-mode:horizontal-tb;transform:none;font-size:clamp(52px,16vw,84px)}
+  .tm-art{order:-1;padding:30px 60px 0;max-height:240px}.tm-art img{max-width:220px;margin:0 auto}
+  .tm-body{padding:14px 20px 30px}.tm-sub{font-size:32px}.tm-intro{font-size:16px}
+}
 .manifesto{font:500 clamp(30px,3.4vw,50px)/1.3 Inter,sans-serif;letter-spacing:-.01em;text-align:center;max-width:1100px;margin:90px auto 0}
 .manifesto img{display:inline-block;height:1.05em;vertical-align:-.18em;margin:0 .08em;filter:drop-shadow(2px 4px 4px rgba(0,0,0,.25))}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:90px 0 0}
@@ -339,7 +368,7 @@ footer button:hover{color:var(--ink)}
   .obox>div{padding:22px}.obox .pun{font-size:42px}.obox .ev,.obox .qs{font-size:19px}
   .twist h1{font-size:46px;margin-bottom:24px}.tcards .card{font-size:17px;min-height:0;padding:22px}.tcards b{font-size:26px}.tline{font-size:18px;margin:24px 0 18px}
   .share{gap:30px}.share h1{font-size:60px;margin-bottom:16px}.form{padding:20px}.wall{height:auto;min-height:0;display:grid;gap:18px}.wt{position:relative;transform:none!important}.wt .lt{--fs:17px}.wt .lt .t{width:100%;max-width:none}.pager button,.pager span{display:none}.share h1{white-space:normal}
-  .ahero p{font-size:17px}.manifesto{font-size:26px;margin-top:50px}.sec-h{font-size:46px;margin-top:64px}.why{gap:16px;margin-top:30px}.why .card{min-height:0;padding:22px}.why b{font-size:26px}.why span{font-size:15px}
+  .atag{font-size:17px}.manifesto{font-size:26px;margin-top:50px}.sec-h{font-size:46px;margin-top:64px}.why{gap:16px;margin-top:30px}.why .card{min-height:0;padding:22px}.why b{font-size:26px}.why span{font-size:15px}
   .types{gap:10px;margin-top:26px}.types .tc{height:250px}.types .tc h4{font-size:46px}.types .tc img{width:110px}.types .tc p{font-size:11.5px}
   .rbtns{gap:14px}.abtns{gap:14px;margin-top:40px}
   footer{padding:14px 16px 24px;gap:10px;font-size:12px;justify-content:flex-end}footer>span{display:none}
@@ -500,14 +529,15 @@ footer button:hover{color:var(--ink)}
   <!-- ABOUT -->
   <section class="view" id="v-about" aria-label="About the campaign">
     <div class="about">
-      <div class="ahero"><img class="big" src="a/logo_undefined_mark.webp" alt="UNDEFINED"><p>A campaign that challenges personality stereotypes.</p></div>
+      <div class="ahero"><img class="big" src="a/logo_undefined_mark.webp" alt="UNDEFINED"></div>
+      <p class="atag">A campaign that challenges personality stereotypes.</p>
       <p class="manifesto">I am made up of different experiences, <img src="a/bolt_yellow.webp" alt=""> emotions, thoughts, habits and contradictions. I change with time, with people, and with the situations I find myself in. <img src="a/tag06.webp" alt=""> There will always be more to discover about me than a personality <img src="a/tag15.webp" alt=""> test could ever reveal. Get to know me beyond my type.</p>
       <h2 class="outline sec-h">Why undefined?</h2>
       <div class="why" id="why"></div>
       <h2 class="outline sec-h">Six ridiculous words</h2>
       <div class="types" id="types"></div>
       <div class="tcards" id="tcards2" style="margin-top:80px"></div>
-      <div class="abtns">
+      <div class="abtns" id="abtns">
         <button class="tagbtn cta" type="button" data-go="quiz" style="--bg:var(--tblue);--ink2:#2b2b2b"><span class="t">Take the quiz →</span></button>
         <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--tmint);--ink2:#2b2b2b"><span class="t">Hang up a label →</span></button>
       </div>
@@ -516,6 +546,13 @@ footer button:hover{color:var(--ink)}
   </main>
   <footer><button type="button" id="replay">Replay intro ↺</button></footer>
 </div>
+<div class="tmodal" id="tmodal" hidden><div class="tm-box" role="dialog" aria-modal="true" aria-labelledby="tmSub">
+  <button class="tm-x" type="button" id="tmX" aria-label="Close">×</button>
+  <div class="tm-word"><h3 id="tmWord"></h3></div>
+  <div class="tm-body"><small>One of six ridiculous words</small><p class="tm-sub" id="tmSub"></p><p class="tm-intro" id="tmIntro"></p>
+    <h5>Keywords</h5><div class="kws" id="tmKw"></div><h5>Everyday behaviors</h5><ul class="ebl" id="tmEb"></ul></div>
+  <div class="tm-art"><img id="tmArt" src="a/g_gravity.webp" alt=""></div>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -751,7 +788,19 @@ const WHY=[['Labels travel fast','A four-letter type is easy to repeat, and easy
   ['Types can start a conversation','They’re fun. They give us words. The trouble starts when the conversation ends there.',2],
   ['People are undefined','We change with time, with people and with places. There is always more to ask.',1]];
 WHY.forEach(([h,t,c])=>$('#why').appendChild(card(`<b>${h}</b><span>${esc(t)}</span>`,c)));
-TYPES.forEach(w=>{const [card,wc,,art]=LOOK[w];const d=document.createElement('div');d.className='tc';d.style.setProperty('--card',card);d.style.setProperty('--wc',wc);
+let tmLast=null;
+function openType(w){const d=WORDS[w],[card,wc,acc,art]=LOOK[w],m=$('#tmodal'),b=m.querySelector('.tm-box');tmLast=document.activeElement;
+  b.style.setProperty('--card',card);b.style.setProperty('--wc',wc);b.style.setProperty('--acc',acc);
+  $('#tmWord').textContent=w;$('#tmWord').style.setProperty('--tw',Math.min(120,470/(w.length*.47))+'px');
+  $('#tmSub').textContent=d.sub;$('#tmIntro').textContent=d.intro;$('#tmArt').src='a/'+art+'.webp';
+  $('#tmKw').innerHTML='';d.kw.forEach(k=>{const c=chip(k,0);c.style.setProperty('--bg','#c4c4c4');c.style.setProperty('--ink2','#2b2b2b');$('#tmKw').appendChild(c)});
+  $('#tmEb').innerHTML=d.eb.map(x=>`<li>${esc(x)}</li>`).join('');
+  m.hidden=false;document.body.classList.add('mopen');requestAnimationFrame(()=>m.classList.add('on'));b.scrollTop=0;$('#tmX').focus()}
+function closeType(){const m=$('#tmodal');if(m.hidden)return;m.classList.remove('on');document.body.classList.remove('mopen');setTimeout(()=>{m.hidden=true},reduce?0:250);if(tmLast)tmLast.focus()}
+$('#tmX').addEventListener('click',closeType);
+$('#tmodal').addEventListener('click',e=>{if(e.target.id==='tmodal')closeType()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeType()});
+TYPES.forEach(w=>{const [card,wc,,art]=LOOK[w];const d=document.createElement('button');d.type='button';d.className='tc';d.setAttribute('aria-label',w+' — '+WORDS[w].sub);d.addEventListener('click',()=>openType(w));d.style.setProperty('--card',card);d.style.setProperty('--wc',wc);
   d.innerHTML=`<h4>${w}</h4><img src="a/${art}.webp" alt=""><p>${esc(WORDS[w].sub)}</p>`;$('#types').appendChild(d)});
 
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
