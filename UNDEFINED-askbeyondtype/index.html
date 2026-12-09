@@ -133,7 +133,7 @@ nav button[aria-current=page]::before{opacity:1}
 .res{max-width:1360px;margin:0 auto}
 .rhero{display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,440px);gap:22px;align-items:stretch}
 .rcard{background:var(--card);color:var(--wc);position:relative;min-height:560px;box-shadow:4px 8px 16px rgba(0,0,0,.18)}
-.rcard.wordc{display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.rcard.wordc{display:flex;align-items:flex-end;justify-content:flex-start;padding-left:14px;overflow:hidden}
 .rcard.wordc h2{font:400 var(--wfs,150px)/1 Anton,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 0 6px;letter-spacing:.005em;white-space:nowrap}
 .rcard.textc{padding:30px 34px}
 .rcard.textc .sub{font:400 40px/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 18px}
@@ -597,7 +597,7 @@ $('#again').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q');
 $('#shareRes').addEventListener('click',async()=>{const m=`I got ${result.word} on the UNDEFINED quiz. But I’m more than one word. Ask beyond the type: ${location.origin}${location.pathname}`;
   try{await navigator.clipboard.writeText(m);toast('Copied to clipboard')}catch(e){toast(m)}});
 const CAN=[['Any quiz can','Give you words to describe yourself.\nStart a fun conversation.',2],['No quiz can','Predict what you’re good at.\nDecide what role you should take.\nExplain every single thing you do.',0]];
-function canCards(box){CAN.forEach(([h,t,c])=>box.appendChild(card(`<b>${h}</b>${esc(t).replace(/\n/g,'<br>')}`,c)))}
+function canCards(box){CAN.forEach(([h,t])=>{const el=card(`<b>${h}</b>${esc(t).replace(/\n/g,'<br>')}`,0);el.style.setProperty('--bg','#c4c4c4');el.style.setProperty('--ink2','#2b2b2b');box.appendChild(el)})}
 canCards($('#tcards'));canCards($('#tcards2'));
 
 /* ---------- share wall ---------- */
