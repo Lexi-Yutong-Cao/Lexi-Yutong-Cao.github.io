@@ -243,8 +243,9 @@ footer button:hover{color:var(--ink)}
 
 /* desktop quiz = 1:1 with the Figma frames (MacBook Pro 14", 1512 × 982); u = one Figma pixel */
 @media (min-width:1101px){
-  #v-quiz{--u:calc(100vw/1512)}
-  .qstart,.qpage{display:block;position:relative;max-width:none;margin:0 -40px;width:calc(100% + 80px);height:calc(886*var(--u));min-height:0;padding:0}
+  #v-quiz{--u:min(calc(100vw/1512),calc((100vh - var(--hdr))/886))}
+  body.qlock{overflow:hidden}body.qlock footer{display:none}body.qlock #v-quiz{min-height:0;padding-bottom:0}
+  .qstart,.qpage{display:block;position:relative;max-width:none;margin:0 0 0 calc((100vw - 1512*var(--u))/2 - 40px);width:calc(1512*var(--u));height:calc(100vh - var(--hdr));min-height:0;padding:0;overflow:hidden}
   .qstart>div:first-child{position:static}
   .qstart h1{position:absolute;left:calc(76*var(--u));top:calc(106*var(--u));font-size:calc(128*var(--u));margin:0}
   .qstart #start{position:absolute;left:calc(76*var(--u));top:calc(654*var(--u))}
@@ -558,7 +559,8 @@ $('#replay').addEventListener('click',startIntro);
 const VIEWS=['home','quiz','share','about'];
 function go(v,noPush){if(!VIEWS.includes(v))v='home';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   $$('nav button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  if(v==='quiz'&&!quizBusy())showQ('start');
+  if(v!=='quiz')document.body.classList.remove('qlock');
+  if(v==='quiz'){if(!quizBusy())showQ('start');else showQ(mode)}
   if(typeof resetHome==='function'){if(v==='home')resetHome();if(v==='quiz')resetQs()}
   document.body.classList.toggle('lockscroll',v==='share'&&innerWidth>900);if(v==='share'&&typeof renderWall==='function')requestAnimationFrame(renderWall);
   if(!noPush)history.replaceState(null,'','#'+v);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
@@ -574,7 +576,7 @@ const LOOK={GRAVITY:['#9c9894','#e8dca4','#b9a24a','g_gravity'],FRICTION:['#9c98
 const N=Q.length;let answers={},cur=1,result=null,mode='start';
 const pad=n=>String(n).padStart(2,'0');
 function quizBusy(){return mode==='q'||mode==='res'||mode==='twist'}
-function showQ(m){mode=m;$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!=='q';$('#qDone').hidden=m!=='done';$('#qRes').hidden=m!=='res';$('#qTwist').hidden=m!=='twist'}
+function showQ(m){mode=m;document.body.classList.toggle('qlock',(m==='start'||m==='q'||m==='done')&&innerWidth>1100);$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!=='q';$('#qDone').hidden=m!=='done';$('#qRes').hidden=m!=='res';$('#qTwist').hidden=m!=='twist'}
 function chip(text,ci){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('span');d.className='chip';d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.textContent=text;return d}
 function card(html,ci){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='card';d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML=html;return d}
 /* floating icons (home + quiz start): the mouse sweeps them away like the intro tags; they don't come back until you revisit the page */
