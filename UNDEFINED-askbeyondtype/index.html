@@ -107,8 +107,8 @@ nav button[aria-current=page]::before{opacity:1}
 #v-quiz .tagbtn,#v-quiz .tagbtn:hover{filter:none}.qdeco{filter:none!important}
 .qpage{max-width:1360px;margin:0 auto;padding-top:10px}
 .prog{display:flex;gap:6px;align-items:center;margin:0 0 30px}
-.prog button{flex:1;height:18px;max-width:46px;border:0;padding:0;background:#fbfbfb;clip-path:polygon(6px 0,100% 0,100% 100%,6px 100%,0 calc(100% - 5px),0 5px);transition:background .3s,transform .3s;cursor:default}
-.prog button.done{background:#9c9c9c;cursor:pointer}.prog button.done:hover{background:#6e6e6e}
+.prog button{flex:1;height:18px;max-width:46px;border:0;padding:0;background:#c2c2c2;clip-path:polygon(6px 0,100% 0,100% 100%,6px 100%,0 calc(100% - 5px),0 5px);transition:background .3s,transform .3s;cursor:default}
+.prog button.done{background:#2b2b2b;cursor:pointer}.prog button.done:hover{background:#5a5a5a}
 .prog button.cur{transform:scaleY(1.45);background:#2b2b2b}
 .prog span{margin-left:14px;font:800 15px Inter;letter-spacing:.08em;white-space:nowrap}
 .qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
@@ -193,10 +193,10 @@ nav button[aria-current=page]::before{opacity:1}
 .form textarea:focus,.form input:focus{outline:none;border-color:var(--ink)}
 .form .cnt{display:block;text-align:right;font-size:12px;color:#8a8a8a;margin-bottom:10px}
 .sw{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 16px}
-.sw button{width:34px;height:26px;border:0;background:var(--bg);filter:saturate(.3);clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 calc(100% - 7px),0 7px);outline-offset:2px}
+.sw button{width:34px;height:26px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 calc(100% - 7px),0 7px);outline-offset:2px}
 .sw button[aria-pressed=true]{outline:3px solid var(--ink)}
 .preview{margin:0 0 16px;min-height:60px}
-.preview .lt{position:relative;--fs:18px;--mw:16em;filter:saturate(.3) drop-shadow(3px 7px 7px rgba(30,25,30,.25))}
+.preview .lt{position:relative;--fs:18px;--mw:16em;filter:drop-shadow(3px 7px 7px rgba(30,25,30,.25))}
 .note{font-size:12.5px;color:#7a7a7a;margin:12px 0 0}
 .wallhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .pager{display:flex;align-items:center;gap:14px}.pager button{border:0;background:#dcdcdc;color:#2b2b2b;font:800 13px Inter;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px}
@@ -204,8 +204,8 @@ nav button[aria-current=page]::before{opacity:1}
 .wall{position:relative;height:calc(100vh - var(--hdr) - 70px);min-height:420px}
 .wt{position:absolute;left:0;top:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .wt.drag{cursor:grabbing;z-index:999}
-.wt .lt{position:relative;--fs:19px;filter:saturate(.3) drop-shadow(3px 7px 7px rgba(30,25,30,.28))}
-.wt.drag .lt{filter:saturate(.3) drop-shadow(8px 16px 14px rgba(30,25,30,.32))}
+.wt .lt{position:relative;--fs:19px;filter:drop-shadow(3px 7px 7px rgba(30,25,30,.28))}
+.wt.drag .lt{filter:drop-shadow(8px 16px 14px rgba(30,25,30,.32))}
 .wt .lt .t{padding:1em 1.2em 1.05em 2.6em;line-height:1.22}
 .wt .backf{position:absolute;inset:0;opacity:0;transition:opacity .25s;pointer-events:none}
 .wt .backf .lt,.wt .backf .t{height:100%;width:100%;max-width:none}
@@ -241,32 +241,77 @@ footer button:hover{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;font-size:15px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 
-/* desktop quiz = 1:1 with the Figma frames (MacBook Pro 14", 1512 × 982); u = one Figma pixel */
+/* desktop quiz: follows the Figma frames (MacBook Pro 14", 1512 × 982) but stretches to the screen's own proportions.
+   x positions follow the screen width (--ux), y positions follow the screen height (--uy), sizes use the smaller of the two (--u),
+   so every quiz page fills exactly one screen and never scrolls. */
+.lastres{display:block;border:0;background:none;padding:0;margin-top:18px;font:800 15px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);cursor:pointer}
+.lastres:hover{color:var(--ink)}
+.tback{margin-top:18px}
 @media (min-width:1101px){
-  #v-quiz{--u:min(calc(100vw/1512),calc((100vh - var(--hdr))/886))}
+  #v-quiz{--ux:calc(100vw/1512);--uy:calc((100vh - var(--hdr))/886);--u:min(var(--ux),var(--uy))}
   body.qlock{overflow:hidden}body.qlock footer{display:none}body.qlock #v-quiz{min-height:0;padding-bottom:0}
-  .qstart,.qpage{display:block;position:relative;max-width:none;margin:0 0 0 calc((100vw - 1512*var(--u))/2 - 40px);width:calc(1512*var(--u));height:calc(100vh - var(--hdr));min-height:0;padding:0;overflow:hidden}
+  .qstart,.qpage,.res,.twist,.analyzing{display:block;position:relative;max-width:none;margin:0 -40px;width:calc(100% + 80px);height:calc(100vh - var(--hdr));min-height:0;padding:0;overflow:hidden}
+  .analyzing{display:grid}
   .qstart>div:first-child{position:static}
-  .qstart h1{position:absolute;left:calc(76*var(--u));top:calc(106*var(--u));font-size:calc(128*var(--u));margin:0}
-  .qstart #start{position:absolute;left:calc(76*var(--u));top:calc(654*var(--u))}
+  .qstart h1{position:absolute;left:calc(76*var(--ux));top:calc(106*var(--uy));font-size:calc(128*var(--u));margin:0}
+  .qstart #start{position:absolute;left:calc(76*var(--ux));top:calc(654*var(--uy));z-index:2}
   .qstart #start .t{font-size:calc(20*var(--u));color:#fff}
+  .qstart .lastres{position:absolute;left:calc(76*var(--ux));top:calc(654*var(--uy) + 78*var(--u));font-size:calc(15*var(--u));z-index:2;margin:0}
   .qstart .art{position:absolute;inset:0;height:auto;pointer-events:none}.qstart .art img{pointer-events:auto}
-  .qstart #start{z-index:2}
-  .qstart .art img{margin:0;translate:-50% -50%;left:calc(var(--x)*var(--u));top:calc((var(--y) - 96)*var(--u));width:calc(var(--w)*var(--u))}
-  .prog{position:absolute;left:calc(90*var(--u));top:calc(13*var(--u));width:calc(1306*var(--u));gap:calc(6*var(--u));margin:0}
-  .prog button{flex:none;width:calc(46*var(--u));max-width:none;height:calc(18*var(--u));background:#2b2b2b;clip-path:polygon(calc(6*var(--u)) 0,100% 0,100% 100%,calc(6*var(--u)) 100%,0 calc(100% - calc(5*var(--u))),0 calc(5*var(--u)))}
-  .prog button.done{background:#9c9c9c}.prog button.cur{transform:none;height:calc(26*var(--u));background:#2b2b2b}
-  .prog span{margin-left:auto;font-size:calc(15*var(--u))}
+  .qstart .art img{margin:0;translate:-50% -50%;left:calc(var(--x)*var(--ux));top:calc((var(--y) - 96)*var(--uy));width:calc(var(--w)*var(--u))}
+  .prog{position:absolute;left:calc(90*var(--ux));top:calc(13*var(--uy));width:calc(1332*var(--ux));gap:calc(6*var(--ux));margin:0}
+  .prog button{flex:1;max-width:none;height:calc(18*var(--u));clip-path:polygon(calc(6*var(--u)) 0,100% 0,100% 100%,calc(6*var(--u)) 100%,0 calc(100% - calc(5*var(--u))),0 calc(5*var(--u)))}
+  .prog button.cur{transform:none;height:calc(26*var(--u));background:#2b2b2b}
+  .prog span{margin-left:calc(10*var(--ux));font-size:calc(15*var(--u))}
   .qgrid{display:block}
-  .qgrid>div:first-child{position:absolute;left:calc(94*var(--u));top:calc(102*var(--u));width:calc(640*var(--u))}
-  .qnum{font-size:calc(230*var(--u));line-height:.95;margin:0 0 calc(13*var(--u))}
+  .qgrid>div:first-child{position:absolute;left:calc(94*var(--ux));top:calc(102*var(--uy));width:calc(640*var(--u))}
+  .qnum{font-size:calc(230*var(--u));line-height:.95;margin:0 0 calc(13*var(--uy))}
   .qtext{font-size:calc(48*var(--u));max-width:none;min-height:calc(189*var(--u))}
   .qnav{margin:0;gap:calc(22*var(--u))}.qnav button{font-size:calc(15*var(--u));padding:0}
-  .qdeco{width:calc(200*var(--u));margin-top:calc(42*var(--u))}
-  .answers{position:absolute;left:calc(800*var(--u));top:calc(235*var(--u));padding:0;gap:calc(24*var(--u));justify-items:start}
+  .qdeco{width:calc(200*var(--u));margin-top:calc(42*var(--uy))}
+  .answers{position:absolute;left:calc(800*var(--ux));top:calc(235*var(--uy));padding:0;gap:calc(24*var(--uy));justify-items:start}
   .answers .tagbtn .t{width:calc(600*var(--u));font-size:calc(23*var(--u));padding:calc(20*var(--u)) calc(30*var(--u)) calc(21*var(--u)) calc(63*var(--u));gap:calc(18*var(--u));align-items:flex-start}
   .answers .tagbtn em{font-size:calc(30*var(--u));line-height:1.1;width:calc(15*var(--u))}
-  .answers .tagbtn:nth-child(2){margin-left:calc(34*var(--u))}.answers .tagbtn:nth-child(3){margin-left:calc(12*var(--u))}
+  .answers .tagbtn:nth-child(2){margin-left:calc(34*var(--ux))}.answers .tagbtn:nth-child(3){margin-left:calc(12*var(--ux))}
+  .analyzing img{width:calc(220*var(--u))}.analyzing h2{font-size:calc(88*var(--u))}
+  /* result: everything on one screen */
+  .res .front,.res .rhero,.res .rgrid{display:contents}
+  .res .eyebrow{position:absolute;left:calc(76*var(--ux));top:calc(4*var(--uy));margin:0;font-size:calc(14*var(--u))}
+  .res .rcard{position:absolute;top:calc(40*var(--uy));height:calc(470*var(--u));min-height:0}
+  .res .rcard.wordc{left:calc(76*var(--ux));width:calc(200*var(--u));padding-left:calc(12*var(--u))}
+  .res .rcard.wordc h2{font-size:calc(var(--wf,120)*var(--u))}
+  .res .rcard.textc{left:calc(296*var(--ux));width:calc(560*var(--u));padding:calc(30*var(--u)) calc(34*var(--u))}
+  .res .rcard.textc small{font-size:calc(13*var(--u));margin-bottom:calc(12*var(--u))}
+  .res .rcard.textc .sub{font-size:calc(40*var(--u));margin-bottom:calc(18*var(--u))}
+  .res .rcard.textc p{font-size:calc(20*var(--u))}
+  .res .rart{position:absolute;left:calc(880*var(--ux));top:calc(40*var(--uy));width:calc(300*var(--u));height:calc(470*var(--u))}
+  .res .rart img{max-width:none}
+  .res .rgrid section{position:absolute}
+  .res .rgrid section:nth-child(1){left:calc(76*var(--ux));top:calc(548*var(--uy));width:calc(330*var(--u))}
+  .res .rgrid section:nth-child(2){left:calc(436*var(--ux));top:calc(548*var(--uy));width:calc(420*var(--u))}
+  .res .rgrid section:nth-child(3){left:calc(1200*var(--ux));top:calc(150*var(--uy));width:calc(236*var(--u))}
+  .res .rgrid h3,.res .other h3{font-size:calc(13*var(--u));margin-bottom:calc(14*var(--u));padding-bottom:calc(8*var(--u))}
+  .res .kws{gap:calc(10*var(--u))}.res .kws .chip{--fs:calc(15*var(--u))}
+  .res .ebl{font-size:calc(17*var(--u))}.res .ebl li{margin-bottom:calc(9*var(--u));padding-left:calc(28*var(--u))}
+  .res .mrow{grid-template-columns:calc(88*var(--u)) 1fr calc(44*var(--u));gap:calc(8*var(--u));font-size:calc(11.5*var(--u));margin-bottom:calc(9*var(--u))}
+  .res .mrow i{height:calc(12*var(--u))}.res .mnote{font-size:calc(12*var(--u))}
+  .res .other{position:absolute;left:calc(880*var(--ux));top:calc(536*var(--uy));width:calc(556*var(--u));margin:0}
+  .res .obox>div{padding:calc(20*var(--u)) calc(22*var(--u))}
+  .res .obox small{font-size:calc(11*var(--u));margin-bottom:calc(10*var(--u))}
+  .res .obox .ev{font-size:calc(16*var(--u))}.res .obox .said{font-size:calc(14.5*var(--u))}
+  .res .obox .qs{font-size:calc(17*var(--u))}.res .obox .pun{font-size:calc(26*var(--u))}
+  .res .rbtns{position:absolute;left:calc(76*var(--ux));top:calc(806*var(--uy));margin:0;gap:calc(22*var(--u))}
+  .res .rbtns .tagbtn .t,.twist .rbtns .tagbtn .t{font-size:calc(18*var(--u))}
+  .res .front>.rbtns{display:none}
+  /* twist */
+  .twist .eyebrow{position:absolute;left:calc(76*var(--ux));top:calc(4*var(--uy));margin:0;font-size:calc(14*var(--u))}
+  .twist h1{position:absolute;left:calc(76*var(--ux));top:calc(36*var(--uy));width:calc(1360*var(--ux));font-size:calc(100*var(--u));margin:0}
+  .twist .tcards{position:absolute;left:calc(76*var(--ux));top:calc(290*var(--uy));width:calc(1360*var(--ux));gap:calc(26*var(--ux))}
+  .twist .tcards .card{font-size:calc(20*var(--u));min-height:calc(220*var(--u));padding:calc(30*var(--u)) calc(34*var(--u))}
+  .twist .tcards b{font-size:calc(34*var(--u));margin-bottom:calc(12*var(--u))}
+  .twist .tline{position:absolute;left:calc(76*var(--ux));top:calc(562*var(--uy));margin:0;font-size:calc(21*var(--u));max-width:calc(800*var(--u))}
+  .twist .rbtns{position:absolute;left:calc(76*var(--ux));top:calc(660*var(--uy));margin:0;gap:calc(22*var(--u))}
+  .twist .rbtns.tback{top:calc(760*var(--uy))}
 }
 @media (max-width:1100px){.home,.qstart,.share{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr;gap:24px}.types{grid-template-columns:repeat(3,1fr)}.menu .tagbtn .t{min-width:0}}
 @media (max-width:700px){:root{--hdr:76px}#hint{font-size:12px;white-space:normal;width:calc(100% - 24px);padding:8px 8px 8px 14px}.qdeco{display:none}header.top{padding:0 16px}.home-link img{height:44px}nav button{font-size:14px;padding:8px 8px 8px 20px}.view{padding:0 18px 40px}
@@ -358,6 +403,7 @@ footer button:hover{color:var(--ink)}
       <div>
         <h1 class="outline">Small<br>choices.<br>Big<br>conclusions?</h1>
         <button class="tagbtn cta" type="button" id="start" style="--bg:#9b9b9b"><span class="t">Start the quiz →</span></button>
+        <button class="lastres" type="button" id="lastRes" hidden>See my last result →</button>
       </div>
       <div class="art" aria-hidden="true">
         <img class="fl" src="a/tag13.webp" alt="" style="--x:982;--y:314;--w:230;rotate:-8deg">
@@ -418,6 +464,10 @@ footer button:hover{color:var(--ink)}
       <div class="rbtns">
         <button class="tagbtn cta" type="button" data-go="share" style="--bg:var(--tmint);--ink2:#2b2b2b"><span class="t">Share what’s beyond your type →</span></button>
         <button class="tagbtn cta" type="button" data-go="about" style="--bg:var(--tpink)"><span class="t">About the campaign</span></button>
+      </div>
+      <div class="rbtns tback">
+        <button class="tagbtn cta" type="button" id="twBack" style="--bg:#dcdcdc;--ink2:#2b2b2b"><span class="t">← Back to my result</span></button>
+        <button class="tagbtn cta" type="button" id="twAgain" style="--bg:#dcdcdc;--ink2:#2b2b2b"><span class="t">Take the quiz again</span></button>
       </div>
     </div>
   </section>
@@ -481,7 +531,8 @@ const SENTENCES=["“You’re an introvert. I doubt you’d enjoy leading a team
 // tag colours from the campaign .ai; text is white or dark grey so every tag stays readable
 // tag palette chosen by Lexi; dark grey text on the light colours, white on pink and brown
 const TAGC=[['#8ab6e0','#2b2b2b'],['#dc5798','#ffffff'],['#96caa8','#2b2b2b'],['#b9abd0','#2b2b2b'],['#897866','#ffffff'],['#fff7a0','#2b2b2b']];
-function ltag(text,ci,cls=''){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='lt '+cls;d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML='<span class="t"></span>';d.firstChild.textContent=text;return d}
+const WALLC=[['#8ab6e0','#2b2b2b'],['#acd5be','#2b2b2b'],['#b6dff7','#2b2b2b'],['#d3d1e7','#2b2b2b'],['#f5dae7','#2b2b2b'],['#fffce0','#2b2b2b']];
+function ltag(text,ci,cls='',pal=TAGC){const [bg,ink]=pal[ci%pal.length];const d=document.createElement('div');d.className='lt '+cls;d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML='<span class="t"></span>';d.firstChild.textContent=text;return d}
 
 /* ---------- intro ---------- */
 const STICK=[['tag06',200],['tag07',210],['tag12',190],['tag15',200],['bolt_blue',190],['dome',220],['g_residue',210],['g_impulse',230],['g_drift',250],['g_deflection',240],['g_friction',240],['burst',210]];
@@ -557,10 +608,11 @@ $('#replay').addEventListener('click',startIntro);
 
 /* ---------- routing ---------- */
 const VIEWS=['home','quiz','share','about'];
-function go(v,noPush){if(!VIEWS.includes(v))v='home';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+function go(v,noPush){if(!VIEWS.includes(v))v='home';const onQuiz=$('#v-quiz').classList.contains('on');$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   $$('nav button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v!=='quiz')document.body.classList.remove('qlock');
-  if(v==='quiz'){if(!quizBusy())showQ('start');else showQ(mode)}
+  const wasQuiz=onQuiz&&v==='quiz';
+  if(v==='quiz'){if(!quizBusy()||(wasQuiz&&mode!=='q'))showQ('start');else showQ(mode)}
   if(typeof resetHome==='function'){if(v==='home')resetHome();if(v==='quiz')resetQs()}
   document.body.classList.toggle('lockscroll',v==='share'&&innerWidth>900);if(v==='share'&&typeof renderWall==='function')requestAnimationFrame(renderWall);
   if(!noPush)history.replaceState(null,'','#'+v);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
@@ -576,7 +628,7 @@ const LOOK={GRAVITY:['#9c9894','#e8dca4','#b9a24a','g_gravity'],FRICTION:['#9c98
 const N=Q.length;let answers={},cur=1,result=null,mode='start';
 const pad=n=>String(n).padStart(2,'0');
 function quizBusy(){return mode==='q'||mode==='res'||mode==='twist'}
-function showQ(m){mode=m;document.body.classList.toggle('qlock',(m==='start'||m==='q'||m==='done')&&innerWidth>1100);$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!=='q';$('#qDone').hidden=m!=='done';$('#qRes').hidden=m!=='res';$('#qTwist').hidden=m!=='twist'}
+function showQ(m){mode=m;document.body.classList.toggle('qlock',innerWidth>1100);$('#lastRes').hidden=!(m==='start'&&result);$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!=='q';$('#qDone').hidden=m!=='done';$('#qRes').hidden=m!=='res';$('#qTwist').hidden=m!=='twist'}
 function chip(text,ci){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('span');d.className='chip';d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.textContent=text;return d}
 function card(html,ci){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='card';d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML=html;return d}
 /* floating icons (home + quiz start): the mouse sweeps them away like the intro tags; they don't come back until you revisit the page */
@@ -619,7 +671,7 @@ function finishQuiz(){result=score();showQ('done');setTimeout(showResult,reduce?
 function showResult(){
   const w=result.word,d=WORDS[w],[card,wc,acc,art]=LOOK[w],r=$('#qRes');
   r.style.setProperty('--card',card);r.style.setProperty('--wc',wc);r.style.setProperty('--acc',acc);r.style.setProperty('--acc2',card==='#9c9894'?'#5f5b56':acc);
-  $('#rWord').textContent=w;$('#rWord').style.setProperty('--wfs',Math.min(150,560/(w.length*.47))+'px');
+  $('#rWord').textContent=w;$('#rWord').style.setProperty('--wfs',Math.min(150,560/(w.length*.47))+'px');$('#rWord').style.setProperty('--wf',Math.min(130,440/(w.length*.47)).toFixed(1));
   $('#rTag').textContent='You got';$('#rSub').textContent=d.sub;$('#rIntro').textContent=d.intro;$('#rArt').src='a/'+art+'.webp';
   $('#rKw').innerHTML='';d.kw.forEach(k=>{const c=chip(k,0);c.style.setProperty('--bg','#c4c4c4');c.style.setProperty('--ink2','#2b2b2b');$('#rKw').appendChild(c)});
   $('#rEb').innerHTML=d.eb.map(x=>`<li>${esc(x)}</li>`).join('');
@@ -632,6 +684,10 @@ $('#flip').addEventListener('click',()=>{$('#qRes').classList.add('flipped');ani
 $('#unflip').addEventListener('click',()=>{$('#qRes').classList.remove('flipped');anim();scrollTo(0,0)});
 $('#really').addEventListener('click',()=>{showQ('twist');scrollTo(0,0)});
 $('#again').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q');scrollTo(0,0)});
+$('#twAgain').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q');scrollTo(0,0)});
+$('#twBack').addEventListener('click',()=>{showQ('res');scrollTo(0,0)});
+$('#lastRes').addEventListener('click',()=>{if(result){showQ('res');scrollTo(0,0)}});
+addEventListener('resize',()=>{if($('#v-quiz').classList.contains('on'))showQ(mode)});
 $('#shareRes').addEventListener('click',async()=>{const m=`I got ${result.word} on the UNDEFINED quiz. But I’m more than one word. Ask beyond the type: ${location.origin}${location.pathname}`;
   try{await navigator.clipboard.writeText(m);toast('Copied to clipboard')}catch(e){toast(m)}});
 const CAN=[['Any quiz can','Give you words to describe yourself.\nStart a fun conversation.',2],['No quiz can','Predict what you’re good at.\nDecide what role you should take.\nExplain every single thing you do.',0]];
@@ -643,16 +699,16 @@ const KEY='undefined-wall-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
 const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
 let colour=0;
-$('#sw').innerHTML=TAGC.map((c,i)=>`<button type="button" aria-label="Colour ${i+1}" aria-pressed="${i===0}" style="--bg:${c[0]}"></button>`).join('');
+$('#sw').innerHTML=WALLC.map((c,i)=>`<button type="button" aria-label="Colour ${i+1}" aria-pressed="${i===0}" style="--bg:${c[0]}"></button>`).join('');
 $$('#sw button').forEach((b,i)=>b.addEventListener('click',()=>{colour=i;$$('#sw button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));preview()}));
-function preview(){const s=$('#fSay').value.trim()||'“You’re an introvert, so…”';$('#preview').innerHTML='';$('#preview').appendChild(ltag(s,colour));
+function preview(){const s=$('#fSay').value.trim()||'“You’re an introvert, so…”';$('#preview').innerHTML='';$('#preview').appendChild(ltag(s,colour,'',WALLC));
   $('#cSay').textContent=$('#fSay').value.length+' / 90';$('#cBeyond').textContent=$('#fBeyond').value.length+' / 70'}
 ['input','change'].forEach(ev=>{$('#fSay').addEventListener(ev,preview);$('#fBeyond').addEventListener(ev,preview)});preview();
 // the wall: tags sized by sentence length, scattered and draggable; pages when they don't fit (desktop); own tags can be deleted
 let wpage=0;const moved={};
 function wallTag(o){const len=o.s.length,w=document.createElement('div');w.className='wt'+(o.mine?' mine':'');w.tabIndex=0;w.dataset.k=o.k;
-  const front=ltag(o.s,o.c,'face');front.style.setProperty('--mw',Math.min(16,Math.max(7,7+len*.13)).toFixed(1)+'em');
-  const back=ltag('',o.c);back.firstChild.innerHTML='<small>Beyond that</small>';back.firstChild.append(o.b||'Ask me what’s beyond it.');const bf=document.createElement('div');bf.className='backf';bf.appendChild(back);
+  const front=ltag(o.s,o.c,'face',WALLC);front.style.setProperty('--mw',Math.min(16,Math.max(7,7+len*.13)).toFixed(1)+'em');
+  const back=ltag('',o.c,'',WALLC);back.firstChild.innerHTML='<small>Beyond that</small>';back.firstChild.append(o.b||'Ask me what’s beyond it.');const bf=document.createElement('div');bf.className='backf';bf.appendChild(back);
   w.append(front,bf);
   if(o.mine){const d=document.createElement('button');d.type='button';d.className='del';d.setAttribute('aria-label','Delete this label');d.textContent='×';
     d.addEventListener('pointerdown',e=>e.stopPropagation());d.addEventListener('click',e=>{e.stopPropagation();const a=load().filter(m=>String(m.t)!==o.k.slice(2));save(a);delete moved[o.k];renderWall();toast('Label removed')});w.appendChild(d)}
