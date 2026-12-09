@@ -103,7 +103,7 @@ nav button[aria-current=page]::before{opacity:1}
 .card{background:var(--bg);color:var(--ink2,#2b2b2b);padding:30px 32px;box-shadow:4px 8px 16px rgba(30,25,30,.16)}
 .facts .chip{--fs:18px}
 .qstart .art{position:relative;height:560px}
-.qstart .art img{position:absolute}
+.qstart .art img{position:absolute;filter:drop-shadow(5px 10px 10px rgba(0,0,0,.22));will-change:transform;cursor:grab}
 .qpage{max-width:1360px;margin:0 auto;padding-top:10px}
 .prog{display:flex;gap:6px;align-items:center;margin:0 0 30px}
 .prog i{flex:1;height:18px;max-width:46px;background:#d4d4d4;clip-path:polygon(6px 0,100% 0,100% 100%,6px 100%,0 calc(100% - 5px),0 5px);transition:background .3s,transform .3s}
@@ -332,6 +332,8 @@ footer button:hover{color:var(--ink)}
         <img src="a/tag15.webp" alt="" style="width:34%;left:10%;bottom:4%;rotate:-6deg">
         <img src="a/g_drift.webp" alt="" style="width:50%;right:0;bottom:8%;rotate:8deg">
         <img src="a/bubble.webp" alt="" style="width:34%;left:36%;top:34%;rotate:-14deg">
+        <img src="a/g_residue.webp" alt="" style="width:25%;left:-6%;top:40%;rotate:10deg">
+        <img src="a/g_impulse.webp" alt="" style="width:23%;left:44%;bottom:-4%;rotate:-10deg">
       </div>
     </div>
     <div class="qpage" id="qPage" hidden>
@@ -543,6 +545,17 @@ function showQ(m){mode=m;$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!==
 function chip(text,ci){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('span');d.className='chip';d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.textContent=text;return d}
 function card(html,ci){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='card';d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML=html;return d}
 $('#facts').append(chip('24 small questions',0),chip('1 word at the end',1),chip('0 science',5));
+/* quiz start: icons get pushed away by the mouse, then drift back home */
+(()=>{const box=$('.qstart .art');if(!box)return;const its=[...box.querySelectorAll('img')].map(el=>({el,x:0,y:0,r:0,vx:0,vy:0,vr:0}));let last=null,run=false;
+ function step(){let moving=false;for(const o of its){o.vx+=-o.x*.012;o.vy+=-o.y*.012;o.vr+=-o.r*.01;o.vx*=.92;o.vy*=.92;o.vr*=.9;o.x+=o.vx;o.y+=o.vy;o.r+=o.vr;
+   if(Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.vx)+Math.abs(o.vy)+Math.abs(o.r)>.08)moving=true;o.el.style.translate=`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;o.el.style.transform=`rotate(${o.r.toFixed(2)}deg)`}
+   run=moving;if(moving)requestAnimationFrame(step)}
+ addEventListener('pointermove',e=>{if(mode!=='start'||!$('#v-quiz').classList.contains('on')||reduce){last=null;return}
+   const now=e.timeStamp;if(last){const dt=Math.max(8,now-last.t),mvx=(e.clientX-last.x)/dt*16.67,mvy=(e.clientY-last.y)/dt*16.67,sp=Math.hypot(mvx,mvy);
+    if(sp>1)for(const o of its){const r=o.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=cx-e.clientX,dy=cy-e.clientY,d=Math.hypot(dx,dy),R=Math.max(r.width,r.height)*.55+30;
+     if(d<R){const f=(1-d/R)*Math.min(sp,50),nx=dx/(d||1),ny=dy/(d||1);o.vx+=(mvx*.35+nx*f*.5);o.vy+=(mvy*.35+ny*f*.5);o.vr+=(nx*mvy-ny*mvx)*.02}}
+    if(!run){run=true;requestAnimationFrame(step)}}
+   last={x:e.clientX,y:e.clientY,t:now}});})();
 $('#start').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q')});
 function renderQ(){
   const [qt,opts]=Q[cur-1];$('#qNum').textContent=pad(cur);$('#qText').textContent=qt;
