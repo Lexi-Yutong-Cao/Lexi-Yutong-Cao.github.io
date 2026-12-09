@@ -94,19 +94,14 @@ nav button[aria-current=page]::before{opacity:1}
 .menu span{display:block;font:600 17px/1.4 Inter,sans-serif;opacity:.92}
 .menu .tagbtn:nth-child(1){margin-left:0;rotate:-2deg}.menu .tagbtn:nth-child(2){margin-left:60px;rotate:1.5deg}.menu .tagbtn:nth-child(3){margin-left:20px;rotate:-1deg}
 .menu .tagbtn i{position:absolute;right:26px;bottom:20px;font:900 28px Inter;font-style:normal}
-.ticker{position:relative;overflow:hidden;height:136px;margin:10px -40px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.ticker .row{display:flex;gap:26px;position:absolute;left:0;top:34px;width:max-content;animation:tick 80s linear infinite}
-.ticker:hover .row{animation-play-state:paused}
-.ticker .lt{position:relative;--fs:16px;--mw:22em}
-.ticker .lt .t{white-space:nowrap;max-width:none}
-@keyframes tick{to{transform:translateX(-50%)}}
-.tlabel{position:absolute;left:40px;top:0;font:800 12px Inter;letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
 
 /* ---------- quiz ---------- */
 .qstart{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:calc(100vh - var(--hdr) - 60px)}
 .qstart h1{font-size:clamp(72px,9vw,150px)}
 .facts{display:flex;flex-wrap:wrap;gap:16px;margin:30px 0 36px}
-.facts .lt{position:relative;--fs:19px}
+.chip{display:inline-block;background:var(--bg);color:var(--ink2,#2b2b2b);font:700 var(--fs,17px)/1.2 Inter,sans-serif;padding:.5em .85em;box-shadow:2px 4px 8px rgba(30,25,30,.16)}
+.card{background:var(--bg);color:var(--ink2,#2b2b2b);padding:30px 32px;box-shadow:4px 8px 16px rgba(30,25,30,.16)}
+.facts .chip{--fs:18px}
 .qstart .art{position:relative;height:560px}
 .qstart .art img{position:absolute}
 .qpage{max-width:1360px;margin:0 auto;padding-top:10px}
@@ -149,7 +144,7 @@ nav button[aria-current=page]::before{opacity:1}
 .rgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1fr);gap:44px;margin:56px 0 0}
 .rgrid h3,.other h3{font:800 14px Inter;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line);color:var(--soft)}
 .kws{display:flex;flex-wrap:wrap;gap:12px}
-.kws .lt{position:relative;--fs:16px}
+.kws .chip{--fs:15px}
 .ebl{margin:0;padding:0;list-style:none;font:600 18px/1.45 Inter}
 .ebl li{position:relative;padding-left:30px;margin-bottom:12px}
 .ebl li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:10px;background:var(--acc);clip-path:polygon(4px 0,100% 0,100% 100%,4px 100%,0 calc(100% - 3px),0 3px)}
@@ -183,8 +178,7 @@ nav button[aria-current=page]::before{opacity:1}
 .twist{max-width:1240px;margin:0 auto;padding-top:20px}
 .twist h1{font-size:clamp(54px,6.4vw,104px);margin:10px 0 40px}
 .tcards{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.tcards .lt{position:relative;--fs:22px}
-.tcards .lt .t{width:100%;max-width:none;min-height:230px;padding-top:1em}
+.tcards .card{font:700 22px/1.4 Inter,sans-serif;min-height:220px}
 .tcards b{display:block;font:400 34px/1 Anton;letter-spacing:.02em;margin-bottom:14px}
 .tline{font:700 22px/1.45 Inter;margin:36px 0 26px;max-width:760px}
 
@@ -200,15 +194,16 @@ nav button[aria-current=page]::before{opacity:1}
 .sw button{width:34px;height:26px;border:0;background:var(--bg);clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 calc(100% - 7px),0 7px);outline-offset:2px}
 .sw button[aria-pressed=true]{outline:3px solid var(--ink)}
 .preview{margin:4px 0 24px;min-height:90px}
-.preview .lt{position:relative;--fs:20px}
+.preview .lt{position:relative;--fs:20px;--mw:15em}.preview .lt .t{padding-top:1.2em;padding-bottom:1.25em}
 .note{font-size:13px;color:#7a7a7a;margin:14px 0 0}
-.wall{column-width:330px;column-gap:26px;padding-top:6px}
-.wall .item{break-inside:avoid;margin:0 0 26px;perspective:900px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px 30px;align-items:start;padding-top:6px}
+.wall .item{position:relative}
 .wall .flipper{position:relative;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .wall .item:nth-child(3n+1) .flipper{rotate:-1.2deg}.wall .item:nth-child(3n+2) .flipper{rotate:.9deg}
 .wall .item:hover .flipper,.wall .item.open .flipper{transform:translateY(-3px) rotate(-1deg)}
-.wall .lt{position:relative;--fs:19px;--mw:100%}
-.wall .lt .t{width:100%}
+.wall .lt{position:relative;--fs:21px;--mw:none}
+.wall .lt .t{width:100%;min-height:7.2em;display:flex;flex-direction:column;justify-content:center;padding:1.3em 1.3em 1.35em 2.7em;line-height:1.22}
+.wall .backf .lt{--mw:none}.wall .backf .t{width:100%}
 .wall .face{transition:opacity .3s}
 .wall .backf{position:absolute;inset:0;opacity:0;transition:opacity .3s}
 .wall .item:hover .flipper>.face,.wall .item.open .flipper>.face{opacity:0}.wall .item:hover .backf,.wall .item.open .backf{opacity:1}
@@ -222,10 +217,10 @@ nav button[aria-current=page]::before{opacity:1}
 .ahero{position:relative;padding:10px 0 0}
 .ahero img.big{width:100%;max-width:1100px;margin:0 auto}
 .ahero p{font:700 24px Inter;text-align:center;margin:18px 0 0}
-.manifesto{font:900 clamp(30px,3.4vw,52px)/1.25 Inter,sans-serif;letter-spacing:-.015em;text-align:center;max-width:1100px;margin:90px auto 0}
+.manifesto{font:500 clamp(30px,3.4vw,50px)/1.3 Inter,sans-serif;letter-spacing:-.01em;text-align:center;max-width:1100px;margin:90px auto 0}
 .manifesto img{display:inline-block;height:1.05em;vertical-align:-.18em;margin:0 .08em;filter:drop-shadow(2px 4px 4px rgba(0,0,0,.25))}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:90px 0 0}
-.why .lt{position:relative;--fs:18px}.why .lt .t{width:100%;max-width:none;min-height:210px}
+.why .card{min-height:210px}
 .why b{display:block;font:400 32px/1.05 Anton;letter-spacing:.01em;text-transform:uppercase;margin-bottom:12px}
 .why span{display:block;font:600 17px/1.45 Inter}
 .types{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:40px 0 0}
@@ -256,8 +251,7 @@ footer button:hover{color:var(--ink)}
   .home .deco{display:none}
   .menu{gap:16px;padding:6px 0 0}.menu .tagbtn{width:100%}.menu .tagbtn .t{min-width:0;width:100%;font-size:15px;padding-right:56px}.menu b{font-size:32px;margin-bottom:6px}.menu .tagbtn i{right:18px;bottom:14px;font-size:22px}
   .menu .tagbtn:nth-child(1){rotate:-1.5deg}.menu .tagbtn:nth-child(2){rotate:1deg}.menu .tagbtn:nth-child(3){rotate:-.6deg}
-  .ticker{margin:18px -16px 0;height:110px}.tlabel{left:16px}.ticker .row{top:30px}.ticker .lt{--fs:13.5px}
-  .qstart{gap:10px;min-height:0;padding-top:6px}.qstart h1{font-size:62px}.facts{gap:10px;margin:20px 0 24px}.facts .lt{--fs:15px}
+  .qstart{gap:10px;min-height:0;padding-top:6px}.qstart h1{font-size:62px}.facts{gap:10px;margin:20px 0 24px}.facts .chip{--fs:14.5px}
   .qstart .art{height:280px}.tagbtn.cta .t{font-size:16px}
   .prog{gap:3px;margin-bottom:18px}.prog i{height:12px}.prog span{font-size:12px;margin-left:8px}
   .qgrid{gap:10px}.qnum{font-size:104px;margin-bottom:12px}.qtext{font-size:27px}.qnav{margin-top:14px}
@@ -266,9 +260,9 @@ footer button:hover{color:var(--ink)}
   .analyzing h2{font-size:44px}.analyzing img{width:150px}
   .rcard.textc{padding:22px}.rcard.textc .sub{font-size:30px}.rcard.textc p{font-size:16px}
   .obox>div{padding:22px}.obox .pun{font-size:42px}.obox .ev,.obox .qs{font-size:19px}
-  .twist h1{font-size:46px;margin-bottom:24px}.tcards .lt{--fs:17px}.tcards .lt .t{min-height:0}.tcards b{font-size:26px}.tline{font-size:18px;margin:24px 0 18px}
-  .share{gap:30px}.share h1{font-size:60px;margin-bottom:16px}.form{padding:20px}.wall{column-width:auto;columns:1}.wall .lt{--fs:16px}
-  .ahero p{font-size:17px}.manifesto{font-size:26px;margin-top:50px}.sec-h{font-size:46px;margin-top:64px}.why{gap:16px;margin-top:30px}.why .lt .t{min-height:0}.why b{font-size:26px}.why span{font-size:15px}
+  .twist h1{font-size:46px;margin-bottom:24px}.tcards .card{font-size:17px;min-height:0;padding:22px}.tcards b{font-size:26px}.tline{font-size:18px;margin:24px 0 18px}
+  .share{gap:30px}.share h1{font-size:60px;margin-bottom:16px}.form{padding:20px}.wall{grid-template-columns:1fr;gap:18px}.wall .lt{--fs:19px}.wall .lt .t{min-height:6.6em}
+  .ahero p{font-size:17px}.manifesto{font-size:26px;margin-top:50px}.sec-h{font-size:46px;margin-top:64px}.why{gap:16px;margin-top:30px}.why .card{min-height:0;padding:22px}.why b{font-size:26px}.why span{font-size:15px}
   .types{gap:10px;margin-top:26px}.types .tc{height:250px}.types .tc h4{font-size:46px}.types .tc img{width:110px}.types .tc p{font-size:11.5px}
   .rbtns{gap:14px}.abtns{gap:14px;margin-top:40px}
   footer{padding:14px 16px 24px;gap:10px;font-size:12px}
@@ -321,7 +315,6 @@ footer button:hover{color:var(--ink)}
       <img class="deco" src="a/tag07.webp" alt="" style="width:130px;right:-10px;top:-30px">
       <img class="deco" src="a/bolt_blue.webp" alt="" style="width:104px;right:2%;bottom:-10px;rotate:18deg">
     </div>
-    <div class="ticker" aria-label="Labels on the wall"><span class="tlabel">On the wall right now</span><div class="row" id="ticker"></div></div>
   </section>
 
   <!-- QUIZ -->
@@ -463,7 +456,7 @@ const layer=$('#tags'),hint=$('#hint'),countEl=$('#count');
 let tags=[],z=1,W=innerWidth,H=innerHeight,alive=0,done=true,grab=null,gl=[],pm=null;
 // desktop uses the MacBook Pro 14" artboards (1512×982); a portrait phone uses the mobile versions (390×844)
 const STAGE={d:{w:1512,h:982,base:'intro_base',ask:['intro_ask','3.141%','5.143%','18.32%'],beyond:['intro_beyond','27.216%','25.153%','19.907%'],type:['intro_type','74.140%','38.747%','19.180%']},
-  m:{w:390,h:844,base:'m_intro_base',ask:['m_intro_ask','4.615%','13.507%','74.359%'],beyond:['m_intro_beyond','16.838%','31.240%','81.197%'],type:['m_intro_type','20.085%','47.156%','78.034%']}};
+  m:{w:390,h:844,base:'m_intro_base',ask:['m_intro_ask','4.615%','10.900%','74.188%'],beyond:['m_intro_beyond','16.923%','23.934%','81.111%'],type:['m_intro_type','20.513%','70.379%','77.521%']}};
 let stageMode='';
 function fitStage(){const m=innerWidth/innerHeight<.8?'m':'d',S=STAGE[m],st=$('#stage');
   if(m!==stageMode){stageMode=m;$('#base').src='a/'+S.base+'.webp';[['wAsk','ask'],['wBeyond','beyond'],['wType','type']].forEach(([id,k])=>{const e=$('#'+id),[src,l,tp,w]=S[k];e.src='a/'+src+'.webp';e.style.left=l;e.style.top=tp;e.style.width=w})}
@@ -547,7 +540,9 @@ const N=Q.length;let answers={},cur=1,result=null,mode='start';
 const pad=n=>String(n).padStart(2,'0');
 function quizBusy(){return mode==='q'||mode==='res'||mode==='twist'}
 function showQ(m){mode=m;$('#qStart').hidden=m!=='start';$('#qPage').hidden=m!=='q';$('#qDone').hidden=m!=='done';$('#qRes').hidden=m!=='res';$('#qTwist').hidden=m!=='twist'}
-$('#facts').append(ltag('24 small questions',0),ltag('1 word at the end',1),ltag('0 science',5));
+function chip(text,ci){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('span');d.className='chip';d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.textContent=text;return d}
+function card(html,ci){const [bg,ink]=TAGC[ci%TAGC.length];const d=document.createElement('div');d.className='card';d.style.setProperty('--bg',bg);d.style.setProperty('--ink2',ink);d.innerHTML=html;return d}
+$('#facts').append(chip('24 small questions',0),chip('1 word at the end',1),chip('0 science',5));
 $('#start').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q')});
 function renderQ(){
   const [qt,opts]=Q[cur-1];$('#qNum').textContent=pad(cur);$('#qText').textContent=qt;
@@ -575,7 +570,7 @@ function showResult(){
   r.style.setProperty('--card',card);r.style.setProperty('--wc',wc);r.style.setProperty('--acc',acc);r.style.setProperty('--acc2',card==='#9c9894'?'#5f5b56':acc);
   $('#rWord').textContent=w;$('#rWord').style.setProperty('--wfs',Math.min(150,560/(w.length*.47))+'px');
   $('#rTag').textContent='You got';$('#rSub').textContent=d.sub;$('#rIntro').textContent=d.intro;$('#rArt').src='a/'+art+'.webp';
-  $('#rKw').innerHTML='';d.kw.forEach((k,i)=>$('#rKw').appendChild(ltag(k,[0,1,2,3,4][i])));
+  $('#rKw').innerHTML='';d.kw.forEach((k,i)=>$('#rKw').appendChild(chip(k,[0,1,2,3,4][i])));
   $('#rEb').innerHTML=d.eb.map(x=>`<li>${esc(x)}</li>`).join('');
   $('#rMix').innerHTML=TYPES.map(t=>{const sc=result.tally[t],pct=Math.round(sc/N*1000)/10;return `<div class="mrow${t===w?' win':''}"><span>${t}</span><i><b style="width:${(sc/12*100).toFixed(1)}%"></b></i><em>${pct}%</em></div>`}).join('');
   const [qt,opts]=Q[result.evQ-1];$('#bEv').textContent=`Q${pad(result.evQ)} · ${qt}`;$('#bSaid').textContent=`You said: “${opts[answers[result.evQ]][0].replace(/^“|”$/g,'')}”`;
@@ -589,7 +584,7 @@ $('#again').addEventListener('click',()=>{answers={};cur=1;renderQ();showQ('q');
 $('#shareRes').addEventListener('click',async()=>{const m=`I got ${result.word} on the UNDEFINED quiz. But I’m more than one word. Ask beyond the type: ${location.origin}${location.pathname}`;
   try{await navigator.clipboard.writeText(m);toast('Copied to clipboard')}catch(e){toast(m)}});
 const CAN=[['Any quiz can','Give you words to describe yourself.\nStart a fun conversation.',2],['No quiz can','Predict what you’re good at.\nDecide what role you should take.\nExplain every single thing you do.',0]];
-function canCards(box){CAN.forEach(([h,t,c])=>{const el=ltag('',c);el.firstChild.innerHTML=`<b>${h}</b>${esc(t).replace(/\n/g,'<br>')}`;box.appendChild(el)})}
+function canCards(box){CAN.forEach(([h,t,c])=>box.appendChild(card(`<b>${h}</b>${esc(t).replace(/\n/g,'<br>')}`,c)))}
 canCards($('#tcards'));canCards($('#tcards2'));
 
 /* ---------- share wall ---------- */
@@ -609,9 +604,7 @@ function item(s,b,c,mine){const it=document.createElement('div');it.className='i
 function renderWall(){const mine=load(),wall=$('#wall');wall.innerHTML='';
   mine.slice().reverse().forEach(m=>wall.appendChild(item(m.s,m.b,m.c,true)));
   SENTENCES.forEach((s,i)=>wall.appendChild(item(s,'',i*7)));
-  $('#wallCount').textContent=(mine.length+SENTENCES.length)+' labels';
-  const row=$('#ticker');row.innerHTML='';const list=[...mine.map(m=>[m.s,m.c]),...SENTENCES.map((s,i)=>[s,i])];
-  for(let k=0;k<2;k++)list.forEach(([s,c])=>{const t=ltag(s,c);t.style.rotate=(rnd(-3,3)).toFixed(1)+'deg';row.appendChild(t)})}
+  $('#wallCount').textContent=(mine.length+SENTENCES.length)+' labels';}
 $('#form').addEventListener('submit',e=>{e.preventDefault();let s=$('#fSay').value.trim();if(!s){$('#fSay').focus();return}
   if(!/^[“"]/.test(s))s='“'+s;if(!/[”"]$/.test(s))s+='”';
   const a=load();a.push({s,b:$('#fBeyond').value.trim(),c:colour,t:Date.now()});save(a);$('#fSay').value='';$('#fBeyond').value='';preview();renderWall();toast('Your label is on the wall')});
@@ -621,7 +614,7 @@ renderWall();
 const WHY=[['Labels travel fast','A four-letter type is easy to repeat, and easy to turn into a rule about what someone can or can’t do.',0],
   ['Types can start a conversation','They’re fun. They give us words. The trouble starts when the conversation ends there.',2],
   ['People are undefined','We change with time, with people and with places. There is always more to ask.',1]];
-WHY.forEach(([h,t,c])=>{const el=ltag('',c);el.firstChild.innerHTML=`<b>${h}</b><span>${esc(t)}</span>`;$('#why').appendChild(el)});
+WHY.forEach(([h,t,c])=>$('#why').appendChild(card(`<b>${h}</b><span>${esc(t)}</span>`,c)));
 TYPES.forEach(w=>{const [card,wc,,art]=LOOK[w];const d=document.createElement('div');d.className='tc';d.style.setProperty('--card',card);d.style.setProperty('--wc',wc);
   d.innerHTML=`<h4>${w}</h4><img src="a/${art}.webp" alt=""><p>${esc(WORDS[w].sub)}</p>`;$('#types').appendChild(d)});
 
